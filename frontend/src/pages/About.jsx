@@ -146,16 +146,16 @@ export const About = () => {
                 </span>
                 <h3 className="mt-3 font-display text-xl font-bold text-[#FFEE91] sm:text-2xl">
                   {t({
-                    uz: "Tor yo'nalishdagi mutaxassislar jamoasi va rasmiy shartnoma",
-                    ru: "Узкопрофильная команда врачей и официальный договор",
-                    en: "Focused Specialist Team & Formal Legal Accountability",
+                    uz: "Toshkentda ishlagan mutaxassislar va sifat nazorati orqali ishonchli xizmat",
+                    ru: "Опытные врачи с практикой в Ташкенте и контроль качества",
+                    en: "Tashkent-Trained Specialists & Quality-Controlled Care",
                   })}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#E2EFEF]/85">
                   {t({
-                    uz: "Har bir bemor o'z yo'nalishiga ixtisoslashgan shifokor (terapevt, ortodont Dr. Abrorbek Usarov protokoli, implantolog, ortoped, gigiyenist) nazoratida davolanadi va barcha ishlar «AURA SMILE» MChJ rasmiy shartnomasi bilan kafolatlanadi.",
-                    ru: "Каждым направлением занимается отдельный специалист (терапия, ортодонтия по протоколам Dr. Abrorbek Usarov, имплантация, ортопедия и гигиена), а качество закрепляется официальным договором клиники.",
-                    en: "Every discipline—endodontics, orthodontics under Dr. Abrorbek Usarov's digital protocol, implantology, prosthetics, and hygiene—is led by focused specialists with full written warranty terms.",
+                    uz: "Jizzaxdagi klinikamizga Toshkentda amaliyot o'tagan tajribali shifokorlar jalb etilgan. Har bir muolaja (terapiya, Dr. Abrorbek Usarov ortodontiya protokoli, implantologiya, ortopediya, gigiyena) ko'p bosqichli sifat nazoratidan o'tadi va «AURA SMILE» MChJ shartnomasi bilan kafolatlanadi.",
+                    ru: "В нашей клинике принимают врачи, работавшие в ведущих клиниках Ташкента. Каждое направление проходит строгий контроль качества и закрепляется официальным договором «AURA SMILE» MChJ.",
+                    en: "Our clinic brings Tashkent-experienced specialists to Jizzakh. Every specialty—from endodontics and Dr. Abrorbek Usarov's orthodontic protocol to implantology and hygiene—passes strict quality checks under formal «AURA SMILE» MChJ warranty protection.",
                   })}
                 </p>
               </div>

@@ -22,14 +22,14 @@ export const PAGE_SEO = {
       en: "Aura Smile — 24/7 Dental Clinic in Jizzakh | Implants, Braces & Veneers",
     },
     description: {
-      uz: "Aura Smile — Jizzax, Toshloq MFY, Gavhar ko'chasi 85-uy (Markaziy apteka va Teri-tanosil shifoxonasi yonida). 24/7 qabul: implant, breket, tish davolash, restavratsiya, sirkon, vinirlar, oqartirish va chistka.",
-      ru: "Aura Smile в Джизаке (ул. Гавхар, 85, рядом с Центральной аптекой и кожвендиспансером) открыта 24/7. Имплантация, брекеты WebCeph, лечение с оптикой 2.5x–3.5x, реставрация, цирконий, виниры, отбеливание и AirFlow.",
-      en: "Aura Smile (85 Gavhar St, Jizzakh, near Markaziy Apteka & Dermatovenereological Hospital) is open 24/7: implants, WebCeph braces, loupe-guided therapy, anatomical restoration, zirconia crowns, veneers, whitening & AirFlow.",
+      uz: "Aura Smile — Jizzaxda 24/7 stomatologiya (Toshloq MFY, Gavhar 85; Markaziy apteka va Teri-tanosil shifoxonasi yonida). Toshkentda ishlagan mutaxassislardan qat'iy sifat nazorati orqali ishonchli xizmatlar.",
+      ru: "Aura Smile в Джизаке (ул. Гавхар, 85, рядом с Центральной аптекой и кожвендиспансером) 24/7. Опытные специалисты из Ташкента, строгий контроль качества, импланты, брекеты, виниры и лечение.",
+      en: "Aura Smile (85 Gavhar St, Jizzakh, near Markaziy Apteka & Dermatovenereological Hospital) 24/7: reliable dental services under strict quality control by specialists trained in Tashkent.",
     },
     keywords: {
-      uz: "Aura Smile Jizzax, Jizzax stomatologiya 24/7, Toshloq MFY Gavhar 85, Markaziy apteka Jizzax, Teri-tanosil shifoxonasi Jizzax, tish implanti Jizzax, breket Jizzax, tish davolash, restavratsiya plomba, metalkeramika sirkon, vinirlar, tish oqartirish, chistka AirFlow, Аура Смайл Жиззах",
-      ru: "Aura Smile Джизак, круглосуточная стоматология Джизак 24/7, махалля Ташлак Гавхар 85, Центральная аптека Джизак, кожвендиспансер Джизак, имплантация зубов Джизак, брекеты Джизак, циркониевые коронки, виниры, отбеливание, чистка AirFlow",
-      en: "Aura Smile Jizzakh, 24/7 dentist Jizzakh Uzbekistan, Tashlak MFY Gavhar 85, dental implants Jizzakh, braces, root canal therapy, zirconia crowns, porcelain veneers, teeth whitening, AirFlow cleaning",
+      uz: "Aura Smile Jizzax, Toshkent shifokorlari Jizzax stomatologiya, ishonchli stomatologiya sifat nazorati, Toshloq MFY Gavhar 85, Markaziy apteka Jizzax, tish implanti breket vinirlar chistka",
+      ru: "Aura Smile Джизак, врачи из Ташкента Джизак, надёжная стоматология контроль качества, махалля Ташлак Гавхар 85, Центральная аптека Джизак, импланты брекеты виниры",
+      en: "Aura Smile Jizzakh, Tashkent dentists Jizzakh, quality controlled dentistry Uzbekistan, 24/7 dental clinic Gavhar 85",
     },
   },
   "/xizmatlar": {
@@ -56,9 +56,9 @@ export const PAGE_SEO = {
       en: "About Aura Smile — Clinical Standards, Sterility & Contract Warranty",
     },
     description: {
-      uz: "Tor yo'nalishdagi mutaxassislar, har bemorga alohida steril paket, karies indikator va 2.5x/3.5x binokulyar, raqamli fotohisobot hamda yuridik shartnoma kafolati bilan tanishing.",
-      ru: "Узкопрофильная команда, индивидуальный стерильный пакет, кариес-индикатор и бинокуляры 2.5x/3.5x, цифровой фотопротокол и юридическая гарантия по договору.",
-      en: "Discover Aura Smile's specialist team, individual sterile packs, caries indicator dye, 2.5x/3.5x loupes, digital photo archiving, and contract warranty care.",
+      uz: "Toshkentda ishlagan tor yo'nalishdagi mutaxassislar, shaxsiy steril paket, 2.5x/3.5x binokulyar sifat nazorati, fotohisobot hamda «AURA SMILE» MChJ rasmiy shartnoma kafolati.",
+      ru: "Специалисты с практикой в Ташкенте, строгий контроль качества, стерильный пакет, бинокуляры 2.5x/3.5x, фотопротокол и официальный договор гарантии.",
+      en: "Tashkent-experienced specialists delivering reliable care through strict quality control, sealed sterility, 2.5x/3.5x loupes, photo archiving, and legal warranty protection.",
     },
     keywords: {
       uz: "Aura Smile haqida, raqamli fotohisobot, shartnoma kafolati, steril stomatologiya Jizzax",

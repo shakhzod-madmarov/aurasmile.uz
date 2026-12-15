@@ -17,9 +17,9 @@ export const CLINIC = {
     en: "Accurate diagnosis — half the cure",
   },
   subTagline: {
-    uz: "Jizzax shahrida 24/7 ishlaydigan zamonaviy stomatologiya klinikasi. Har bir bosqich raqamli fotohisobot, Eighteeth rentgen nazorati, binokulyar optika va rasmiy shartnoma kafolati bilan.",
-    ru: "Круглосуточная современная стоматологическая клиника 24/7 в Джизаке. Цифровой фотопротокол, визиограф Eighteeth, оптика 2.5x–3.5x и юридическая гарантия по договору.",
-    en: "A 24/7 modern dental clinic in Jizzakh combining digital patient records, Eighteeth radiography, 2.5x–3.5x loupes, and written contract warranty protection.",
+    uz: "Toshkentda ishlagan tajribali mutaxassislar jamoasi tomonidan qat'iy sifat nazorati orqali ko'rsatiladigan ishonchli stomatologik xizmatlar. 24/7 tunu-kun qabul, 2.5x/3.5x binokulyar optika, bosqichma-bosqich fotohisobot va rasmiy shartnoma kafolati.",
+    ru: "Надёжные стоматологические услуги в Джизаке от специалистов с опытом работы в Ташкенте и строгим контролем качества на каждом этапе. Приём 24/7, оптика 2.5x–3.5x, цифровой фотопротокол и официальный договор.",
+    en: "Reliable dental care in Jizzakh delivered by specialists trained in Tashkent through multi-step quality control. Open 24/7 with 2.5x–3.5x optical loupes, clinical photo logs, and written contract warranty.",
   },
   phones: [
     {
@@ -122,25 +122,25 @@ export const CLINIC = {
   },
   features: {
     uz: [
-      "Tor yo'nalishdagi professional shifokorlar jamoasi",
+      "Toshkentda ishlagan tajribali, tor yo'nalishdagi mutaxassislar jamoasi",
       "Har bir bemorga alohida steril paket va bir martalik asboblar",
-      "Karies indikator va 2.5x / 3.5x binokulyar lupa bilan sifat nazorati",
-      "Raqamli fotohisobot va rentgen tasvirlari arxivi",
-      "Barcha xizmatlarga yuridik shartnoma asosida kafolat",
+      "Karies indikator va 2.5x / 3.5x binokulyar lupa orqali qat'iy sifat nazorati",
+      "Raqamli fotohisobot va rentgen tasvirlari arxivi bilan ishonchli xizmat",
+      "Barcha xizmatlarga «AURA SMILE» MChJ rasmiy shartnoma kafolati",
     ],
     ru: [
-      "Команда узкопрофильных профессиональных специалистов",
+      "Опытные профильные специалисты с клинической практикой в Ташкенте",
       "Индивидуальный стерильный пакет и одноразовые инструменты каждому пациенту",
-      "Контроль качества кариес-индикатором и бинокулярами 2.5x / 3.5x",
-      "Поэтапный цифровой фотоотчёт и рентген-архив каждого случая",
+      "Многоэтапный контроль качества кариес-индикатором и бинокулярами 2.5x / 3.5x",
+      "Поэтапный цифровой фотоотчёт и рентген-архив для надёжного результата",
       "Юридическая гарантия по официальному договору на все виды лечения",
     ],
     en: [
-      "Dedicated narrow-profile specialists for every branch of dentistry",
+      "Dedicated narrow-profile specialists with clinical experience in Tashkent",
       "Individually sealed sterile packs & single-use consumables for every visit",
-      "Quality verification with caries-indicator dye & 2.5x / 3.5x binocular loupes",
-      "Step-by-step clinical photo reporting and digital X-ray archive",
-      "Written warranty protection under formal clinical contract",
+      "Strict quality control via caries-indicator dye & 2.5x / 3.5x binocular loupes",
+      "Step-by-step clinical photo reporting and digital X-ray archive for trustworthy care",
+      "Written warranty protection under formal «AURA SMILE» MChJ contract",
     ],
   },
   technologies: [

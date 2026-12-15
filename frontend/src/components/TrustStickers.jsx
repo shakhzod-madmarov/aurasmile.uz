@@ -28,18 +28,18 @@ const TRUST_BADGES = [
   {
     icon: "camera",
     variant: "teal",
-    tag: { uz: "3.5x • Fotohisobot", ru: "3.5x • Фотоархив", en: "3.5x • Photo Log" },
-    title: { uz: "Binokulyar & Fotoprotokol", ru: "Оптика 3.5x и фотопротокол", en: "3.5x Loupes & Photo Log" },
+    tag: { uz: "Sifat nazorati • 3.5x", ru: "Контроль качества • 3.5x", en: "Quality QC • 3.5x" },
+    title: { uz: "Qat'iy sifat nazorati", ru: "Строгий контроль качества", en: "Strict Quality Control" },
     desc: {
-      uz: "Karies indikator, Kofferdam va bosqichma-bosqich fotohisobot",
-      ru: "Кариес-индикатор, коффердам и фотопротокол этапов",
-      en: "Caries dye, rubber dam isolation & X-ray archive",
+      uz: "Toshkentda ishlagan mutaxassislar, karies indikator, optika va fotoprotokol",
+      ru: "Врачи с практикой в Ташкенте, оптика 3.5x и фотопротокол",
+      en: "Tashkent-trained specialists, dye check, loupes & photo log",
     },
   },
   {
     icon: "crest",
     variant: "crest",
-    tag: { uz: "Kafolat", ru: "Договор", en: "Warranty" },
+    tag: { uz: "Ishonchli xizmat", ru: "Надёжность", en: "Trusted Care" },
     title: { uz: "Yuridik shartnoma kafolati", ru: "Официальный договор", en: "Written Warranty" },
     desc: {
       uz: "«AURA SMILE» MChJ rasmiy huquqiy himoyasi",

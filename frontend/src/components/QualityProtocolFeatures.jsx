@@ -12,14 +12,14 @@ const PROTOCOLS = [
     sticker: { icon: "shield", variant: "sky" },
     poster: ASSETS.posters.sterile,
     title: {
-      uz: "Tor yo'nalishdagi mutaxassislar + Steril paket",
-      ru: "Узкие специалисты + стерильный пакет",
-      en: "Specialist Teams + Sealed Sterile Packs",
+      uz: "Toshkentda ishlagan mutaxassislar + Steril paket",
+      ru: "Врачи с практикой в Ташкенте + стерильный пакет",
+      en: "Tashkent-Experienced Specialists + Sterile Packs",
     },
     desc: {
-      uz: "Terapevt, implantolog, ortodont va ortoped har biri o'z yo'nalishida ishlaydi; har bemorga shaxsiy steril asboblar paketi ochiladi.",
-      ru: "Терапевт, имплантолог, ортодонт и ортопед работают в узкой специализации; каждому открывается индивидуальный стерильный набор.",
-      en: "Dedicated therapy, implant, ortho, and prosthetic doctors working in tight coordination with single-use sterile pouches.",
+      uz: "Toshkent klinikalarida ishlagan tor yo'nalishdagi terapevt, implantolog, ortodont va ortopedlar qat'iy sifat nazorati orqali ishonchli xizmat ko'rsatadi.",
+      ru: "Узкие специалисты с опытом работы в Ташкенте работают в связке со строгим контролем качества и индивидуальным стерильным пакетом на каждый приём.",
+      en: "Tashkent-trained specialists across therapy, implants, ortho, and prosthetics deliver reliable care backed by strict quality verification and single-use sterile pouches.",
     },
   },
   {

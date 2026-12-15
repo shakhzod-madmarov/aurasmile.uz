@@ -58,9 +58,9 @@ export const UI_COPY = {
       en: "Aura Smile navigation and clinic location",
     },
     aboutText: {
-      uz: "Aura Smile — Jizzax shahridagi 24/7 zamonaviy stomatologiya klinikasi. Har bir bemorga alohida steril paket, binokulyar nazorat, raqamli fotohisobot va shartnoma kafolati.",
-      ru: "Aura Smile — круглосуточная стоматологическая клиника 24/7 в Джизаке. Индивидуальные стерильные пакеты, бинокулярный контроль, фотопротокол и гарантийный договор.",
-      en: "Aura Smile is a 24/7 modern dental clinic in Jizzakh delivering individual sterile packs, binocular precision, digital photo tracking, and formal warranty protection.",
+      uz: "Aura Smile — Toshkentda ishlagan mutaxassislar jamoasi, qat'iy sifat nazorati va yuridik shartnoma kafolati bilan Jizzaxda 24/7 ishonchli stomatologik xizmatlar.",
+      ru: "Aura Smile — круглосуточная клиника 24/7 в Джизаке: опытные врачи из Ташкента, строгий контроль качества и надёжное лечение по договору.",
+      en: "Aura Smile delivers trusted 24/7 dental care in Jizzakh by Tashkent-experienced specialists backed by strict quality control and formal contract warranties.",
     },
     quickLinks: { uz: "Bo'limlar", ru: "Разделы", en: "Navigation" },
     coreServices: { uz: "Asosiy xizmatlar", ru: "Основные услуги", en: "Core Treatments" },
