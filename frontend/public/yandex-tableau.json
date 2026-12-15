@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "api_version": 3,
+  "layout": {
+    "logo": "https://aura-smile.uz/favicon-120x120.png?v=7",
+    "color": "#F3FAFA",
+    "show_title": false
+  }
+}

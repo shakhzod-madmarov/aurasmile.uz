@@ -1,0 +1,53 @@
+{
+  "name": "Aura Smile — Stomatologiya Klinikasi",
+  "short_name": "Aura Smile",
+  "description": "Jizzax shahrida 24/7 ishlaydigan zamonaviy stomatologiya klinikasi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFCF4",
+  "theme_color": "#478D8B",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png?v=7",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-96x96.png?v=7",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-120x120.png?v=7",
+      "sizes": "120x120",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-144x144.png?v=7",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192x192.png?v=7",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512x512.png?v=7",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512x512.png?v=7",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
