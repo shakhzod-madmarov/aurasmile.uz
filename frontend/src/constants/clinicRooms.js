@@ -26,9 +26,9 @@ export const CLINIC_ROOMS = [
       en: "Bright Glass-Partitioned Clinical Suite",
     },
     desc: {
-      uz: "2.5x / 3.5x binokulyar lupa va MyClinic raqamli fotoprotokol nazoratida badiiy restavratsiya va endodontiya.",
-      ru: "Художественная реставрация и эндодонтия под бинокулярами 2.5x / 3.5x с фотоконтролем MyClinic.",
-      en: "Anatomical restorations and root canal care under 2.5x/3.5x loupes with live MyClinic photo logging.",
+      uz: "2.5x / 3.5x binokulyar lupa va raqamli fotoprotokol nazoratida badiiy restavratsiya va endodontiya.",
+      ru: "Художественная реставрация и эндодонтия под бинокулярами 2.5x / 3.5x с цифровым фотоконтролем.",
+      en: "Anatomical restorations and root canal care under 2.5x/3.5x loupes with clinical photo logging.",
     },
   },
   {
@@ -56,9 +56,9 @@ export const CLINIC_ROOMS = [
       en: "Aura Smile Welcome & Check-In",
     },
     desc: {
-      uz: "Tunu-kun 24/7 navbatchi administrator sizni kutib oladi, shartnoma rasmiylashtiradi va MyClinic bazasida karta ochadi.",
-      ru: "Администратор 24/7 встретит вас, оформит договор с гарантией и заведёт карту в MyClinic.",
-      en: "Round-the-clock reception team handling instant check-in, formal warranty contracts, and MyClinic records.",
+      uz: "Tunu-kun 24/7 navbatchi administrator sizni kutib oladi, rasmiy shartnoma tuzadi va bemor kartasini ochadi.",
+      ru: "Администратор 24/7 встретит вас, оформит официальный договор с гарантией и заведёт карту пациента.",
+      en: "Round-the-clock reception team handling instant check-in, formal warranty contracts, and patient charting.",
     },
   },
 ];

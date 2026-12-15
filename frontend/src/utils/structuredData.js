@@ -142,7 +142,7 @@ export const buildDentistSchemaGraph = ({
     ],
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "24/7 Emergency Dental Care", value: true },
-      { "@type": "LocationFeatureSpecification", name: "3D CBCT & Eighteeth Digital X-Ray", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Eighteeth Digital Visiograph & WebCeph", value: true },
       { "@type": "LocationFeatureSpecification", name: "2.5x / 3.5x Optical Loupes", value: true },
       { "@type": "LocationFeatureSpecification", name: "Written Contract Warranty", value: true },
     ],

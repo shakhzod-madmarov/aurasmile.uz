@@ -49,9 +49,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.databaseRestoration,
     cat: "standards",
     title: {
-      uz: "05. MyClinic baza & plomba vs restavratsiya",
-      ru: "05. База MyClinic и анатомия реставрации",
-      en: "05. MyClinic Archive & Restorations",
+      uz: "05. Raqamli foto hisobot & plomba vs restavratsiya",
+      ru: "05. Фотопротокол и анатомия реставрации",
+      en: "05. Digital Photo Record & Restorations",
     },
   },
   consultation: {
@@ -119,9 +119,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.implant3d,
     cat: "ortho-implant",
     title: {
-      uz: "12. Implant: 3D rentgen, Eighteeth RVG va 6 oylik gigiyena",
-      ru: "12. Имплант: 3D-рентген, Eighteeth и гигиена",
-      en: "12. Implant: 3D Plan & Eighteeth RVG",
+      uz: "12. Implant: raqamli reja, Eighteeth RVG va 6 oylik gigiyena",
+      ru: "12. Имплант: визиограф Eighteeth и гигиена 6 мес.",
+      en: "12. Implant: Digital Plan & Eighteeth RVG",
     },
   },
   bridgePrep: {

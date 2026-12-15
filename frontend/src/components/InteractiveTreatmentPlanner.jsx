@@ -25,7 +25,7 @@ const PLANNER_LABELS = {
     warranty: "Rasmiy kafolat:",
     tools: "Katalog uskunasi:",
     bookBtn: "Shu reja bo'yicha qabulga yozilish →",
-    note: "Aniq klinik reja shaxsiy 3D / WebCeph ko'rigida tasdiqlanadi.",
+    note: "Aniq klinik reja shaxsiy ko'rik va raqamli diagnostikada tasdiqlanadi.",
   },
   ru: {
     eyebrow: "Интерактивный план лечения",
@@ -45,7 +45,7 @@ const PLANNER_LABELS = {
     warranty: "Официальная гарантия:",
     tools: "Оборудование каталога:",
     bookBtn: "Записаться с этим планом →",
-    note: "Окончательный план утверждается на очном приёме по 3D / WebCeph снимкам.",
+    note: "Окончательный план утверждается на очном приёме и цифровой диагностике.",
   },
   en: {
     eyebrow: "Interactive Care Planner",
@@ -65,7 +65,7 @@ const PLANNER_LABELS = {
     warranty: "Written warranty:",
     tools: "Catalog stack:",
     bookBtn: "Book With This Plan →",
-    note: "Exact treatment plan is finalized chairside using 3D CBCT or WebCeph tracing.",
+    note: "Exact treatment plan is finalized chairside during your exam and digital diagnostics.",
   },
 };
 
@@ -78,9 +78,9 @@ const PLANNER_SERVICES = [
     maxCount: 12,
     minutesPerUnit: 40,
     title: { uz: "Implantatsiya", ru: "Имплантация", en: "Implants" },
-    visits: { uz: "2 bosqich • 3D nazorat", ru: "2 этапа • 3D-контроль", en: "2 stages • 3D guided" },
+    visits: { uz: "2 bosqich • rentgen nazorat", ru: "2 этапа • контроль", en: "2 stages • guided" },
     warranty: { uz: "Shartnoma + 6 oylik gigiyena", ru: "Договор + гигиена 6 мес.", en: "Contract + 6-mo checkup" },
-    tools: "3D CBCT • Eighteeth NanoPix RVG",
+    tools: "Eighteeth NanoPix RVG",
   },
   {
     id: "breketlar",
@@ -103,7 +103,7 @@ const PLANNER_SERVICES = [
     minutesPerUnit: 50,
     title: { uz: "Tish davolash", ru: "Лечение каналов", en: "Root Canals" },
     visits: { uz: "1–2 tashrif", ru: "1–2 визита", en: "1–2 visits" },
-    warranty: { uz: "Rentgen & MyClinic arxivi", ru: "Рентген и база MyClinic", en: "X-ray & MyClinic log" },
+    warranty: { uz: "Rentgen & foto arxivi", ru: "Рентген и фотоархив", en: "X-ray & photo archive" },
     tools: "Kofferdam • Aktivator • 3.5x-420",
   },
   {
@@ -253,7 +253,7 @@ export const InteractiveTreatmentPlanner = () => {
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#478D8B]/10 pt-5 text-xs font-semibold text-ink-muted">
               <span>{CLINIC.legalEntity}</span>
-              <span className="text-[#377270]">MyClinic • 24/7</span>
+              <span className="text-[#377270]">Fotoprotokol • 24/7</span>
             </div>
           </div>
 

@@ -28,8 +28,8 @@ const TRUST_BADGES = [
   {
     icon: "camera",
     variant: "teal",
-    tag: { uz: "3.5x • MyClinic", ru: "3.5x • MyClinic", en: "3.5x • MyClinic" },
-    title: { uz: "Binokulyar & MyClinic", ru: "Оптика 3.5x и MyClinic", en: "3.5x Loupes & MyClinic" },
+    tag: { uz: "3.5x • Fotohisobot", ru: "3.5x • Фотоархив", en: "3.5x • Photo Log" },
+    title: { uz: "Binokulyar & Fotoprotokol", ru: "Оптика 3.5x и фотопротокол", en: "3.5x Loupes & Photo Log" },
     desc: {
       uz: "Karies indikator, Kofferdam va bosqichma-bosqich fotohisobot",
       ru: "Кариес-индикатор, коффердам и фотопротокол этапов",
@@ -42,7 +42,7 @@ const TRUST_BADGES = [
     tag: { uz: "Kafolat", ru: "Договор", en: "Warranty" },
     title: { uz: "Yuridik shartnoma kafolati", ru: "Официальный договор", en: "Written Warranty" },
     desc: {
-      uz: "«AKROM STOMA SERVIS» MChJ rasmiy huquqiy himoyasi",
+      uz: "«AURA SMILE» MChJ rasmiy huquqiy himoyasi",
       ru: "Юридическая защита пациента по официальному договору",
       en: "Formal written clinic agreement protecting care",
     },

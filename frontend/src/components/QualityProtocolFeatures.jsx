@@ -39,14 +39,14 @@ const PROTOCOLS = [
     },
   },
   {
-    id: "myclinic",
+    id: "photo-archive",
     num: "03",
     sticker: { icon: "camera", variant: "crest" },
     poster: ASSETS.posters.databaseRestoration,
     title: {
-      uz: "MyClinic elektron bazasi va fotohisobot",
-      ru: "Электронная база и фотопротокол MyClinic",
-      en: "MyClinic Digital Photo Reporting",
+      uz: "Raqamli bemor kartasi va fotohisobot",
+      ru: "Электронная карта и фотопротокол",
+      en: "Digital Patient Photo Archive",
     },
     desc: {
       uz: "Ko'riklar tarixi, davolash rejasi, rentgen tasvirlari va har bosqich fotohisoboti elektron kartada saqlanadi.",
@@ -65,7 +65,7 @@ const PROTOCOLS = [
       en: "Formal Legal Warranty Contract",
     },
     desc: {
-      uz: "Barcha xizmatlar «AKROM STOMA SERVIS» MChJ rasmiy shartnomasi asosida yuridik jihatdan kafolatlanadi.",
+      uz: "Barcha xizmatlar «AURA SMILE» MChJ rasmiy shartnomasi asosida yuridik jihatdan kafolatlanadi.",
       ru: "Все услуги оформляются официальным договором, защищающим права пациента и врача.",
       en: "All procedures are backed by a formal legal contract defining care terms and warranty coverage.",
     },

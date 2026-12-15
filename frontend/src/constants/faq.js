@@ -20,7 +20,7 @@ export const CLINIC_FAQS = [
       en: "Does the clinic provide a formal treatment warranty?",
     },
     answer: {
-      uz: "Albatta. Klinikamizdagi barcha xizmatlar «AKROM STOMA SERVIS» MChJ nomidan bemor va shifokorni yuridik jihatdan himoya qiluvchi rasmiy shartnoma asosida kafolatlanadi. Kafolat kuchida qolishi uchun gigiyenist ko'rigidan har 6 oyda o'tib turish tavsiya etiladi.",
+      uz: "Albatta. Klinikamizdagi barcha xizmatlar «AURA SMILE» MChJ nomidan bemor va shifokorni yuridik jihatdan himoya qiluvchi rasmiy shartnoma asosida kafolatlanadi. Kafolat kuchida qolishi uchun gigiyenist ko'rigidan har 6 oyda o'tib turish tavsiya etiladi.",
       ru: "Да. Все виды лечения в Aura Smile оформляются официальным договором с гарантией, юридически защищающим пациента и врача. Для сохранения гарантии важно проходить профилактическую гигиену каждые 6 месяцев.",
       en: "Yes. All clinical procedures are covered by a formal written contract under licensed legal terms protecting both the patient and specialist, supported by 6-month preventive checkups.",
     },
@@ -52,16 +52,16 @@ export const CLINIC_FAQS = [
     },
   },
   {
-    id: "photo-report-myclinic",
+    id: "photo-report-archive",
     question: {
-      uz: "MyClinic fotohisoboti bemorga nima beradi?",
-      ru: "Зачем ведётся фотопротокол в базе MyClinic?",
-      en: "Why does Aura Smile archive step-by-step photos in MyClinic?",
+      uz: "Raqamli fotohisobot bemorga nima beradi?",
+      ru: "Зачем ведётся цифровой фотопротокол лечения?",
+      en: "Why does Aura Smile keep a step-by-step digital photo record?",
     },
     answer: {
-      uz: "Har bir muolajaning oldingi holati, rentgen tasviri va tayyor natijasi MyClinic elektron kartasida saqlanadi. Bemor o'z tishida nima qilinganini shaffof ko'radi, shifokorlar esa uzoq yillik sifat nazoratini yuritadi.",
-      ru: "Исходное состояние, рентген-снимки и все промежуточные этапы фиксируются в вашей карте MyClinic. Вы наглядно видите выполненную работу, а врачи контролируют долгосрочный результат.",
-      en: "Pre-op photos, X-rays, and completed results are permanently archived in your MyClinic record so care remains completely transparent and verifiable years later.",
+      uz: "Har bir muolajaning oldingi holati, rentgen tasviri va tayyor natijasi elektron bemor kartasida saqlanadi. Bemor o'z tishida nima qilinganini shaffof ko'radi, shifokorlar esa uzoq yillik sifat nazoratini yuritadi.",
+      ru: "Исходное состояние, рентген-снимки и все промежуточные этапы фиксируются в вашей электронной карте пациента. Вы наглядно видите выполненную работу, а врачи контролируют долгосрочный результат.",
+      en: "Pre-op photos, X-rays, and completed results are permanently archived in your digital clinical record so care remains completely transparent and verifiable years later.",
     },
   },
   {
@@ -72,9 +72,9 @@ export const CLINIC_FAQS = [
       en: "Where is Aura Smile located in Jizzakh?",
     },
     answer: {
-      uz: "Klinikamiz Jizzax shahri, Toshloq MFY, Gavhar ko'chasi, 85-uyda joylashgan. Yandex Maps orqali to'g'ridan-to'g'ri marshrut chizishingiz mumkin.",
-      ru: "Клиника находится по адресу: г. Джизак, махалля Ташлак, ул. Гавхар, 85. Проложить точный маршрут можно в один клик через Яндекс Карты на сайте.",
-      en: "We are located at 85 Gavhar Street, Tashlak MFY, Jizzakh. You can launch turn-by-turn navigation directly via Yandex Maps from our map widget.",
+      uz: "Klinikamiz Jizzax shahri, Toshloq MFY, Gavhar ko'chasi, 85-uyda (Markaziy apteka va Teri-tanosil kasalliklar shifoxonasi yonida) joylashgan. Yandex va Google Xaritalar orqali to'g'ridan-to'g'ri marshrut chizishingiz mumkin.",
+      ru: "Клиника находится по адресу: г. Джизак, махалля Ташлак, ул. Гавхар, 85 (рядом с Центральной аптекой и кожно-венерологическим диспансером). Проложить маршрут можно в один клик на сайте.",
+      en: "We are located at 85 Gavhar Street, Tashlak MFY, Jizzakh—right next to Markaziy Apteka and the Dermatovenereological Hospital. You can launch turn-by-turn navigation directly from our map links.",
     },
   },
 ];

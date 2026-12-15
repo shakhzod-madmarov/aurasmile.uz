@@ -1,7 +1,7 @@
 export const CLINIC = {
   brandName: "Aura Smile",
   legalName: "Aura Smile Stomatologiya Klinikasi",
-  legalEntity: '"AKROM STOMA SERVIS" MChJ',
+  legalEntity: '"AURA SMILE" MChJ',
   domain: "aura-smile.uz",
   siteUrl: "https://aura-smile.uz",
   alternateNames: [
@@ -17,9 +17,9 @@ export const CLINIC = {
     en: "Accurate diagnosis — half the cure",
   },
   subTagline: {
-    uz: "Jizzax shahrida 24/7 ishlaydigan zamonaviy stomatologiya klinikasi. Har bir bosqich MyClinic elektron bazasi, Eighteeth 3D rentgen, binokulyar nazorat va rasmiy shartnoma kafolati bilan.",
-    ru: "Круглосуточная современная стоматологическая клиника 24/7 в Джизаке. Цифровая карта MyClinic, диагностика Eighteeth и 3D-рентген, оптика 2.5x–3.5x и юридическая гарантия по договору.",
-    en: "A 24/7 modern dental clinic in Jizzakh combining MyClinic digital records, Eighteeth & 3D radiography, 2.5x–3.5x loupes, and written contract warranty protection.",
+    uz: "Jizzax shahrida 24/7 ishlaydigan zamonaviy stomatologiya klinikasi. Har bir bosqich raqamli fotohisobot, Eighteeth rentgen nazorati, binokulyar optika va rasmiy shartnoma kafolati bilan.",
+    ru: "Круглосуточная современная стоматологическая клиника 24/7 в Джизаке. Цифровой фотопротокол, визиограф Eighteeth, оптика 2.5x–3.5x и юридическая гарантия по договору.",
+    en: "A 24/7 modern dental clinic in Jizzakh combining digital patient records, Eighteeth radiography, 2.5x–3.5x loupes, and written contract warranty protection.",
   },
   phones: [
     {
@@ -70,9 +70,9 @@ export const CLINIC = {
     en: "85 Gavhar Street, Tashlak MFY, Jizzakh, Uzbekistan",
   },
   landmarks: {
-    uz: "Mo'ljal: Toshloq MFY, «Korzinka» supermarketi va Best School yaqinida, Jizzax politexnika institutidan (JizPI) ~850 m. Sharof Rashidov shoh ko'chasidagi «Toshloq» bekati.",
-    ru: "Ориентиры: махалля Ташлак, рядом с супермаркетом «Корзинка» и школой Best School, ~850 м от Джизакского политехнического института (ДжизПИ). Остановка «Ташлак» на пр. Шарафа Рашидова.",
-    en: "Landmarks: Tashlak MFY beside Korzinka supermarket and Best School, ~850 m from Jizzakh Polytechnic Institute (JizPI), via the Tashlak transit stop on Sharof Rashidov Avenue.",
+    uz: "Mo'ljal: Markaziy apteka va Teri-tanosil kasalliklar shifoxonasi yonida (Toshloq MFY, Gavhar ko'chasi, 85-uy).",
+    ru: "Ориентир: рядом с Центральной аптекой и кожно-венерологическим диспансером (махалля Ташлак, ул. Гавхар, 85).",
+    en: "Landmarks: Next to the Central Pharmacy (Markaziy Apteka) and Dermatovenereological Hospital (85 Gavhar St, Tashlak MFY).",
   },
   areaServed: [
     "Jizzax shahri",
@@ -125,35 +125,35 @@ export const CLINIC = {
       "Tor yo'nalishdagi professional shifokorlar jamoasi",
       "Har bir bemorga alohida steril paket va bir martalik asboblar",
       "Karies indikator va 2.5x / 3.5x binokulyar lupa bilan sifat nazorati",
-      "MyClinic tizimida bosqichma-bosqich fotohisobot va rentgen arxivi",
+      "Raqamli fotohisobot va rentgen tasvirlari arxivi",
       "Barcha xizmatlarga yuridik shartnoma asosida kafolat",
     ],
     ru: [
       "Команда узкопрофильных профессиональных специалистов",
       "Индивидуальный стерильный пакет и одноразовые инструменты каждому пациенту",
       "Контроль качества кариес-индикатором и бинокулярами 2.5x / 3.5x",
-      "Поэтапный фотоотчёт и рентген-архив каждого случая в системе MyClinic",
+      "Поэтапный цифровой фотоотчёт и рентген-архив каждого случая",
       "Юридическая гарантия по официальному договору на все виды лечения",
     ],
     en: [
       "Dedicated narrow-profile specialists for every branch of dentistry",
       "Individually sealed sterile packs & single-use consumables for every visit",
       "Quality verification with caries-indicator dye & 2.5x / 3.5x binocular loupes",
-      "Step-by-step MyClinic photo reporting and digital X-ray archive",
+      "Step-by-step clinical photo reporting and digital X-ray archive",
       "Written warranty protection under formal clinical contract",
     ],
   },
   technologies: [
     {
-      badge: "3D CBCT & Eighteeth",
+      badge: "Eighteeth RVG",
       name: {
-        uz: "Raqamli 3D rentgen va Eighteeth NanoPix RVG",
-        ru: "3D-КТ и визиограф Eighteeth NanoPix RVG",
-        en: "3D CBCT & Eighteeth NanoPix RVG",
+        uz: "Eighteeth NanoPix RVG raqamli radiografiya",
+        ru: "Цифровой визиограф Eighteeth NanoPix RVG",
+        en: "Eighteeth NanoPix RVG Digital X-Ray",
       },
       detail: {
-        uz: "Implant o'lchami va ildiz kanallarini millimetrigacha aniqlikda o'lchash.",
-        ru: "Точный расчёт размера имплантов и контроль пломбировки корневых каналов.",
+        uz: "Implant o'lchami va ildiz kanallarini millimetrigacha aniqlikda tekshirish.",
+        ru: "Точная диагностика перед имплантацией и контроль пломбировки корневых каналов.",
         en: "Millimeter-accurate implant sizing and root canal seal verification.",
       },
     },
@@ -210,14 +210,14 @@ export const CLINIC = {
       },
     },
     {
-      badge: "MyClinic & Shartnoma",
+      badge: "Karta & Shartnoma",
       name: {
-        uz: "MyClinic baza va rasmiy shartnoma kafolati",
-        ru: "Электронная база MyClinic и договор",
-        en: "MyClinic Archive & Legal Contract",
+        uz: "Raqamli bemor kartasi va shartnoma kafolati",
+        ru: "Электронная карта пациента и договор",
+        en: "Digital Chart & Legal Contract",
       },
       detail: {
-        uz: "Ko'riklar tarixi, davolash rejasi, rentgen va «AKROM STOMA SERVIS» MChJ kafolati.",
+        uz: "Ko'riklar tarixi, davolash rejasi, rentgen va «AURA SMILE» MChJ kafolati.",
         ru: "История осмотров, план лечения, снимки и договорная защита прав пациента.",
         en: "Full exam history, payment log, X-rays, and formal legal warranty terms.",
       },

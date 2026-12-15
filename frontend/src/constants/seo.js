@@ -22,13 +22,13 @@ export const PAGE_SEO = {
       en: "Aura Smile — 24/7 Dental Clinic in Jizzakh | Implants, Braces & Veneers",
     },
     description: {
-      uz: "Aura Smile — Jizzax, Toshloq MFY, Gavhar ko'chasi 85-uy. 24/7 tunu-kun qabul: implant, breket, tish davolash, restavratsiya, sirkon va metalkeramika, vinirlar, oqartirish va AirFlow chistka shartnoma kafolati bilan.",
-      ru: "Aura Smile в Джизаке (ул. Гавхар, 85) открыта 24/7. Имплантация 3D, брекеты WebCeph, лечение с оптикой 2.5x–3.5x, реставрация, цирконий, виниры, отбеливание и AirFlow гигиена с гарантией.",
-      en: "Aura Smile (85 Gavhar St, Jizzakh) is open 24/7: 3D implants, WebCeph braces, loupe-guided therapy, anatomical restoration, zirconia crowns, veneers, whitening & AirFlow cleaning.",
+      uz: "Aura Smile — Jizzax, Toshloq MFY, Gavhar ko'chasi 85-uy (Markaziy apteka va Teri-tanosil shifoxonasi yonida). 24/7 qabul: implant, breket, tish davolash, restavratsiya, sirkon, vinirlar, oqartirish va chistka.",
+      ru: "Aura Smile в Джизаке (ул. Гавхар, 85, рядом с Центральной аптекой и кожвендиспансером) открыта 24/7. Имплантация, брекеты WebCeph, лечение с оптикой 2.5x–3.5x, реставрация, цирконий, виниры, отбеливание и AirFlow.",
+      en: "Aura Smile (85 Gavhar St, Jizzakh, near Markaziy Apteka & Dermatovenereological Hospital) is open 24/7: implants, WebCeph braces, loupe-guided therapy, anatomical restoration, zirconia crowns, veneers, whitening & AirFlow.",
     },
     keywords: {
-      uz: "Aura Smile Jizzax, Jizzax stomatologiya 24/7, Toshloq MFY Gavhar 85, Korzinka Jizzax, tish implanti Jizzax, breket Jizzax, tish davolash, restavratsiya plomba, metalkeramika sirkon, vinirlar, tish oqartirish, chistka AirFlow, Аура Смайл Жиззах",
-      ru: "Aura Smile Джизак, круглосуточная стоматология Джизак 24/7, махалля Ташлак Гавхар 85, Корзинка Джизак, ДжизПИ, имплантация зубов Джизак, брекеты Джизак, циркониевые коронки, виниры, отбеливание, чистка AirFlow",
+      uz: "Aura Smile Jizzax, Jizzax stomatologiya 24/7, Toshloq MFY Gavhar 85, Markaziy apteka Jizzax, Teri-tanosil shifoxonasi Jizzax, tish implanti Jizzax, breket Jizzax, tish davolash, restavratsiya plomba, metalkeramika sirkon, vinirlar, tish oqartirish, chistka AirFlow, Аура Смайл Жиззах",
+      ru: "Aura Smile Джизак, круглосуточная стоматология Джизак 24/7, махалля Ташлак Гавхар 85, Центральная аптека Джизак, кожвендиспансер Джизак, имплантация зубов Джизак, брекеты Джизак, циркониевые коронки, виниры, отбеливание, чистка AirFlow",
       en: "Aura Smile Jizzakh, 24/7 dentist Jizzakh Uzbekistan, Tashlak MFY Gavhar 85, dental implants Jizzakh, braces, root canal therapy, zirconia crowns, porcelain veneers, teeth whitening, AirFlow cleaning",
     },
   },
@@ -39,9 +39,9 @@ export const PAGE_SEO = {
       en: "Dental Services in Jizzakh — Implants, Braces, Therapy & Hygiene | Aura Smile",
     },
     description: {
-      uz: "Aura Smile klinikasining 8 ta asosiy stomatologik yo'nalishi: 3D implantatsiya, WebCeph breketlar, lupa ostida davolash, anatomik restavratsiya, sirkon va metalkeramika, vinirlar, oqartirish va chistka.",
-      ru: "8 ключевых направлений стоматологии Aura Smile в Джизаке: 3D имплантация, брекеты, лечение под увеличением, реставрация, цирконий и металлокерамика, виниры, отбеливание и AirFlow.",
-      en: "Explore all 8 specialist treatments at Aura Smile Jizzakh: 3D implants, WebCeph orthodontics, loupe therapy, anatomical restoration, zirconia crowns, veneers, whitening & AirFlow hygiene.",
+      uz: "Aura Smile klinikasining 8 ta asosiy stomatologik yo'nalishi: implantatsiya, WebCeph breketlar, lupa ostida davolash, anatomik restavratsiya, sirkon va metalkeramika, vinirlar, oqartirish va chistka.",
+      ru: "8 ключевых направлений стоматологии Aura Smile в Джизаке: имплантация, брекеты, лечение под увеличением, реставрация, цирконий и металлокерамика, виниры, отбеливание и AirFlow.",
+      en: "Explore all 8 specialist treatments at Aura Smile Jizzakh: implantology, WebCeph orthodontics, loupe therapy, anatomical restoration, zirconia crowns, veneers, whitening & AirFlow hygiene.",
     },
     keywords: {
       uz: "stomatologiya xizmatlari Jizzax, tish davolash narxlari, implantatsiya breket vinirlar Aura Smile",
@@ -56,12 +56,12 @@ export const PAGE_SEO = {
       en: "About Aura Smile — Clinical Standards, Sterility & Contract Warranty",
     },
     description: {
-      uz: "Tor yo'nalishdagi mutaxassislar, har bemorga alohida steril paket, karies indikator va 2.5x/3.5x binokulyar, MyClinic fotohisobot hamda yuridik shartnoma kafolati bilan tanishing.",
-      ru: "Узкопрофильная команда, индивидуальный стерильный пакет, кариес-индикатор и бинокуляры 2.5x/3.5x, фотобаза MyClinic и юридическая гарантия по договору.",
-      en: "Discover Aura Smile's specialist team, individual sterile packs, caries indicator dye, 2.5x/3.5x loupes, MyClinic photo archiving, and contract warranty care.",
+      uz: "Tor yo'nalishdagi mutaxassislar, har bemorga alohida steril paket, karies indikator va 2.5x/3.5x binokulyar, raqamli fotohisobot hamda yuridik shartnoma kafolati bilan tanishing.",
+      ru: "Узкопрофильная команда, индивидуальный стерильный пакет, кариес-индикатор и бинокуляры 2.5x/3.5x, цифровой фотопротокол и юридическая гарантия по договору.",
+      en: "Discover Aura Smile's specialist team, individual sterile packs, caries indicator dye, 2.5x/3.5x loupes, digital photo archiving, and contract warranty care.",
     },
     keywords: {
-      uz: "Aura Smile haqida, MyClinic fotohisobot, shartnoma kafolati, steril stomatologiya Jizzax",
+      uz: "Aura Smile haqida, raqamli fotohisobot, shartnoma kafolati, steril stomatologiya Jizzax",
       ru: "о клинике Aura Smile, стерильность инструментов, гарантия по договору Джизак",
       en: "about Aura Smile Jizzakh, sterile dental clinic, contract warranty dentistry",
     },

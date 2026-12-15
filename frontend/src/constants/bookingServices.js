@@ -17,14 +17,14 @@ export const BOOKING_SERVICES = [
     id: "implantatsiya",
     durationMin: 60,
     priceRange: {
-      uz: "3D reja bilan",
-      ru: "С 3D-планированием",
-      en: "With 3D CBCT plan",
+      uz: "Raqamli reja bilan",
+      ru: "Точный план лечения",
+      en: "Guided digital plan",
     },
     title: {
-      uz: "Tish implantatsiyasi (3D rentgen nazoratida)",
-      ru: "Имплантация зубов (под 3D-контролем)",
-      en: "Dental Implantology (3D Guided)",
+      uz: "Tish implantatsiyasi (Eighteeth rentgen nazorati)",
+      ru: "Имплантация зубов (под контролем Eighteeth)",
+      en: "Dental Implantology (Eighteeth RVG Guided)",
     },
   },
   {

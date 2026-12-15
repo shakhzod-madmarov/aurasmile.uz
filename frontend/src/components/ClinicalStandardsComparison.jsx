@@ -48,17 +48,17 @@ const COMPARISONS = [
       uz: [
         "Karies indikator bo'yog'i yordamida ko'zga ko'rinmas chirish 100% tozalanadi",
         "2.5x / 3.5x-420 binokulyar lupa ostida aniq chet germetikligi quriladi",
-        "Tabiiy chaynash do'mboqlari, zich kontakt va MyClinic fotohisobot taqdim etiladi",
+        "Tabiiy chaynash do'mboqlari, zich kontakt va raqamli fotohisobot taqdim etiladi",
       ],
       ru: [
         "Кариес-индикатор окрашивает и полностью исключает скрытый распад тканей",
         "Работа под оптикой 2.5x / 3.5x-420 обеспечивает идеальное краевое прилегание",
-        "Воссоздание анатомических бугров, плотного контакта и архив фото в MyClinic",
+        "Воссоздание анатомических бугров, плотного контакта и архив фотоэтапов",
       ],
       en: [
         "Disclosing dye highlights and eliminates 100% of hidden demineralized dentin",
         "2.5x / 3.5x-420 binocular loupes verify clean sealed enamel margins",
-        "Sculpted functional cusps, tight contact points, and MyClinic photo archiving",
+        "Sculpted functional cusps, tight contact points, and digital photo archiving",
       ],
     },
   },

@@ -2,12 +2,12 @@
 
 ## Identity & Location
 - Brand: Aura Smile
+- Legal Entity: "AURA SMILE" MChJ
 - Website: https://aura-smile.uz/
-- Legal Entity: "AKROM STOMA SERVIS" MChJ
 - Languages: Uzbek (`/`), Russian (`/ru/`), English (`/en/`)
 - Address (UZ): Jizzax shahri, Toshloq MFY, Gavhar ko'chasi, 85-uy
 - Address (RU): г. Джизак, махалля Ташлак, ул. Гавхар, 85
-- Landmarks & Transit: Near Korzinka supermarket, Best School, ~850m from Jizzakh Polytechnic Institute (JizPI), Tashlak transit stop on Sharof Rashidov Avenue
+- Landmarks: Near Markaziy Apteka (Central Pharmacy) and Regional Dermatovenereological Hospital (Teri-tanosil kasalliklar shifoxonasi)
 - Service Area: Jizzakh City & Jizzakh Region (Sharof Rashidov, Zomin, Paxtakor, G'allaorol, Do'stlik, Forish, Baxmal, Mirzacho'l, Zarbdor, Zafarobod, Arnasoy, Yangiobod)
 - Coordinates: 40.129108, 67.827889
 - Maps: https://yandex.uz/maps/org/aura_smile/157173425288/ | https://www.google.com/maps/search/?api=1&query=40.129108,67.827889 | https://2gis.uz/jizzakh/geo/67.827889,40.129108
@@ -22,11 +22,11 @@
 1. Narrow-profile specialists supervising diagnostics, endodontics, prosthetics, orthodontics, implantology, and hygiene.
 2. Individual sealed sterile packs & single-use consumables opened chairside per patient.
 3. Quality control via Caries Indicator dye and 2.5x / 3.5x-420 binocular magnification loupes.
-4. Step-by-step MyClinic digital database tracking (exam history, treatment plan, digital queue, finance, SMS alerts, X-rays & treatment stages).
-5. Formal legal warranty contract ("AKROM STOMA SERVIS" MChJ) protecting patients and clinicians across treatments.
+4. Step-by-step digital patient record & photo tracking (exam history, treatment plan, radiographs & clinical stage photos).
+5. Formal legal warranty contract ("AURA SMILE" MChJ) protecting patients and clinicians across treatments.
 
 ## Treatments
-1. Dental Implantology (`/xizmatlar/implantatsiya/`): 3D CBCT & Eighteeth NanoPix RVG digital sizing, guided placement, radiographic verification, mandatory 6-month hygienist supervision.
+1. Dental Implantology (`/xizmatlar/implantatsiya/`): Clinical diagnostics & Eighteeth NanoPix RVG digital sizing, atraumatic placement, radiographic verification, mandatory 6-month hygienist supervision.
 2. Orthodontics & Braces (`/xizmatlar/breketlar/`): Digital WebCeph cephalometric analysis (SNA/SNB/ANB/Wits), calibrated 4.5mm/4.0mm gauges, dynamometer traction force control, documented 2–3 month milestone tracking (Dr. Abrorbek Usarov protocol).
 3. Dental Therapy (`/xizmatlar/tish-davolash/`): Kofferdam rubber-dam isolation, electronic root-canal length sizing, ultrasonic Aktivator irrigation, caries indicator dye & 2.5x/3.5x optical magnification with Eighteeth radiographic control.
 4. Anatomical Restoration & Fillings (`/xizmatlar/restavratsiya-plomba/`): Biomimetic cusps, fissures & tight contacts replacing flat non-functional fillings.

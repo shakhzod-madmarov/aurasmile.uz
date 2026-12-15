@@ -67,8 +67,8 @@ export const About = () => {
               </h1>
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
                 {t({
-                  uz: "Ko'pchilik tish og'rig'ini og'riq qoldiruvchi vositalar bilan vaqtincha bosib yuradi va kasallik yashirin asoratga aylanadi. Aura Smile klinikasida marketing emas, balki aniq tashxis, binokulyar kattalashtirish va MyClinic elektron nazorati birinchi o'rinda turadi.",
-                  ru: "Многие временно снимают боль таблетками, пока заболевание переходит в скрытые осложнения. В Aura Smile мы опираемся не на рекламу, а на доказательный диагноз, оптику 2.5x–3.5x и фотоконтроль MyClinic.",
+                  uz: "Ko'pchilik tish og'rig'ini og'riq qoldiruvchi vositalar bilan vaqtincha bosib yuradi va kasallik yashirin asoratga aylanadi. Aura Smile klinikasida marketing emas, balki aniq tashxis, binokulyar kattalashtirish va raqamli elektron nazorat birinchi o'rinda turadi.",
+                  ru: "Многие временно снимают боль таблетками, пока заболевание переходит в скрытые осложнения. В Aura Smile мы опираемся не на рекламу, а на доказательный диагноз, оптику 2.5x–3.5x и цифровой фотоконтроль.",
                   en: "Masking early dental pain with painkillers turns small problems into complex emergencies. At Aura Smile, every specialist commits to evidence-based diagnosis, high magnification, and formal contract accountability.",
                 })}
               </p>
@@ -153,7 +153,7 @@ export const About = () => {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#E2EFEF]/85">
                   {t({
-                    uz: "Har bir bemor o'z yo'nalishiga ixtisoslashgan shifokor (terapevt, ortodont Dr. Abrorbek Usarov protokoli, implantolog, ortoped, gigiyenist) nazoratida davolanadi va barcha ishlar «AKROM STOMA SERVIS» MChJ rasmiy shartnomasi bilan kafolatlanadi.",
+                    uz: "Har bir bemor o'z yo'nalishiga ixtisoslashgan shifokor (terapevt, ortodont Dr. Abrorbek Usarov protokoli, implantolog, ortoped, gigiyenist) nazoratida davolanadi va barcha ishlar «AURA SMILE» MChJ rasmiy shartnomasi bilan kafolatlanadi.",
                     ru: "Каждым направлением занимается отдельный специалист (терапия, ортодонтия по протоколам Dr. Abrorbek Usarov, имплантация, ортопедия и гигиена), а качество закрепляется официальным договором клиники.",
                     en: "Every discipline—endodontics, orthodontics under Dr. Abrorbek Usarov's digital protocol, implantology, prosthetics, and hygiene—is led by focused specialists with full written warranty terms.",
                   })}
