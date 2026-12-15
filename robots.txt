@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Host: https://aura-smile.uz
+Sitemap: https://aura-smile.uz/sitemap.xml
