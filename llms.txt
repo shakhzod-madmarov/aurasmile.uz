@@ -1,9 +1,9 @@
 # Aura Smile — Stomatologiya Klinikasi (Jizzax, 24/7)
 
-- Legal Entity: "AKROM STOMA SERVIS" MChJ (Aura Smile)
+- Legal Entity: "AURA SMILE" MChJ
 - Website: https://aura-smile.uz/
 - Address: Toshloq MFY, Gavhar ko'chasi, 85-uy, Jizzax, 130100, Uzbekistan (40.129108, 67.827889)
-- Landmarks: Near Korzinka supermarket, Best School, ~850m from Jizzakh Polytechnic Institute (JizPI), Tashlak stop on Sharof Rashidov Ave
+- Landmarks: Markaziy apteka va Teri-tanosil kasalliklar shifoxonasi yonida (Next to Markaziy Apteka & Regional Dermatovenereological Hospital)
 - Hours: Monday–Sunday, Open 24 Hours (24/7)
 - Phones: +998 (95) 338-99-88 | +998 (97) 646-93-03
 - Telegram: https://t.me/Jizzaxstoma
@@ -11,12 +11,12 @@
 - Maps: Yandex (https://yandex.uz/maps/org/aura_smile/157173425288/), Google Maps (https://www.google.com/maps/search/?api=1&query=40.129108,67.827889), 2GIS (https://2gis.uz/jizzakh/geo/67.827889,40.129108)
 
 ## Clinical Technologies & Standards
-- 3D CBCT tomography & Eighteeth NanoPix RVG digital radiography
+- Eighteeth NanoPix RVG digital radiography (visiograph)
 - WebCeph digital cephalometric tracing, 4.5 mm / 4.0 mm bracket gauges & orthodontic dynamometer
 - Kofferdam rubber-dam isolation, electronic apex locator & ultrasonic Aktivator root canal irrigation
 - Caries-indicator dye & 2.5x / 3.5x-420 binocular loupes (20 µm crown fit tolerance)
 - 6-point periodontal probing, double plaque-indicator verification, AirFlow & Polirovka
-- MyClinic digital archive (exam history, treatment plan, queue, radiographs & photos) + legal contract warranty
+- Digital clinical archive (exam history, treatment plan, queue, radiographs & stage photos) + formal legal contract warranty
 
 ## 8 Core Services
 - Implantatsiya: https://aura-smile.uz/xizmatlar/implantatsiya/
