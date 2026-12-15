@@ -11,7 +11,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-7aDho8wi.js",
+    "file": "assets/index-D8jabHGk.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -20,7 +20,7 @@
       "_vendor-ui-1OY_6VqA.js"
     ],
     "css": [
-      "assets/index-DfUCXmYv.css"
+      "assets/index-J_uUWd5t.css"
     ],
     "assets": [
       "assets/clinic_lobby-B_nX4H4c.webp",
@@ -71,14 +71,6 @@
   "src/assets/clinic_room_2.webp": {
     "file": "assets/clinic_room_2-B0kB5dKa.webp",
     "src": "src/assets/clinic_room_2.webp"
-  },
-  "src/assets/hero_smile.webp": {
-    "file": "assets/hero_smile-Dn8jrEEi.webp",
-    "src": "src/assets/hero_smile.webp"
-  },
-  "src/assets/logo_emblem.webp": {
-    "file": "assets/logo_emblem-Dz_cCj6Z.webp",
-    "src": "src/assets/logo_emblem.webp"
   },
   "src/assets/poster_braces_diagnostics.webp": {
     "file": "assets/poster_braces_diagnostics-Bcayop2G.webp",

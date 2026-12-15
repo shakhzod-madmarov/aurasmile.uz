@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://aura-smile.uz/</loc>
     <lastmod>2026-12-15</lastmod>
@@ -9,6 +9,33 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_reception-B7e0WkQX.webp</image:loc>
+      <image:title>Aura Smile Jizzax — 24/7 Qabulxona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_1-BxzWyQ-W.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Zamonaviy stomatologiya kabineti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_2-B0kB5dKa.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Shisha to'siqli davolash xonasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_lobby-B_nX4H4c.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Bemorlar kutish hududi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/aurasmile_og.jpg</image:loc>
+      <image:title>Aura Smile — Jizzaxda 24/7 Stomatologiya Klinikasi</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://aura-smile.uz/aura_clinic_hero_poster.webp</video:thumbnail_loc>
+      <video:title>Aura Smile Jizzax — Clinic Reception &amp; Dental Suites Tour</video:title>
+      <video:description>Virtual tour inside Aura Smile 24/7 dental clinic at 85 Gavhar St, Tashlak MFY, Jizzakh.</video:description>
+      <video:content_loc>https://aura-smile.uz/aura_clinic_hero.mp4</video:content_loc>
+      <video:duration>6</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/</loc>
@@ -19,6 +46,33 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_reception-B7e0WkQX.webp</image:loc>
+      <image:title>Aura Smile Jizzax — 24/7 Qabulxona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_1-BxzWyQ-W.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Zamonaviy stomatologiya kabineti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_2-B0kB5dKa.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Shisha to'siqli davolash xonasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_lobby-B_nX4H4c.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Bemorlar kutish hududi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/aurasmile_og.jpg</image:loc>
+      <image:title>Aura Smile — Jizzaxda 24/7 Stomatologiya Klinikasi</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://aura-smile.uz/aura_clinic_hero_poster.webp</video:thumbnail_loc>
+      <video:title>Aura Smile Jizzax — Clinic Reception &amp; Dental Suites Tour</video:title>
+      <video:description>Virtual tour inside Aura Smile 24/7 dental clinic at 85 Gavhar St, Tashlak MFY, Jizzakh.</video:description>
+      <video:content_loc>https://aura-smile.uz/aura_clinic_hero.mp4</video:content_loc>
+      <video:duration>6</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/</loc>
@@ -29,6 +83,33 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_reception-B7e0WkQX.webp</image:loc>
+      <image:title>Aura Smile Jizzax — 24/7 Qabulxona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_1-BxzWyQ-W.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Zamonaviy stomatologiya kabineti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_2-B0kB5dKa.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Shisha to'siqli davolash xonasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_lobby-B_nX4H4c.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Bemorlar kutish hududi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/aurasmile_og.jpg</image:loc>
+      <image:title>Aura Smile — Jizzaxda 24/7 Stomatologiya Klinikasi</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://aura-smile.uz/aura_clinic_hero_poster.webp</video:thumbnail_loc>
+      <video:title>Aura Smile Jizzax — Clinic Reception &amp; Dental Suites Tour</video:title>
+      <video:description>Virtual tour inside Aura Smile 24/7 dental clinic at 85 Gavhar St, Tashlak MFY, Jizzakh.</video:description>
+      <video:content_loc>https://aura-smile.uz/aura_clinic_hero.mp4</video:content_loc>
+      <video:duration>6</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://aura-smile.uz/xizmatlar/</loc>
@@ -69,6 +150,22 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/biz-haqimizda/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/biz-haqimizda/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/biz-haqimizda/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_reception-B7e0WkQX.webp</image:loc>
+      <image:title>Aura Smile Jizzax — 24/7 Qabulxona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_1-BxzWyQ-W.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Zamonaviy stomatologiya kabineti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_2-B0kB5dKa.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Shisha to'siqli davolash xonasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_lobby-B_nX4H4c.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Bemorlar kutish hududi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/biz-haqimizda/</loc>
@@ -79,6 +176,22 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/biz-haqimizda/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/biz-haqimizda/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/biz-haqimizda/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_reception-B7e0WkQX.webp</image:loc>
+      <image:title>Aura Smile Jizzax — 24/7 Qabulxona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_1-BxzWyQ-W.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Zamonaviy stomatologiya kabineti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_2-B0kB5dKa.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Shisha to'siqli davolash xonasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_lobby-B_nX4H4c.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Bemorlar kutish hududi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/biz-haqimizda/</loc>
@@ -89,6 +202,22 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/biz-haqimizda/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/biz-haqimizda/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/biz-haqimizda/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_reception-B7e0WkQX.webp</image:loc>
+      <image:title>Aura Smile Jizzax — 24/7 Qabulxona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_1-BxzWyQ-W.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Zamonaviy stomatologiya kabineti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_2-B0kB5dKa.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Shisha to'siqli davolash xonasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_lobby-B_nX4H4c.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Bemorlar kutish hududi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/galereya/</loc>
@@ -99,6 +228,22 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/galereya/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/galereya/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/galereya/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_reception-B7e0WkQX.webp</image:loc>
+      <image:title>Aura Smile Jizzax — 24/7 Qabulxona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_1-BxzWyQ-W.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Zamonaviy stomatologiya kabineti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_2-B0kB5dKa.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Shisha to'siqli davolash xonasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_lobby-B_nX4H4c.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Bemorlar kutish hududi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/galereya/</loc>
@@ -109,6 +254,22 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/galereya/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/galereya/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/galereya/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_reception-B7e0WkQX.webp</image:loc>
+      <image:title>Aura Smile Jizzax — 24/7 Qabulxona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_1-BxzWyQ-W.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Zamonaviy stomatologiya kabineti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_2-B0kB5dKa.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Shisha to'siqli davolash xonasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_lobby-B_nX4H4c.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Bemorlar kutish hududi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/galereya/</loc>
@@ -119,6 +280,22 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/galereya/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/galereya/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/galereya/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_reception-B7e0WkQX.webp</image:loc>
+      <image:title>Aura Smile Jizzax — 24/7 Qabulxona</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_1-BxzWyQ-W.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Zamonaviy stomatologiya kabineti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_room_2-B0kB5dKa.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Shisha to'siqli davolash xonasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/clinic_lobby-B_nX4H4c.webp</image:loc>
+      <image:title>Aura Smile Jizzax — Bemorlar kutish hududi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/aloqa/</loc>
@@ -219,6 +396,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/implantatsiya/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/implantatsiya/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/implantatsiya/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_implant-DG0nqcuw.webp</image:loc>
+      <image:title>Aura Smile — Tish implantatsiyasi Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/xizmatlar/implantatsiya/</loc>
@@ -229,6 +410,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/implantatsiya/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/implantatsiya/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/implantatsiya/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_implant-DG0nqcuw.webp</image:loc>
+      <image:title>Aura Smile — Tish implantatsiyasi Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/xizmatlar/implantatsiya/</loc>
@@ -239,6 +424,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/implantatsiya/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/implantatsiya/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/implantatsiya/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_implant-DG0nqcuw.webp</image:loc>
+      <image:title>Aura Smile — Tish implantatsiyasi Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/xizmatlar/breketlar/</loc>
@@ -249,6 +438,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/breketlar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/breketlar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/breketlar/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_braces-BFP6LLwP.webp</image:loc>
+      <image:title>Aura Smile — Breketlar WebCeph Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/xizmatlar/breketlar/</loc>
@@ -259,6 +452,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/breketlar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/breketlar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/breketlar/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_braces-BFP6LLwP.webp</image:loc>
+      <image:title>Aura Smile — Breketlar WebCeph Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/xizmatlar/breketlar/</loc>
@@ -269,6 +466,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/breketlar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/breketlar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/breketlar/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_braces-BFP6LLwP.webp</image:loc>
+      <image:title>Aura Smile — Breketlar WebCeph Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/xizmatlar/tish-davolash/</loc>
@@ -279,6 +480,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/tish-davolash/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/tish-davolash/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/tish-davolash/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_therapy-DW9nu6Xd.webp</image:loc>
+      <image:title>Aura Smile — Tish davolash Kofferdam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/xizmatlar/tish-davolash/</loc>
@@ -289,6 +494,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/tish-davolash/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/tish-davolash/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/tish-davolash/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_therapy-DW9nu6Xd.webp</image:loc>
+      <image:title>Aura Smile — Tish davolash Kofferdam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/xizmatlar/tish-davolash/</loc>
@@ -299,6 +508,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/tish-davolash/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/tish-davolash/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/tish-davolash/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_therapy-DW9nu6Xd.webp</image:loc>
+      <image:title>Aura Smile — Tish davolash Kofferdam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/xizmatlar/restavratsiya-plomba/</loc>
@@ -309,6 +522,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/restavratsiya-plomba/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/restavratsiya-plomba/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/restavratsiya-plomba/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_restoration-DJwf_bO3.webp</image:loc>
+      <image:title>Aura Smile — Anatomik restavratsiya</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/xizmatlar/restavratsiya-plomba/</loc>
@@ -319,6 +536,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/restavratsiya-plomba/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/restavratsiya-plomba/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/restavratsiya-plomba/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_restoration-DJwf_bO3.webp</image:loc>
+      <image:title>Aura Smile — Anatomik restavratsiya</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/xizmatlar/restavratsiya-plomba/</loc>
@@ -329,6 +550,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/restavratsiya-plomba/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/restavratsiya-plomba/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/restavratsiya-plomba/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_restoration-DJwf_bO3.webp</image:loc>
+      <image:title>Aura Smile — Anatomik restavratsiya</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/xizmatlar/metalkeramika-sirkon/</loc>
@@ -339,6 +564,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/metalkeramika-sirkon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/metalkeramika-sirkon/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/metalkeramika-sirkon/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_crowns-BAZLyjR6.webp</image:loc>
+      <image:title>Aura Smile — Metalkeramika va sirkon tojlar</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/xizmatlar/metalkeramika-sirkon/</loc>
@@ -349,6 +578,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/metalkeramika-sirkon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/metalkeramika-sirkon/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/metalkeramika-sirkon/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_crowns-BAZLyjR6.webp</image:loc>
+      <image:title>Aura Smile — Metalkeramika va sirkon tojlar</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/xizmatlar/metalkeramika-sirkon/</loc>
@@ -359,6 +592,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/metalkeramika-sirkon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/metalkeramika-sirkon/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/metalkeramika-sirkon/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_crowns-BAZLyjR6.webp</image:loc>
+      <image:title>Aura Smile — Metalkeramika va sirkon tojlar</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/xizmatlar/vinirlar/</loc>
@@ -369,6 +606,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/vinirlar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/vinirlar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/vinirlar/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_veneers-NM-Y47Aw.webp</image:loc>
+      <image:title>Aura Smile — Estetik vinirlar Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/xizmatlar/vinirlar/</loc>
@@ -379,6 +620,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/vinirlar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/vinirlar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/vinirlar/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_veneers-NM-Y47Aw.webp</image:loc>
+      <image:title>Aura Smile — Estetik vinirlar Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/xizmatlar/vinirlar/</loc>
@@ -389,6 +634,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/vinirlar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/vinirlar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/vinirlar/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_veneers-NM-Y47Aw.webp</image:loc>
+      <image:title>Aura Smile — Estetik vinirlar Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/xizmatlar/oqartirish/</loc>
@@ -399,6 +648,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/oqartirish/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/oqartirish/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/oqartirish/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_whitening-C3EZNCtm.webp</image:loc>
+      <image:title>Aura Smile — Tish oqartirish Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/xizmatlar/oqartirish/</loc>
@@ -409,6 +662,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/oqartirish/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/oqartirish/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/oqartirish/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_whitening-C3EZNCtm.webp</image:loc>
+      <image:title>Aura Smile — Tish oqartirish Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/xizmatlar/oqartirish/</loc>
@@ -419,6 +676,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/oqartirish/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/oqartirish/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/oqartirish/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_whitening-C3EZNCtm.webp</image:loc>
+      <image:title>Aura Smile — Tish oqartirish Jizzax</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/xizmatlar/chistka/</loc>
@@ -429,6 +690,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/chistka/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/chistka/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/chistka/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_cleaning-D3T_O8VR.webp</image:loc>
+      <image:title>Aura Smile — Professional chistka AirFlow</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/ru/xizmatlar/chistka/</loc>
@@ -439,6 +704,10 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/chistka/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/chistka/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/chistka/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_cleaning-D3T_O8VR.webp</image:loc>
+      <image:title>Aura Smile — Professional chistka AirFlow</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aura-smile.uz/en/xizmatlar/chistka/</loc>
@@ -449,5 +718,9 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aura-smile.uz/ru/xizmatlar/chistka/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://aura-smile.uz/en/xizmatlar/chistka/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aura-smile.uz/xizmatlar/chistka/" />
+    <image:image>
+      <image:loc>https://aura-smile.uz/assets/treatment_cleaning-D3T_O8VR.webp</image:loc>
+      <image:title>Aura Smile — Professional chistka AirFlow</image:title>
+    </image:image>
   </url>
 </urlset>

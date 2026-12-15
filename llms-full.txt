@@ -7,7 +7,10 @@
 - Languages: Uzbek (`/`), Russian (`/ru/`), English (`/en/`)
 - Address (UZ): Jizzax shahri, Toshloq MFY, Gavhar ko'chasi, 85-uy
 - Address (RU): г. Джизак, махалля Ташлак, ул. Гавхар, 85
+- Landmarks & Transit: Near Korzinka supermarket, Best School, ~850m from Jizzakh Polytechnic Institute (JizPI), Tashlak transit stop on Sharof Rashidov Avenue
+- Service Area: Jizzakh City & Jizzakh Region (Sharof Rashidov, Zomin, Paxtakor, G'allaorol, Do'stlik, Forish, Baxmal, Mirzacho'l, Zarbdor, Zafarobod, Arnasoy, Yangiobod)
 - Coordinates: 40.129108, 67.827889
+- Maps: https://yandex.uz/maps/org/aura_smile/157173425288/ | https://www.google.com/maps/search/?api=1&query=40.129108,67.827889 | https://2gis.uz/jizzakh/geo/67.827889,40.129108
 - Hours: Open 24/7 (Monday to Sunday, round-the-clock care)
 - Phones: +998 (95) 338-99-88 (Primary), +998 (97) 646-93-03
 - Telegram: https://t.me/Jizzaxstoma (@Jizzaxstoma)

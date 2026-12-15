@@ -2,12 +2,13 @@
 
 - Legal Entity: "AKROM STOMA SERVIS" MChJ (Aura Smile)
 - Website: https://aura-smile.uz/
-- Address: Toshloq MFY, Gavhar ko'chasi, 85-uy, Jizzax, Uzbekistan (40.129108, 67.827889)
+- Address: Toshloq MFY, Gavhar ko'chasi, 85-uy, Jizzax, 130100, Uzbekistan (40.129108, 67.827889)
+- Landmarks: Near Korzinka supermarket, Best School, ~850m from Jizzakh Polytechnic Institute (JizPI), Tashlak stop on Sharof Rashidov Ave
 - Hours: Monday–Sunday, Open 24 Hours (24/7)
 - Phones: +998 (95) 338-99-88 | +998 (97) 646-93-03
 - Telegram: https://t.me/Jizzaxstoma
 - Instagram: https://www.instagram.com/aura_smile.uz/ | @dr_abrorbek_usarov
-- Yandex Maps: https://yandex.uz/maps/org/aura_smile/157173425288/
+- Maps: Yandex (https://yandex.uz/maps/org/aura_smile/157173425288/), Google Maps (https://www.google.com/maps/search/?api=1&query=40.129108,67.827889), 2GIS (https://2gis.uz/jizzakh/geo/67.827889,40.129108)
 
 ## Clinical Technologies & Standards
 - 3D CBCT tomography & Eighteeth NanoPix RVG digital radiography
