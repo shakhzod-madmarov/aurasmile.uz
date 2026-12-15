@@ -45,12 +45,3 @@ export const isRateLimited = (actionKey, cooldownMs = 15000) => {
 export const isHoneypotTriggered = (trapValue) => {
   return Boolean(String(trapValue || "").trim());
 };
-
-/**
- * Ensures external anchor hrefs use safe HTTP(S), tel:, or mailto: schemes only.
- */
-export const safeExternalHref = (url = "") => {
-  const trimmed = String(url).trim();
-  if (/^(https?:\/\/|tel:|mailto:|\/)/i.test(trimmed)) return trimmed;
-  return "#";
-};

@@ -20,6 +20,8 @@ export const FloatingActionHub = () => {
 
   return (
     <div
+      role="region"
+      aria-label={t({ uz: "Tezkor aloqa", ru: "Быстрая связь", en: "Quick actions" })}
       className={`fixed bottom-4 right-4 z-30 flex items-center gap-1.5 rounded-full border border-[#478D8B]/25 bg-white/95 p-1.5 shadow-card backdrop-blur-md transition-all duration-300 sm:bottom-5 sm:right-5 ${
         visible
           ? "translate-y-0 opacity-100"
@@ -48,7 +50,7 @@ export const FloatingActionHub = () => {
       <button
         type="button"
         onClick={() => openBooking({ source: "floating" })}
-        className="inline-flex h-9 items-center rounded-full bg-gradient-to-r from-[#C56816] to-[#E2852E] px-4 text-xs font-semibold text-white shadow-sm transition-all hover:from-[#A8540D] hover:to-[#C56816]"
+        className="btn-aura-primary h-9 px-4 py-0 text-xs shadow-sm"
       >
         {t({ uz: "Qabul", ru: "Запись", en: "Book" })}
       </button>

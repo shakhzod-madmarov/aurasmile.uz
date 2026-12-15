@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { A11Y_LABELS } from "../constants/a11yLabels";
 import { CLINIC } from "../constants/clinic";
@@ -9,10 +9,26 @@ import { LANGS, localizePath } from "../utils/language";
 import { Logo } from "./Logo";
 import { CloseIcon, MenuIcon, PhoneIcon } from "./MedicalIcons";
 
+const LANG_NAMES = {
+  uz: "O'zbekcha",
+  ru: "Русский",
+  en: "English",
+};
+
 export const Nav = () => {
   const { lang, setLang, t } = useLanguage();
   const { openBooking } = useBooking();
   const [menuOpen, setMenuOpen] = useState(false);
+  const mobileDrawerId = useId();
+
+  useEffect(() => {
+    if (!menuOpen || typeof window === "undefined") return undefined;
+    const handleKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [menuOpen]);
 
   const primaryPhone = CLINIC.phones[0];
 
@@ -64,6 +80,8 @@ export const Nav = () => {
               <button
                 key={code}
                 type="button"
+                aria-pressed={lang === code}
+                aria-label={LANG_NAMES[code]}
                 onClick={() => setLang(code)}
                 className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-all ${
                   lang === code
@@ -79,7 +97,7 @@ export const Nav = () => {
           <button
             type="button"
             onClick={handleBookClick}
-            className="hidden rounded-full bg-gradient-to-r from-[#C56816] to-[#E2852E] px-5 py-2.5 text-xs font-semibold tracking-wide text-white shadow-warm-glow transition-all hover:from-[#A8540D] hover:to-[#C56816] sm:inline-flex"
+            className="btn-aura-primary hidden px-5 py-2.5 text-xs sm:inline-flex"
           >
             {t(UI_COPY.nav.bookBtn)}
           </button>
@@ -88,6 +106,7 @@ export const Nav = () => {
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
+            aria-controls={mobileDrawerId}
             aria-label={menuOpen ? t(A11Y_LABELS.closeMenu) : t(A11Y_LABELS.openMenu)}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#478D8B]/25 bg-white text-brand-ink lg:hidden"
           >
@@ -98,7 +117,11 @@ export const Nav = () => {
 
       {/* Mobile Dropdown Drawer */}
       {menuOpen && (
-        <div className="border-t border-[#478D8B]/15 bg-[#fffcf8] px-4 pb-6 pt-3 shadow-lg lg:hidden">
+        <div
+          id={mobileDrawerId}
+          aria-label={t(A11Y_LABELS.mainNav)}
+          className="border-t border-[#478D8B]/15 bg-[#fffcf8] px-4 pb-6 pt-3 shadow-lg lg:hidden"
+        >
           <ul className="space-y-1">
             {UI_COPY.nav.links.map((item) => (
               <li key={item.path}>

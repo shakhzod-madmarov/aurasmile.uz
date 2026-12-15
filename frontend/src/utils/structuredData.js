@@ -1,8 +1,17 @@
 import { CLINIC } from "../constants/clinic";
+import { SERVICES } from "../constants/services";
 import { toCanonicalUrl } from "../utils/language";
 
+const PAGE_TYPE_BY_ROUTE = {
+  "/xizmatlar": "CollectionPage",
+  "/galereya": "CollectionPage",
+  "/biz-haqimizda": "AboutPage",
+  "/aloqa": "ContactPage",
+};
+
 /**
- * Generates clean, valid Schema.org `@graph` JSON-LD entities for each route and language.
+ * Generates clean, valid Schema.org `@graph` JSON-LD entities for each route and language,
+ * tuned for local Jizzakh healthcare search intent and Google/Yandex rich snippets.
  */
 export const buildDentistSchemaGraph = ({
   lang = "uz",
@@ -12,15 +21,37 @@ export const buildDentistSchemaGraph = ({
   service = null,
   faqs = [],
   breadcrumbs = [],
+  includeHeroVideo = false,
+  includeCatalog = false,
 }) => {
   const canonicalUrl = toCanonicalUrl(CLINIC.siteUrl, pathname, lang);
   const clinicId = `${CLINIC.siteUrl}/#clinic`;
+  const websiteId = `${CLINIC.siteUrl}/#website`;
+  const cleanRoute = pathname.replace(/\/+$/, "") || "/";
+  const addrParts = CLINIC.addressParts;
 
-  const dentistEntity = {
-    "@type": ["Dentist", "DentalClinic", "MedicalClinic"],
-    "@id": clinicId,
+  const pageType = service
+    ? "MedicalWebPage"
+    : PAGE_TYPE_BY_ROUTE[cleanRoute] || "WebPage";
+
+  const websiteEntity = {
+    "@type": "WebSite",
+    "@id": websiteId,
     name: CLINIC.brandName,
     alternateName: CLINIC.legalName,
+    url: `${CLINIC.siteUrl}/`,
+    inLanguage: ["uz", "ru", "en"],
+    publisher: { "@id": clinicId },
+  };
+
+  const dentistEntity = {
+    "@type": ["Dentist", "DentalClinic", "MedicalClinic", "LocalBusiness"],
+    "@id": clinicId,
+    name: CLINIC.brandName,
+    legalName: CLINIC.legalEntity,
+    alternateName: CLINIC.alternateNames,
+    description: CLINIC.subTagline[lang] || CLINIC.subTagline.uz,
+    slogan: CLINIC.tagline[lang] || CLINIC.tagline.uz,
     url: `${CLINIC.siteUrl}/`,
     image: `${CLINIC.siteUrl}/aurasmile_og.jpg`,
     logo: {
@@ -31,6 +62,9 @@ export const buildDentistSchemaGraph = ({
     },
     telephone: CLINIC.phones.map((p) => p.raw),
     priceRange: "$$",
+    currenciesAccepted: "UZS",
+    paymentAccepted: "Cash, Uzcard, Humo, Visa, Mastercard",
+    isAcceptingNewPatients: true,
     openingHours: "Mo-Su 00:00-23:59",
     openingHoursSpecification: [
       {
@@ -50,45 +84,148 @@ export const buildDentistSchemaGraph = ({
     ],
     address: {
       "@type": "PostalAddress",
-      streetAddress: CLINIC.address[lang] || CLINIC.address.uz,
-      addressLocality: CLINIC.city[lang] || CLINIC.city.uz,
-      addressRegion: "Jizzakh Region",
-      postalCode: "130100",
-      addressCountry: "UZ",
+      streetAddress: addrParts.streetAddress[lang] || addrParts.streetAddress.uz,
+      addressLocality: addrParts.locality[lang] || addrParts.locality.uz,
+      addressRegion: addrParts.region[lang] || addrParts.region.uz,
+      postalCode: addrParts.postalCode,
+      addressCountry: addrParts.country,
     },
     geo: {
       "@type": "GeoCoordinates",
       latitude: CLINIC.geo.lat,
       longitude: CLINIC.geo.lng,
     },
-    hasMap: CLINIC.maps.yandexOrgUrl,
+    areaServed: [
+      {
+        "@type": "City",
+        name: addrParts.locality[lang] || addrParts.locality.uz,
+        sameAs: "https://en.wikipedia.org/wiki/Jizzakh",
+      },
+      ...CLINIC.areaServed.map((name) => ({
+        "@type": "AdministrativeArea",
+        name,
+      })),
+    ],
+    medicalSpecialty: ["https://schema.org/Dentistry"],
+    knowsAbout: [
+      "Dental Implantology",
+      "Orthodontics",
+      "Endodontics",
+      "Prosthodontics",
+      "Porcelain Veneers",
+      "Teeth Whitening",
+      "AirFlow Dental Hygiene",
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: CLINIC.phones[0].raw,
+        contactType: "customer service",
+        areaServed: "UZ",
+        availableLanguage: ["Uzbek", "Russian", "English"],
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: CLINIC.phones[1].raw,
+        contactType: "emergency",
+        areaServed: "UZ",
+        availableLanguage: ["Uzbek", "Russian", "English"],
+      },
+    ],
+    employee: [
+      {
+        "@type": "Person",
+        name: "Dr. Abrorbek Usarov",
+        jobTitle: "Orthodontist",
+        sameAs: CLINIC.social.orthodontistUrl,
+      },
+    ],
+    amenityFeature: [
+      { "@type": "LocationFeatureSpecification", name: "24/7 Emergency Dental Care", value: true },
+      { "@type": "LocationFeatureSpecification", name: "3D CBCT & Eighteeth Digital X-Ray", value: true },
+      { "@type": "LocationFeatureSpecification", name: "2.5x / 3.5x Optical Loupes", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Written Contract Warranty", value: true },
+    ],
+    hasMap: [
+      CLINIC.maps.yandexOrgUrl,
+      CLINIC.maps.googleMapsUrl,
+      CLINIC.maps.twoGisUrl,
+    ],
     sameAs: [
       CLINIC.social.telegram,
       CLINIC.social.instagram,
+      CLINIC.social.orthodontistUrl,
       CLINIC.maps.yandexOrgUrl,
+      CLINIC.maps.yandexShortUrl,
+      CLINIC.maps.yandexReviewsUrl,
+      CLINIC.maps.yandexHouseUrl,
     ],
-    availableLanguage: ["uz", "ru", "en"],
+    availableLanguage: ["Uzbek", "Russian", "English"],
   };
 
+  if (includeCatalog) {
+    dentistEntity.hasOfferCatalog = {
+      "@type": "OfferCatalog",
+      name: {
+        uz: "Aura Smile stomatologiya xizmatlari katalogi",
+        ru: "Каталог стоматологических услуг Aura Smile",
+        en: "Aura Smile Dental Service Catalog",
+      }[lang],
+      itemListElement: SERVICES.map((svc, idx) => ({
+        "@type": "Offer",
+        position: idx + 1,
+        itemOffered: {
+          "@type": "MedicalProcedure",
+          name: svc.title[lang] || svc.title.uz,
+          description: svc.shortDesc[lang] || svc.shortDesc.uz,
+          url: toCanonicalUrl(CLINIC.siteUrl, `/xizmatlar/${svc.slug}`, lang),
+          procedureType: svc.schemaProcedureType || "NoninvasiveProcedure",
+        },
+      })),
+    };
+  }
+
   const webPageEntity = {
-    "@type": "WebPage",
+    "@type": pageType,
     "@id": `${canonicalUrl}#webpage`,
     url: canonicalUrl,
     name: pageTitle,
     description: pageDescription,
     inLanguage: lang,
-    isPartOf: {
-      "@type": "WebSite",
-      "@id": `${CLINIC.siteUrl}/#website`,
-      name: CLINIC.brandName,
-      url: `${CLINIC.siteUrl}/`,
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${CLINIC.siteUrl}/aurasmile_og.jpg`,
     },
+    isPartOf: { "@id": websiteId },
     about: { "@id": clinicId },
   };
 
-  const graph = [dentistEntity, webPageEntity];
+  const hasMultiBreadcrumb = Array.isArray(breadcrumbs) && breadcrumbs.length > 1;
+  if (hasMultiBreadcrumb) {
+    webPageEntity.breadcrumb = { "@id": `${canonicalUrl}#breadcrumb` };
+  }
 
-  if (breadcrumbs.length > 0) {
+  if (cleanRoute === "/qabul") {
+    webPageEntity.potentialAction = {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: canonicalUrl,
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+      result: {
+        "@type": "Reservation",
+        name: pageTitle,
+      },
+    };
+  }
+
+  const graph = [websiteEntity, dentistEntity, webPageEntity];
+
+  if (hasMultiBreadcrumb) {
     graph.push({
       "@type": "BreadcrumbList",
       "@id": `${canonicalUrl}#breadcrumb`,
@@ -101,14 +238,42 @@ export const buildDentistSchemaGraph = ({
     });
   }
 
+  if (includeHeroVideo) {
+    graph.push({
+      "@type": "VideoObject",
+      "@id": `${canonicalUrl}#clinic-tour-video`,
+      name: {
+        uz: "Aura Smile klinikasi — qabulxona va davolash xonalari video sharhi",
+        ru: "Клиника Aura Smile в Джизаке — видеообзор ресепшена и кабинетов",
+        en: "Aura Smile Jizzakh — Clinic Reception & Glass Treatment Suites Tour",
+      }[lang],
+      description: CLINIC.subTagline[lang] || CLINIC.subTagline.uz,
+      thumbnailUrl: `${CLINIC.siteUrl}/aura_clinic_hero_poster.webp`,
+      contentUrl: `${CLINIC.siteUrl}/aura_clinic_hero.mp4`,
+      encodingFormat: "video/mp4",
+      duration: "PT6S",
+      uploadDate: "2026-12-15T00:00:00+05:00",
+      inLanguage: lang,
+      publisher: { "@id": clinicId },
+    });
+  }
+
   if (service) {
     graph.push({
       "@type": "MedicalProcedure",
       "@id": `${canonicalUrl}#procedure`,
       name: service.title[lang] || service.title.uz,
       description: service.shortDesc[lang] || service.shortDesc.uz,
+      url: canonicalUrl,
       procedureType: service.schemaProcedureType || "NoninvasiveProcedure",
+      relevantSpecialty: "https://schema.org/Dentistry",
       provider: { "@id": clinicId },
+      offers: {
+        "@type": "Offer",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "UZS",
+        url: canonicalUrl,
+      },
     });
   }
 

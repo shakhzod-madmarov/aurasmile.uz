@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { toast } from "react-toastify";
+import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { DentalSticker } from "../components/DentalSticker";
 import { MapPinIcon, PhoneIcon, TelegramIcon } from "../components/MedicalIcons";
 import { Seo } from "../components/Seo";
+import { A11Y_LABELS } from "../constants/a11yLabels";
 import { CLINIC } from "../constants/clinic";
 import { UI_COPY } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
@@ -15,17 +17,21 @@ export const FeedbackGate = () => {
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [submittedPrivate, setSubmittedPrivate] = useState(false);
+  const headingId = useId();
+  const commentId = useId();
 
   const meta = getSeoMeta("/baho", lang);
+  const breadcrumbs = [
+    { name: t(UI_COPY.nav.links[0].label), path: "/" },
+    { name: t(UI_COPY.footer.leaveReview), path: "/baho" },
+  ];
+
   const jsonLd = buildDentistSchemaGraph({
     lang,
     pathname: "/baho",
     pageTitle: meta.title,
     pageDescription: meta.description,
-    breadcrumbs: [
-      { name: t(UI_COPY.nav.links[0].label), path: "/" },
-      { name: t(UI_COPY.footer.leaveReview), path: "/baho" },
-    ],
+    breadcrumbs,
   });
 
   const isPositive = rating >= 4;
@@ -60,14 +66,15 @@ export const FeedbackGate = () => {
         jsonLd={jsonLd}
       />
 
-      <section className="aura-mesh-bg py-16 sm:py-24">
+      <section aria-labelledby={headingId} className="aura-mesh-bg py-16 sm:py-24">
         <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+          <BreadcrumbNav items={breadcrumbs} />
           <div className="aura-card p-6 text-center sm:p-10">
             <div className="flex justify-center">
               <DentalSticker icon="crest" variant="crest" size={64} />
             </div>
 
-            <h1 className="mt-4 font-display text-3xl font-bold text-brand-ink">
+            <h1 id={headingId} className="mt-4 font-display text-3xl font-bold text-brand-ink">
               {t({
                 uz: "Klinikamizdagi qabuldan qanchalik mamnunsiz?",
                 ru: "Оцените ваш визит в Aura Smile",
@@ -75,16 +82,26 @@ export const FeedbackGate = () => {
               })}
             </h1>
 
-            <div className="mt-6 flex justify-center gap-2">
+            <div
+              role="radiogroup"
+              aria-label={t(A11Y_LABELS.feedbackRatingGroup)}
+              className="mt-6 flex justify-center gap-2"
+            >
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
                   type="button"
+                  role="radio"
+                  aria-checked={star === rating}
                   onClick={() => {
                     setRating(star);
                     setSubmittedPrivate(false);
                   }}
-                  aria-label={`${star} stars`}
+                  aria-label={t({
+                    uz: `${star} yulduz`,
+                    ru: `${star} из 5 звёзд`,
+                    en: `${star} of 5 stars`,
+                  })}
                   className={`flex h-12 w-12 items-center justify-center rounded-2xl border text-2xl transition-all ${
                     star <= rating
                       ? "border-[#478D8B] bg-[#F5C857] text-[#142D2C] shadow-sm"
@@ -98,13 +115,13 @@ export const FeedbackGate = () => {
 
             {isPositive ? (
               <div className="mt-8 space-y-4 rounded-2xl border border-[#8BBFBD]/55 bg-[#F1F9F8] p-6">
-                <p className="font-display text-lg font-bold text-brand-ink">
+                <h2 className="font-display text-lg font-bold text-brand-ink">
                   {t({
                     uz: "Yuqori bahoingiz uchun tashakkur!",
                     ru: "Благодарим за высокую оценку!",
                     en: "Thank you for the wonderful rating!",
                   })}
-                </p>
+                </h2>
                 <p className="text-sm text-ink-muted">
                   {t({
                     uz: "Yandex Xaritadagi sharhingiz Jizzaxdagi boshqa bemorlarga sifatli stomatologiya topishga yordam beradi.",
@@ -143,14 +160,18 @@ export const FeedbackGate = () => {
               </div>
             ) : (
               <form onSubmit={handlePrivateSubmit} className="mt-8 space-y-4 text-left">
-                <p className="text-center text-sm font-semibold text-ink-muted">
+                <h2 className="text-center font-display text-base font-bold text-brand-ink">
                   {t({
-                    uz: "Qaysi jihatni yaxshilashimiz mumkin? Xabaringizni klinika rahbariyatiga yuboring:",
-                    ru: "Расскажите, что мы можем улучшить, чтобы администрация оперативно помогла вам:",
-                    en: "Tell us how we can improve so clinic leadership can follow up directly:",
+                    uz: "Qaysi jihatni yaxshilashimiz mumkin?",
+                    ru: "Что мы можем улучшить для вас?",
+                    en: "How can our team improve your care?",
                   })}
-                </p>
+                </h2>
+                <label htmlFor={commentId} className="sr-only">
+                  {t(A11Y_LABELS.feedbackInput)}
+                </label>
                 <textarea
+                  id={commentId}
                   rows={4}
                   required
                   value={comment}

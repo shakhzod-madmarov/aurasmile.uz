@@ -174,7 +174,7 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left: Service + Date + Time Picker */}
-          <div className="aura-card p-6 sm:p-8 lg:col-span-7">
+          <div className="aura-card min-w-0 p-6 sm:p-8 lg:col-span-7">
             <div className="space-y-7">
               <div>
                 <label
@@ -192,18 +192,18 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
                 >
                   {BOOKING_SERVICES.map((item) => (
                     <option key={item.id} value={item.id}>
-                      {t(item.title)} — ({item.durationMin} min • {t(item.priceRange)})
+                      {t(item.title)} — ({item.durationMin} {t({ uz: "daq", ru: "мин", en: "min" })} • {t(item.priceRange)})
                     </option>
                   ))}
                 </select>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <p className="mb-2.5 font-display text-sm font-bold text-brand-ink">
                   <span className="mr-1.5 text-[#478D8B]">02.</span>
                   {t(BOOKING_UI.fields.date)}
                 </p>
-                <div className="no-scrollbar flex gap-2.5 overflow-x-auto pb-2">
+                <div className="no-scrollbar flex max-w-full gap-2.5 overflow-x-auto pb-2">
                   {loadingSlots ? (
                     <div className="h-12 w-full animate-pulse rounded-xl bg-[#EEF9F9]" />
                   ) : (
@@ -220,9 +220,11 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
                               : "border-[#478D8B]/20 bg-white text-brand-ink hover:border-[#478D8B]"
                           }`}
                         >
-                          <div>{formatReadableDate(day.date, lang)}</div>
+                          <time dateTime={day.date} className="block">
+                            {formatReadableDate(day.date, lang)}
+                          </time>
                           <div className={`mt-0.5 text-[11px] ${active ? "text-[#D9F2F1]" : "text-ink-muted"}`}>
-                            {day.slots.length} slot
+                            {day.slots.length} {t({ uz: "bo'sh vaqt", ru: "слотов", en: "slots" })}
                           </div>
                         </button>
                       );
@@ -265,7 +267,7 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
           </div>
 
           {/* Right: Patient Details or Confirmed Ticket */}
-          <div className="aura-card p-6 sm:p-8 lg:col-span-5">
+          <div className="aura-card min-w-0 p-6 sm:p-8 lg:col-span-5">
             {resultReceipt ? (
               <div className="flex h-full flex-col justify-between space-y-5">
                 <div className="space-y-4">

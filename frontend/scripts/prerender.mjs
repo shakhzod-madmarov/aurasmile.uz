@@ -15,11 +15,14 @@ const escapeAttr = (str = "") =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
+/**
+ * Safely injects replacement HTML/text without evaluating `$$` / `$&` / `$1` tokens.
+ */
 const replaceOrInject = (html, regex, replacement) => {
   if (regex.test(html)) {
-    return html.replace(regex, replacement);
+    return html.replace(regex, () => replacement);
   }
-  return html.replace("</head>", `  ${replacement}\n  </head>`);
+  return html.replace("</head>", () => `    ${replacement}\n  </head>`);
 };
 
 const stripTags = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -28,14 +31,19 @@ const applySeoHead = (templateHtml, seo, fallbackLang) => {
   let out = templateHtml;
   const lang = seo?.lang || fallbackLang || "uz";
 
-  out = out.replace(/<html\s+lang=["'][^"']*["']/, `<html lang="${escapeAttr(lang)}"`);
+  out = out.replace(/<html\s+lang=["'][^"']*["']/, () => `<html lang="${escapeAttr(lang)}"`);
 
   if (seo?.title) {
-    out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttr(seo.title)}</title>`);
+    out = out.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeAttr(seo.title)}</title>`);
     out = replaceOrInject(
       out,
       /<meta\s+property=["']og:title["'][^>]*>/i,
       `<meta property="og:title" content="${escapeAttr(seo.title)}" />`,
+    );
+    out = replaceOrInject(
+      out,
+      /<meta\s+property=["']og:image:alt["'][^>]*>/i,
+      `<meta property="og:image:alt" content="${escapeAttr(seo.title)}" />`,
     );
     out = replaceOrInject(
       out,
@@ -70,53 +78,92 @@ const applySeoHead = (templateHtml, seo, fallbackLang) => {
     );
   }
 
+  const robotsContent =
+    seo?.robotsContent ||
+    (seo?.noindex
+      ? "noindex, nofollow"
+      : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
   out = replaceOrInject(
     out,
     /<meta\s+name=["']robots["'][^>]*>/i,
-    `<meta name="robots" content="${seo?.noindex ? "noindex, nofollow" : "index, follow"}" />`,
+    `<meta name="robots" content="${escapeAttr(robotsContent)}" />`,
+  );
+  out = replaceOrInject(
+    out,
+    /<meta\s+name=["']googlebot["'][^>]*>/i,
+    `<meta name="googlebot" content="${escapeAttr(robotsContent)}" />`,
+  );
+  out = replaceOrInject(
+    out,
+    /<meta\s+name=["']yandex["'][^>]*>/i,
+    `<meta name="yandex" content="${escapeAttr(robotsContent)}" />`,
   );
 
+  if (seo?.geoPlacename) {
+    out = replaceOrInject(
+      out,
+      /<meta\s+name=["']geo\.placename["'][^>]*>/i,
+      `<meta name="geo.placename" content="${escapeAttr(seo.geoPlacename)}" />`,
+    );
+  }
+
+  if (seo?.canonicalUrl) {
+    out = replaceOrInject(
+      out,
+      /<meta\s+property=["']og:url["'][^>]*>/i,
+      `<meta property="og:url" content="${escapeAttr(seo.canonicalUrl)}" />`,
+    );
+  }
+
+  // Strip baseline alternates cleanly before conditionally adding route-specific canonical + hreflang.
+  out = out.replace(/^\s*<link\s+rel=["']alternate["'][^>]*hreflang=[^>]*>\s*\n?/gim, "");
   if (seo?.canonicalUrl && !seo?.noindex) {
     out = replaceOrInject(
       out,
       /<link\s+rel=["']canonical["'][^>]*>/i,
       `<link rel="canonical" href="${escapeAttr(seo.canonicalUrl)}" />`,
     );
-    out = replaceOrInject(
-      out,
-      /<meta\s+property=["']og:url["'][^>]*>/i,
-      `<meta property="og:url" content="${escapeAttr(seo.canonicalUrl)}" />`,
-    );
   } else if (seo?.noindex) {
-    out = out.replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, "");
+    out = out.replace(/^\s*<link\s+rel=["']canonical["'][^>]*>\s*\n?/gim, "");
   }
 
-  const ogLocale = lang === "ru" ? "ru_RU" : lang === "en" ? "en_US" : "uz_UZ";
+  const ogLocale = seo?.ogLocale || (lang === "ru" ? "ru_RU" : lang === "en" ? "en_US" : "uz_UZ");
   out = replaceOrInject(
     out,
     /<meta\s+property=["']og:locale["'][^>]*>/i,
-    `<meta property="og:locale" content="${ogLocale}" />`,
+    `<meta property="og:locale" content="${escapeAttr(ogLocale)}" />`,
   );
+  out = out.replace(/^\s*<meta\s+property=["']og:locale:alternate["'][^>]*>\s*\n?/gim, "");
+  const altLocales = Array.isArray(seo?.alternateLocales)
+    ? seo.alternateLocales
+    : ["uz_UZ", "ru_RU", "en_US"].filter((loc) => loc !== ogLocale);
+  if (altLocales.length > 0) {
+    const altMetaTags = altLocales
+      .map((loc) => `<meta property="og:locale:alternate" content="${escapeAttr(loc)}" />`)
+      .join("\n    ");
+    out = out.replace(/<meta\s+property=["']og:locale["'][^>]*>/i, (m) => `${m}\n    ${altMetaTags}`);
+  }
 
-  if (Array.isArray(seo?.alternates) && seo.alternates.length > 0) {
+  if (Array.isArray(seo?.alternates) && seo.alternates.length > 0 && !seo?.noindex) {
     const hreflangLinks = seo.alternates
       .map(
         (alt) =>
           `<link rel="alternate" hreflang="${escapeAttr(alt.hreflang)}" href="${escapeAttr(alt.href)}" />`,
       )
       .join("\n    ");
-    out = out.replace("</head>", `    ${hreflangLinks}\n  </head>`);
+    out = out.replace(/<link\s+rel=["']canonical["'][^>]*>/i, (m) => `${m}\n    ${hreflangLinks}`);
   }
 
-  if (seo?.jsonLd) {
-    out = out.replace(
-      /<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi,
-      "",
-    );
-    const ldScript = `<script type="application/ld+json" data-prerendered="true">\n${JSON.stringify(
+  // Always strip baseline schema tags first so `404.html` never leaks homepage structured data.
+  out = out.replace(
+    /^\s*<script\s+[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*\n?/gim,
+    "",
+  );
+  if (seo?.jsonLd && !seo?.noindex) {
+    const ldScript = `<script id="seo-schema-json" type="application/ld+json">\n${JSON.stringify(
       seo.jsonLd,
     )}\n    </script>`;
-    out = out.replace("</head>", `    ${ldScript}\n  </head>`);
+    out = out.replace("</head>", () => `    ${ldScript}\n  </head>`);
   }
 
   return out;
@@ -139,7 +186,7 @@ const run = async () => {
       throw new Error(`Missing <h1> heading on rendered route ${route.urlPath}`);
     }
 
-    const withBody = templateHtml.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+    const withBody = templateHtml.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
     const finalHtml = applySeoHead(withBody, seo, route.lang);
 
     const outPath =
@@ -151,11 +198,10 @@ const run = async () => {
     fs.writeFileSync(outPath, finalHtml, "utf8");
   }
 
-  // Render 404.html fallback
   const notFoundRender = render("/__not-found__");
   const notFoundBody = templateHtml.replace(
     '<div id="root"></div>',
-    `<div id="root">${notFoundRender.html}</div>`,
+    () => `<div id="root">${notFoundRender.html}</div>`,
   );
   const final404 = applySeoHead(notFoundBody, notFoundRender.seo, "uz");
   fs.writeFileSync(path.join(DIST_DIR, "404.html"), final404, "utf8");

@@ -1,3 +1,5 @@
+import { useId } from "react";
+import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { ClinicLocationMap } from "../components/ClinicLocationMap";
 import { InlineBookingSection } from "../components/InlineBookingSection";
 import { ClockIcon, InstagramIcon, MapPinIcon, PhoneIcon, TelegramIcon } from "../components/MedicalIcons";
@@ -11,16 +13,19 @@ import { buildDentistSchemaGraph } from "../utils/structuredData";
 export const Contact = () => {
   const { lang, t } = useLanguage();
   const meta = getSeoMeta("/aloqa", lang);
+  const heroHeadingId = useId();
+
+  const breadcrumbs = [
+    { name: t(UI_COPY.nav.links[0].label), path: "/" },
+    { name: t(UI_COPY.nav.links[4].label), path: "/aloqa" },
+  ];
 
   const jsonLd = buildDentistSchemaGraph({
     lang,
     pathname: "/aloqa",
     pageTitle: meta.title,
     pageDescription: meta.description,
-    breadcrumbs: [
-      { name: t(UI_COPY.nav.links[0].label), path: "/" },
-      { name: t(UI_COPY.nav.links[4].label), path: "/aloqa" },
-    ],
+    breadcrumbs,
   });
 
   return (
@@ -34,10 +39,11 @@ export const Contact = () => {
         jsonLd={jsonLd}
       />
 
-      <section className="aura-mesh-bg py-14 sm:py-20 border-b border-[#478D8B]/15">
+      <section aria-labelledby={heroHeadingId} className="aura-mesh-bg border-b border-[#478D8B]/15 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <BreadcrumbNav items={breadcrumbs} />
           <span className="aura-pill-teal">{t(CLINIC.hours.badge)}</span>
-          <h1 className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-5xl">
+          <h1 id={heroHeadingId} className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-5xl">
             {t({
               uz: "Aura Smile bilan",
               ru: "Свяжитесь с",
@@ -59,68 +65,80 @@ export const Contact = () => {
             })}
           </p>
 
+          <h2 className="sr-only">
+            {t({ uz: "Bog'lanish usullari", ru: "Способы связи", en: "Contact channels" })}
+          </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {CLINIC.phones.map((phone) => (
-              <a key={phone.raw} href={phone.href} className="aura-card flex flex-col justify-between p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#478D8B]/20 bg-[#F1F9F8] text-[#377270]">
-                  <PhoneIcon className="h-4 w-4" />
+              <article key={phone.raw}>
+                <a href={phone.href} className="aura-card flex h-full flex-col justify-between p-6">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#478D8B]/20 bg-[#F1F9F8] text-[#377270]">
+                    <PhoneIcon className="h-4 w-4" />
+                  </span>
+                  <div className="mt-4">
+                    <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+                      {t(phone.label)}
+                    </h3>
+                    <div className="mt-1 font-display text-lg font-bold text-brand-ink">
+                      {phone.display}
+                    </div>
+                  </div>
+                </a>
+              </article>
+            ))}
+
+            <article>
+              <a
+                href={CLINIC.social.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="aura-card flex h-full flex-col justify-between p-6"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8BBFBD]/60 bg-brand-skySoft text-[#244E4D]">
+                  <TelegramIcon className="h-4 w-4" />
                 </span>
                 <div className="mt-4">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
-                    {t(phone.label)}
-                  </div>
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Telegram</h3>
                   <div className="mt-1 font-display text-lg font-bold text-brand-ink">
-                    {phone.display}
+                    {CLINIC.social.telegramHandle}
                   </div>
                 </div>
               </a>
-            ))}
+            </article>
 
-            <a
-              href={CLINIC.social.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="aura-card flex flex-col justify-between p-6"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8BBFBD]/60 bg-brand-skySoft text-[#244E4D]">
-                <TelegramIcon className="h-4 w-4" />
-              </span>
-              <div className="mt-4">
-                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Telegram</div>
-                <div className="mt-1 font-display text-lg font-bold text-brand-ink">
-                  {CLINIC.social.telegramHandle}
+            <article>
+              <a
+                href={CLINIC.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="aura-card flex h-full flex-col justify-between p-6"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-orange/25 bg-[#FFF8E6] text-brand-orangeDark">
+                  <InstagramIcon className="h-4 w-4" />
+                </span>
+                <div className="mt-4">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Instagram</h3>
+                  <div className="mt-1 font-display text-lg font-bold text-brand-ink">
+                    {CLINIC.social.instagramHandle}
+                  </div>
                 </div>
-              </div>
-            </a>
-
-            <a
-              href={CLINIC.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="aura-card flex flex-col justify-between p-6"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-orange/25 bg-[#FFF8E6] text-brand-orangeDark">
-                <InstagramIcon className="h-4 w-4" />
-              </span>
-              <div className="mt-4">
-                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Instagram</div>
-                <div className="mt-1 font-display text-lg font-bold text-brand-ink">
-                  {CLINIC.social.instagramHandle}
-                </div>
-              </div>
-            </a>
+              </a>
+            </article>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-6 rounded-2xl border border-[#478D8B]/20 bg-white p-5 text-sm font-semibold text-brand-ink shadow-sm">
-            <span className="inline-flex items-center gap-2">
-              <ClockIcon className="h-4 w-4 text-[#478D8B]" />
-              <span>{t(CLINIC.hours.schedule)}</span>
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <MapPinIcon className="h-4 w-4 text-brand-orangeDark" />
-              <span>{t(CLINIC.address)}</span>
-            </span>
-          </div>
+          <address className="not-italic mt-6 space-y-2 rounded-2xl border border-[#478D8B]/20 bg-white p-5 text-sm font-semibold text-brand-ink shadow-sm">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span className="inline-flex items-center gap-2">
+                <ClockIcon className="h-4 w-4 text-[#478D8B]" />
+                <time dateTime="Mo-Su 00:00-24:00">{t(CLINIC.hours.schedule)}</time>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <MapPinIcon className="h-4 w-4 text-brand-orangeDark" />
+                <span>{t(CLINIC.address)}</span>
+              </span>
+            </div>
+            <p className="text-xs font-medium text-ink-muted">{t(CLINIC.landmarks)}</p>
+          </address>
         </div>
       </section>
 

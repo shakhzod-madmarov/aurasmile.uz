@@ -1,85 +1,28 @@
-import { useState } from "react";
-import { ASSETS } from "../assets/assets";
+import { useId, useState } from "react";
+import { CLINIC } from "../constants/clinic";
+import { CLINIC_ROOMS } from "../constants/clinicRooms";
 import { useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
 
-const ROOMS = [
-  {
-    id: "room1",
-    image: ASSETS.clinic.room1,
-    badge: { uz: "Kabinet №1", ru: "Кабинет №1", en: "Suite 01" },
-    title: {
-      uz: "Zamonaviy stomatologik qurilma va steril muhit",
-      ru: "Современная установка и стерильный приём",
-      en: "Modern Dental Unit & Sterile Suite",
-    },
-    desc: {
-      uz: "Aniq yoritish, ergonomik kreslo va har bir bemor uchun oldindan muhrlangan shaxsiy steril asboblar paketi.",
-      ru: "Бестеневое освещение, эргономичное кресло и индивидуальные стерильные наборы инструментов.",
-      en: "Precision LED lighting, ergonomic chair, and individually sealed instrument pouches opened chairside.",
-    },
-  },
-  {
-    id: "room2",
-    image: ASSETS.clinic.room2,
-    badge: { uz: "Kabinet №2", ru: "Кабинет №2", en: "Suite 02" },
-    title: {
-      uz: "Shisha to'siqli yorug' va sokin davolash xonasi",
-      ru: "Светлый кабинет с перегородками для комфорта",
-      en: "Bright Glass-Partitioned Clinical Suite",
-    },
-    desc: {
-      uz: "2.5x / 3.5x binokulyar lupa va MyClinic raqamli fotoprotokol nazoratida badiiy restavratsiya va endodontiya.",
-      ru: "Художественная реставрация и эндодонтия под бинокулярами 2.5x / 3.5x с фотоконтролем MyClinic.",
-      en: "Anatomical restorations and root canal care under 2.5x/3.5x loupes with live MyClinic photo logging.",
-    },
-  },
-  {
-    id: "lobby",
-    image: ASSETS.clinic.lobby,
-    badge: { uz: "Kutish xonasi", ru: "Зона ожидания", en: "Lounge" },
-    title: {
-      uz: "Qulay kutish xonasi va tish parvarishi burchagi",
-      ru: "Комфортная зона ожидания и витрина гигиены",
-      en: "Welcoming Patient Lounge & Care Corner",
-    },
-    desc: {
-      uz: "Bemorlar navbatini sokin muhitda kutishi hamda uy sharoitida tish parvarishi vositalari bilan tanishishi uchun qulay makon.",
-      ru: "Спокойная обстановка для ожидания приёма и подбора профессиональных средств домашнего ухода.",
-      en: "Calm marble waiting lounge stocked with dentist-recommended hygiene guides and oral care essentials.",
-    },
-  },
-  {
-    id: "reception",
-    image: ASSETS.clinic.reception,
-    badge: { uz: "24/7 Qabulxona", ru: "Регистратура 24/7", en: "Reception 24/7" },
-    title: {
-      uz: "Aura Smile markaziy qabulxona stoli",
-      ru: "Центральный ресепшн Aura Smile",
-      en: "Aura Smile Welcome & Check-In",
-    },
-    desc: {
-      uz: "Tunu-kun 24/7 navbatchi administrator sizni kutib oladi, shartnoma rasmiylashtiradi va MyClinic bazasida karta ochadi.",
-      ru: "Администратор 24/7 встретит вас, оформит договор с гарантией и заведёт карту в MyClinic.",
-      en: "Round-the-clock reception team handling instant check-in, formal warranty contracts, and MyClinic records.",
-    },
-  },
-];
-
 export const ClinicTourShowcase = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { openBooking } = useBooking();
   const [activeIndex, setActiveIndex] = useState(0);
+  const headingId = useId();
 
-  const activeRoom = ROOMS[activeIndex] || ROOMS[0];
+  const activeRoom = CLINIC_ROOMS[activeIndex] || CLINIC_ROOMS[0];
+  const cityLabel = CLINIC.addressParts.locality[lang] || CLINIC.addressParts.locality.uz;
+  const streetLabel = CLINIC.addressParts.streetAddress[lang] || CLINIC.addressParts.streetAddress.uz;
 
   return (
-    <section className="aura-mesh-bg py-20">
+    <section aria-labelledby={headingId} className="aura-mesh-bg py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col justify-between gap-4 border-b border-amber-900/10 pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="aura-pill-teal">Jizzax • Toshloq MFY, Gavhar ko&apos;chasi, 85</span>
-            <h2 className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
+            <span className="aura-pill-teal">
+              {cityLabel} • {streetLabel}
+            </span>
+            <h2 id={headingId} className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
               {t({ uz: "Klinikamizning", ru: "Реальные", en: "Inside Our" })}{" "}
               <span className="font-editorial text-[#2E6A68]">
                 {t({ uz: "real kabinetlari", ru: "кабинеты клиники", en: "Jizzakh suites" })}
@@ -99,7 +42,7 @@ export const ClinicTourShowcase = () => {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Active Room Photo */}
           <div className="lg:col-span-7">
-            <div className="aura-photo-frame bg-white">
+            <figure className="aura-photo-frame m-0 bg-white">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white">
                 <img
                   src={activeRoom.image}
@@ -107,7 +50,7 @@ export const ClinicTourShowcase = () => {
                   className="aura-photo-img h-full w-full object-cover object-center transition-all duration-500"
                 />
               </div>
-              <div className="px-4 py-4">
+              <figcaption className="px-4 py-4">
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#478D8B]">
                   {t(activeRoom.badge)}
                 </span>
@@ -115,18 +58,19 @@ export const ClinicTourShowcase = () => {
                   {t(activeRoom.title)}
                 </h3>
                 <p className="mt-1 text-sm leading-relaxed text-ink-muted">{t(activeRoom.desc)}</p>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           </div>
 
           {/* Room Selector List */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            {ROOMS.map((room, idx) => {
+            {CLINIC_ROOMS.map((room, idx) => {
               const selected = idx === activeIndex;
               return (
                 <button
                   key={room.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => setActiveIndex(idx)}
                   className={`flex items-center gap-4 rounded-2xl border p-3.5 text-left transition-all ${
                     selected

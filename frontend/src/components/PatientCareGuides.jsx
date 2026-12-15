@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 
 const GUIDES = [
@@ -86,15 +86,17 @@ export const PatientCareGuides = () => {
   const { lang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState(0);
   const current = GUIDES[activeTab] || GUIDES[0];
+  const baseId = useId();
+  const headingId = `${baseId}-heading`;
 
   return (
-    <section className="py-16 bg-surface-warm border-t border-[#478D8B]/15">
+    <section aria-labelledby={headingId} className="border-t border-[#478D8B]/15 bg-surface-warm py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="aura-pill-teal">
             {t({ uz: "Doimiy aloqa va parvarish", ru: "Памятка пациента", en: "Post-Visit Patient Care" })}
           </span>
-          <h2 className="mt-4 font-display text-3xl font-bold text-brand-ink">
+          <h2 id={headingId} className="mt-4 font-display text-3xl font-bold text-brand-ink">
             {t({
               uz: "Davolashdan keyin tishlarni asrash",
               ru: "Рекомендации для долгосрочного результата",
@@ -103,11 +105,13 @@ export const PatientCareGuides = () => {
           </h2>
         </div>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-2">
+        <div role="tablist" aria-labelledby={headingId} className="mt-8 flex flex-wrap justify-center gap-2">
           {GUIDES.map((g, idx) => (
             <button
               key={g.id}
               type="button"
+              role="tab"
+              aria-selected={idx === activeTab}
               onClick={() => setActiveTab(idx)}
               className={`rounded-full border px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
                 idx === activeTab
@@ -120,19 +124,19 @@ export const PatientCareGuides = () => {
           ))}
         </div>
 
-        <div className="aura-card mt-6 p-6 sm:p-8">
+        <article role="tabpanel" className="aura-card mt-6 p-6 sm:p-8">
           <h3 className="font-display text-xl font-bold text-brand-ink">{t(current.title)}</h3>
-          <ul className="mt-5 space-y-3.5">
+          <ol className="mt-5 space-y-3.5">
             {(current.points[lang] || current.points.uz).map((line, i) => (
               <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-ink-muted">
-                <span className="mt-0.5 font-display text-sm font-extrabold text-[#478D8B]">
+                <span className="mt-0.5 font-display text-sm font-extrabold text-[#478D8B]" aria-hidden="true">
                   0{i + 1}.
                 </span>
                 <span>{line}</span>
               </li>
             ))}
-          </ul>
-        </div>
+          </ol>
+        </article>
       </div>
     </section>
   );

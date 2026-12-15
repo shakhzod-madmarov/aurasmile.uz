@@ -111,18 +111,3 @@ export const formatReadableDate = (isoStr, lang = "uz") => {
   const weekday = getLocalizedWeekday(isoStr, lang);
   return `${day} ${months[month - 1]} (${weekday})`;
 };
-
-/**
- * Validates `DD.MM.YYYY` display dates strictly without rolling invalid dates forward.
- */
-export const isValidDisplayDate = (displayStr) => {
-  const match = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(displayStr || "").trim());
-  if (!match) return false;
-  const [, dd, mm, yyyy] = match;
-  const day = Number(dd);
-  const month = Number(mm);
-  const year = Number(yyyy);
-  if (year < 1920 || year > 2100 || month < 1 || month > 12) return false;
-  const dt = new Date(Date.UTC(year, month - 1, day));
-  return dt.getUTCFullYear() === year && dt.getUTCMonth() === month - 1 && dt.getUTCDate() === day;
-};

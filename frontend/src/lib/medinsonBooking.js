@@ -299,8 +299,3 @@ export const submitDentistBooking = async ({
     telegramChannelUrl: CLINIC.social.telegram,
   };
 };
-
-export const useClinicHours = () => ({
-  isOpen247: true,
-  isCurrentlyOpen: true,
-});

@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ASSETS } from "../assets/assets";
 import { useLanguage } from "../context/LanguageContext";
-import { useModalA11y } from "../hooks/useModalA11y";
 import { DentalSticker } from "./DentalSticker";
-import { CameraIcon, CloseIcon } from "./MedicalIcons";
+import { CameraIcon } from "./MedicalIcons";
+import { PosterLightboxModal } from "./PosterLightboxModal";
 
 const PROTOCOLS = [
   {
@@ -75,16 +75,16 @@ const PROTOCOLS = [
 export const QualityProtocolFeatures = () => {
   const { t } = useLanguage();
   const [modalPoster, setModalPoster] = useState(null);
-  const modalRef = useModalA11y(Boolean(modalPoster), () => setModalPoster(null));
+  const headingId = useId();
 
   return (
-    <section className="border-y border-amber-900/10 bg-white py-20">
+    <section aria-labelledby={headingId} className="border-y border-amber-900/10 bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="aura-pill-teal">
             {t({ uz: "Sifat nazorati", ru: "Стандарты качества", en: "Clinical Standard" })}
           </span>
-          <h2 className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
+          <h2 id={headingId} className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
             {t({
               uz: "Marketing emas —",
               ru: "Не маркетинг —",
@@ -109,7 +109,7 @@ export const QualityProtocolFeatures = () => {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PROTOCOLS.map((item) => (
-            <div
+            <article
               key={item.id}
               className="group aura-card flex flex-col justify-between bg-surface-warm p-6"
             >
@@ -140,44 +140,17 @@ export const QualityProtocolFeatures = () => {
                   {t({ uz: "Katalog sahifasini ochish", ru: "Открыть страницу каталога", en: "Inspect catalog page" })}
                 </span>
               </button>
-            </div>
+            </article>
           ))}
         </div>
       </div>
 
-      {modalPoster && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t(modalPoster.title)}
-          onClick={() => setModalPoster(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-        >
-          <div
-            ref={modalRef}
-            tabIndex={-1}
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
-          >
-            <div className="mb-3 flex items-center justify-between gap-4">
-              <h3 className="font-display text-lg font-bold text-brand-ink">{t(modalPoster.title)}</h3>
-              <button
-                type="button"
-                onClick={() => setModalPoster(null)}
-                aria-label="Close"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-amber-900/15 bg-surface-warm text-brand-ink hover:bg-brand-cream"
-              >
-                <CloseIcon className="h-4 w-4" />
-              </button>
-            </div>
-            <img
-              src={modalPoster.poster}
-              alt={t(modalPoster.title)}
-              className="mx-auto max-h-[75vh] w-auto rounded-xl border border-amber-900/10 object-contain"
-            />
-          </div>
-        </div>
-      )}
+      <PosterLightboxModal
+        isOpen={Boolean(modalPoster)}
+        onClose={() => setModalPoster(null)}
+        title={modalPoster ? t(modalPoster.title) : ""}
+        src={modalPoster?.poster}
+      />
     </section>
   );
 };

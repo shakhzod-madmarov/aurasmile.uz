@@ -1,6 +1,3 @@
-import heroSmile from "./hero_smile.webp";
-import logoEmblem from "./logo_emblem.webp";
-
 import clinicLobby from "./clinic_lobby.webp";
 import clinicReception from "./clinic_reception.webp";
 import clinicRoom1 from "./clinic_room_1.webp";
@@ -36,8 +33,6 @@ import posterHygieneAirflow from "./poster_hygiene_airflow.webp";
 import posterSmileTransformation from "./poster_smile_transformation.webp";
 
 export const ASSETS = {
-  heroSmile,
-  logoEmblem,
   clinic: {
     lobby: clinicLobby,
     reception: clinicReception,

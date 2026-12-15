@@ -1,17 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ASSETS } from "../assets/assets";
 import { ClinicalStandardsComparison } from "../components/ClinicalStandardsComparison";
 import { ClinicTourShowcase } from "../components/ClinicTourShowcase";
-import { PhotoSealSticker } from "../components/DentalSticker";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { InlineBookingSection } from "../components/InlineBookingSection";
-import { Interactive3DTilt } from "../components/Interactive3DTilt";
 import { InteractiveTreatmentPlanner } from "../components/InteractiveTreatmentPlanner";
-import { PhoneIcon, ServiceIcon, VolumeMuteIcon, VolumeUpIcon } from "../components/MedicalIcons";
+import { PhoneIcon, VolumeMuteIcon, VolumeUpIcon } from "../components/MedicalIcons";
 import { PatientCareGuides } from "../components/PatientCareGuides";
 import { QualityProtocolFeatures } from "../components/QualityProtocolFeatures";
 import { Seo } from "../components/Seo";
+import { ServiceCard } from "../components/ServiceCard";
 import { SmileAssessmentWizard } from "../components/SmileAssessmentWizard";
 import { TrustStickers } from "../components/TrustStickers";
 import { CLINIC } from "../constants/clinic";
@@ -39,6 +37,7 @@ export const Home = () => {
   const isHeaderInViewRef = useRef(true);
   const userExplicitlyMutedRef = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
+  const servicesHeadingId = useId();
 
   useEffect(() => {
     const video = bgVideoRef.current;
@@ -111,7 +110,8 @@ export const Home = () => {
     pageTitle: meta.title,
     pageDescription: meta.description,
     faqs: CLINIC_FAQS,
-    breadcrumbs: [{ name: t(UI_COPY.nav.links[0].label), path: "/" }],
+    includeHeroVideo: true,
+    includeCatalog: true,
   });
 
   const heroStats = {
@@ -288,13 +288,13 @@ export const Home = () => {
 
       <TrustStickers />
 
-      {/* 8 Specialties Editorial Grid with Die-Cut Stickers & Medical Icons */}
-      <section className="bg-surface-warm py-20">
+      {/* 8 Specialties Editorial Grid */}
+      <section aria-labelledby={servicesHeadingId} className="bg-surface-warm py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14 flex flex-col justify-between gap-4 border-b border-[#478D8B]/15 pb-8 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <span className="aura-pill-teal">{t(UI_COPY.sections.servicesEyebrow)}</span>
-              <h2 className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
+              <h2 id={servicesHeadingId} className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
                 {t(UI_COPY.sections.servicesTitle)}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-muted">
@@ -308,66 +308,13 @@ export const Home = () => {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((svc, idx) => (
-              <Interactive3DTilt key={svc.slug}>
-                <article className="group aura-card flex h-full flex-col overflow-hidden">
-                  <Link
-                    to={localizePath(`/xizmatlar/${svc.slug}`, lang)}
-                    className="relative block aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#EEF9F9] via-white to-[#FFF8D8]/60 p-1.5 pb-0"
-                  >
-                    <img
-                      src={ASSETS.treatments[svc.imageKey]}
-                      alt={t(svc.title)}
-                      loading="lazy"
-                      className="aura-photo-img h-full w-full rounded-t-xl object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="pointer-events-none absolute left-3 top-3 z-10">
-                      <PhotoSealSticker
-                        title={svc.stickerLabel || t(svc.badge)}
-                        sub={`0${idx + 1} • PROTOCOL`}
-                        tone={idx % 2 === 0 ? "teal" : "gold"}
-                      />
-                    </div>
-                  </Link>
-
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <div className="flex items-start gap-2.5">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#8BBFBD]/40 bg-[#EEF9F9] text-[#377270]">
-                          <ServiceIcon name={svc.iconName} className="h-5 w-5" />
-                        </span>
-                        <h3 className="font-display text-[17px] font-bold leading-snug text-brand-ink">
-                          <Link
-                            to={localizePath(`/xizmatlar/${svc.slug}`, lang)}
-                            className="transition-colors hover:text-[#377270]"
-                          >
-                            {t(svc.title)}
-                          </Link>
-                        </h3>
-                      </div>
-
-                      <p className="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                        {t(svc.shortDesc)}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#478D8B]/10 pt-4">
-                      <Link
-                        to={localizePath(`/xizmatlar/${svc.slug}`, lang)}
-                        className="text-xs font-bold text-[#377270] transition-colors hover:text-brand-orangeDark"
-                      >
-                        {t(UI_COPY.sections.detailsBtn)} →
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => openBooking({ serviceId: svc.bookingId, source: "home-card" })}
-                        className="rounded-full border border-brand-orange/25 bg-brand-cream/40 px-3.5 py-1 text-xs font-semibold text-brand-ink transition-colors hover:border-brand-orangeDark hover:bg-brand-orangeDark hover:text-white"
-                      >
-                        {t(UI_COPY.nav.bookBtn)}
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              </Interactive3DTilt>
+              <ServiceCard
+                key={svc.slug}
+                service={svc}
+                index={idx}
+                variant="compact"
+                bookingSource="home-card"
+              />
             ))}
           </div>
         </div>

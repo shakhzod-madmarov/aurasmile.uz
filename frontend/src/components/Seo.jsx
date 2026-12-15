@@ -3,6 +3,14 @@ import { CLINIC } from "../constants/clinic";
 import { PrerenderContext, SEO_MARKER_TYPE } from "../context/SeoCollector";
 import { LANGS, toCanonicalUrl } from "../utils/language";
 
+const LOCALE_BY_LANG = {
+  uz: "uz_UZ",
+  ru: "ru_RU",
+  en: "en_US",
+};
+
+const RICH_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+
 const upsertMeta = (attrName, attrValue, content) => {
   if (!content) return;
   let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
@@ -29,8 +37,8 @@ const upsertLink = (rel, href, extraAttrs = {}) => {
 };
 
 /**
- * Synchronizes page `<title>`, canonical URL, Open Graph tags, `hreflang` alternates,
- * and Schema.org JSON-LD both in browser DOM and during static SSR prerendering.
+ * Synchronizes `<title>`, canonical URL, geo & robots directives, Open Graph + alternates,
+ * `hreflang` links, and a single Schema.org JSON-LD graph across browser navigation and SSR.
  */
 export const Seo = ({
   title,
@@ -43,50 +51,107 @@ export const Seo = ({
 }) => {
   const isPrerendering = useContext(PrerenderContext);
   const canonicalUrl = toCanonicalUrl(CLINIC.siteUrl, pathname, lang);
+  const ogLocale = LOCALE_BY_LANG[lang] || "uz_UZ";
+  const alternateLocales = Object.entries(LOCALE_BY_LANG)
+    .filter(([code]) => code !== lang)
+    .map(([, loc]) => loc);
 
-  const alternates = LANGS.map((code) => ({
-    hreflang: code,
-    href: toCanonicalUrl(CLINIC.siteUrl, pathname, code),
-  }));
-  alternates.push({
-    hreflang: "x-default",
-    href: toCanonicalUrl(CLINIC.siteUrl, pathname, "uz"),
-  });
+  const alternates = noindex
+    ? []
+    : [
+        ...LANGS.map((code) => ({
+          hreflang: code,
+          href: toCanonicalUrl(CLINIC.siteUrl, pathname, code),
+        })),
+        {
+          hreflang: "x-default",
+          href: toCanonicalUrl(CLINIC.siteUrl, pathname, "uz"),
+        },
+      ];
+
+  const alternatesJson = JSON.stringify(alternates);
+  const schemaJson = jsonLd ? JSON.stringify(jsonLd) : "";
+  const robotsContent = noindex ? "noindex, nofollow" : RICH_ROBOTS;
+  const geoPlacename = `${CLINIC.addressParts.locality[lang] || "Jizzax"}, ${
+    CLINIC.addressParts.region[lang] || "Jizzax viloyati"
+  }, Uzbekistan`;
 
   useEffect(() => {
     if (isPrerendering || typeof document === "undefined") return;
 
     document.documentElement.lang = lang;
     document.title = title;
+
     upsertMeta("name", "description", description);
     upsertMeta("name", "keywords", keywords);
-    upsertMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
+    upsertMeta("name", "robots", robotsContent);
+    upsertMeta("name", "googlebot", robotsContent);
+    upsertMeta("name", "yandex", robotsContent);
+    upsertMeta("name", "geo.region", "UZ-JI");
+    upsertMeta("name", "geo.placename", geoPlacename);
+    upsertMeta("name", "geo.position", `${CLINIC.geo.lat};${CLINIC.geo.lng}`);
+    upsertMeta("name", "ICBM", `${CLINIC.geo.lat}, ${CLINIC.geo.lng}`);
 
     upsertMeta("property", "og:title", title);
     upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:url", canonicalUrl);
     upsertMeta("property", "og:image", `${CLINIC.siteUrl}/aurasmile_og.jpg`);
-    upsertMeta("property", "og:locale", lang === "ru" ? "ru_RU" : lang === "en" ? "en_US" : "uz_UZ");
+    upsertMeta("property", "og:image:alt", title);
+    upsertMeta("property", "og:locale", ogLocale);
+
+    document.head
+      .querySelectorAll('meta[property="og:locale:alternate"]')
+      .forEach((node) => node.remove());
+    alternateLocales.forEach((loc) => {
+      const altMeta = document.createElement("meta");
+      altMeta.setAttribute("property", "og:locale:alternate");
+      altMeta.setAttribute("content", loc);
+      document.head.appendChild(altMeta);
+    });
 
     upsertMeta("name", "twitter:title", title);
     upsertMeta("name", "twitter:description", description);
 
-    if (!noindex) {
+    if (noindex) {
+      document.head.querySelectorAll('link[rel="canonical"]').forEach((n) => n.remove());
+      document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove());
+    } else {
       upsertLink("canonical", canonicalUrl);
-      alternates.forEach((alt) => upsertLink("alternate", alt.href, { hreflang: alt.hreflang }));
+      const parsedAlts = JSON.parse(alternatesJson);
+      parsedAlts.forEach((alt) => upsertLink("alternate", alt.href, { hreflang: alt.hreflang }));
     }
 
-    if (jsonLd) {
-      let scriptEl = document.head.querySelector('script[data-route-jsonld="true"]');
+    document.head
+      .querySelectorAll('script[type="application/ld+json"]:not(#seo-schema-json)')
+      .forEach((n) => n.remove());
+
+    let scriptEl = document.getElementById("seo-schema-json");
+    if (schemaJson) {
       if (!scriptEl) {
         scriptEl = document.createElement("script");
+        scriptEl.id = "seo-schema-json";
         scriptEl.type = "application/ld+json";
-        scriptEl.setAttribute("data-route-jsonld", "true");
         document.head.appendChild(scriptEl);
       }
-      scriptEl.textContent = JSON.stringify(jsonLd);
+      scriptEl.textContent = schemaJson;
+    } else if (scriptEl) {
+      scriptEl.remove();
     }
-  }, [alternates, canonicalUrl, description, isPrerendering, jsonLd, keywords, lang, noindex, title]);
+  }, [
+    alternateLocales,
+    alternatesJson,
+    canonicalUrl,
+    description,
+    geoPlacename,
+    isPrerendering,
+    keywords,
+    lang,
+    noindex,
+    ogLocale,
+    robotsContent,
+    schemaJson,
+    title,
+  ]);
 
   if (!isPrerendering) return null;
 
@@ -101,7 +166,11 @@ export const Seo = ({
           keywords,
           canonicalUrl,
           noindex,
-          alternates: noindex ? [] : alternates,
+          robotsContent,
+          ogLocale,
+          alternateLocales,
+          geoPlacename,
+          alternates,
           jsonLd,
         }),
       }}

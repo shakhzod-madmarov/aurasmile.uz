@@ -52,6 +52,11 @@ export const UI_COPY = {
     allServicesBtn: { uz: "Barcha xizmatlarni ko'rish", ru: "Смотреть все услуги", en: "See all services" },
   },
   footer: {
+    navHeading: {
+      uz: "Aura Smile klinikasi navigatsiyasi va manzili",
+      ru: "Навигация и адрес клиники Aura Smile",
+      en: "Aura Smile navigation and clinic location",
+    },
     aboutText: {
       uz: "Aura Smile — Jizzax shahridagi 24/7 zamonaviy stomatologiya klinikasi. Har bir bemorga alohida steril paket, binokulyar nazorat, MyClinic fotohisobot va shartnoma kafolati.",
       ru: "Aura Smile — круглосуточная стоматологическая клиника 24/7 в Джизаке. Индивидуальные стерильные пакеты, бинокулярный контроль, фотобаза MyClinic и гарантийный договор.",
@@ -61,10 +66,19 @@ export const UI_COPY = {
     coreServices: { uz: "Asosiy xizmatlar", ru: "Основные услуги", en: "Core Treatments" },
     contactTitle: { uz: "Aloqa va 24/7 Manzil", ru: "Контакты и адрес 24/7", en: "Contact & 24/7 Location" },
     leaveReview: { uz: "Fikr bildirish (/baho)", ru: "Оставить отзыв", en: "Leave Feedback" },
-    copyright: {
-      uz: "© 2026 Aura Smile Stomatologiya Klinikasi. Barcha huquqlar himoyalangan.",
-      ru: "© 2026 Стоматологическая клиника Aura Smile. Все права защищены.",
-      en: "© 2026 Aura Smile Dental Clinic. All rights reserved.",
+    yandexDirections: { uz: "Marshrut (Yandex)", ru: "Маршрут (Яндекс)", en: "Yandex Directions" },
+    googleDirections: { uz: "Google Xarita", ru: "Google Карты", en: "Google Maps" },
+    fullMapBtn: { uz: "To'liq xarita", ru: "Полная карта", en: "Full map" },
+    openRouteBtn: { uz: "Yandex Xaritada marshrut", ru: "Проложить маршрут", en: "Open Route" },
+    mapFrameTitle: {
+      uz: "Aura Smile Jizzax — Toshloq MFY, Gavhar ko'chasi, 85 xaritasi",
+      ru: "Карта стоматологии Aura Smile в Джизаке, ул. Гавхар, 85",
+      en: "Aura Smile Jizzakh Location Map on Yandex Maps",
+    },
+    copyrightPrefix: {
+      uz: "Aura Smile Stomatologiya Klinikasi. Barcha huquqlar himoyalangan.",
+      ru: "Стоматологическая клиника Aura Smile. Все права защищены.",
+      en: "Aura Smile Dental Clinic. All rights reserved.",
     },
   },
 };

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { CLINIC } from "../constants/clinic";
 import { useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
@@ -150,6 +150,7 @@ export const InteractiveTreatmentPlanner = () => {
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [count, setCount] = useState(1);
+  const headingId = useId();
 
   const l = PLANNER_LABELS[lang] || PLANNER_LABELS.uz;
   const activeSvc = PLANNER_SERVICES[activeIdx] || PLANNER_SERVICES[0];
@@ -164,17 +165,19 @@ export const InteractiveTreatmentPlanner = () => {
     ? activeSvc.minutesPerUnit * Math.min(count, 4) + Math.max(0, count - 4) * 18
     : activeSvc.minutesPerUnit;
 
+  const hourUnit = { uz: "soat", ru: "ч", en: "h" }[lang] || "h";
+  const minUnit = { uz: "daq", ru: "мин", en: "min" }[lang] || "min";
   const formattedTime =
     totalMinutes >= 90
-      ? `~${(totalMinutes / 60).toFixed(1)} h`
-      : `${totalMinutes} min`;
+      ? `~${(totalMinutes / 60).toFixed(1)} ${hourUnit}`
+      : `${totalMinutes} ${minUnit}`;
 
   return (
-    <section className="border-t border-[#478D8B]/15 bg-white py-20">
+    <section aria-labelledby={headingId} className="border-t border-[#478D8B]/15 bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="aura-pill-teal">{l.eyebrow}</span>
-          <h2 className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
+          <h2 id={headingId} className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
             {l.titleStart}{" "}
             <span className="font-editorial text-[#2E6A68]">{l.titleItalic}</span>
           </h2>
@@ -273,31 +276,33 @@ export const InteractiveTreatmentPlanner = () => {
                     )}
                   </h3>
 
-                  <div className="mt-6 space-y-3.5 text-sm">
+                  <dl className="mt-6 space-y-3.5 text-sm">
                     <div className="flex items-center justify-between border-b border-[#478D8B]/10 pb-2.5">
-                      <span className="text-ink-muted">{l.visits}</span>
-                      <span className="font-bold text-brand-ink">{t(activeSvc.visits)}</span>
+                      <dt className="text-ink-muted">{l.visits}</dt>
+                      <dd className="font-bold text-brand-ink">{t(activeSvc.visits)}</dd>
                     </div>
                     <div className="flex items-center justify-between border-b border-[#478D8B]/10 pb-2.5">
-                      <span className="text-ink-muted">{l.time}</span>
-                      <span className="font-bold text-[#377270]">{formattedTime}</span>
+                      <dt className="text-ink-muted">{l.time}</dt>
+                      <dd className="font-bold text-[#377270]">
+                        <time dateTime={`PT${totalMinutes}M`}>{formattedTime}</time>
+                      </dd>
                     </div>
                     <div className="flex items-center justify-between border-b border-[#478D8B]/10 pb-2.5">
-                      <span className="text-ink-muted">{l.warranty}</span>
-                      <span className="inline-flex items-center gap-1.5 font-bold text-brand-ink">
+                      <dt className="text-ink-muted">{l.warranty}</dt>
+                      <dd className="inline-flex items-center gap-1.5 font-bold text-brand-ink">
                         <ShieldCheckIcon className="h-4 w-4 text-[#478D8B]" />
                         <span>{t(activeSvc.warranty)}</span>
-                      </span>
+                      </dd>
                     </div>
                     <div className="pt-1">
-                      <span className="block text-xs font-bold uppercase tracking-wider text-ink-muted">
+                      <dt className="block text-xs font-bold uppercase tracking-wider text-ink-muted">
                         {l.tools}
-                      </span>
-                      <span className="mt-1 inline-block font-semibold text-[#244E4D]">
+                      </dt>
+                      <dd className="mt-1 inline-block font-semibold text-[#244E4D]">
                         {activeSvc.tools}
-                      </span>
+                      </dd>
                     </div>
-                  </div>
+                  </dl>
                 </div>
 
                 <button

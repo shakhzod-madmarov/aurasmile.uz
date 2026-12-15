@@ -1,16 +1,18 @@
 import { CLINIC } from "./clinic";
 import { SERVICES } from "./services";
+import { STATIC_ROUTES } from "./siteConfig";
 import { localizePath } from "../utils/language";
 
-export const STATIC_ROUTES = [
-  "/",
-  "/xizmatlar",
-  "/biz-haqimizda",
-  "/galereya",
-  "/aloqa",
-  "/qabul",
-  "/baho",
-];
+export { STATIC_ROUTES };
+
+const ALIAS_PATH_MAP = {
+  "/services": "/xizmatlar",
+  "/about": "/biz-haqimizda",
+  "/gallery": "/galereya",
+  "/contact": "/aloqa",
+  "/booking": "/qabul",
+  "/review": "/baho",
+};
 
 export const PAGE_SEO = {
   "/": {
@@ -25,9 +27,9 @@ export const PAGE_SEO = {
       en: "Aura Smile (85 Gavhar St, Jizzakh) is open 24/7: 3D implants, WebCeph braces, loupe-guided therapy, anatomical restoration, zirconia crowns, veneers, whitening & AirFlow cleaning.",
     },
     keywords: {
-      uz: "Aura Smile Jizzax, Jizzax stomatologiya 24/7, tish implanti Jizzax, breket Jizzax, tish davolash, restavratsiya plomba, metalkeramika sirkon, vinirlar, tish oqartirish, chistka AirFlow",
-      ru: "Aura Smile Джизак, круглосуточная стоматология Джизак 24/7, имплантация зубов, брекеты Джизак, лечение зубов, циркониевые коронки, виниры, отбеливание, чистка AirFlow",
-      en: "Aura Smile Jizzakh, 24/7 dentist Jizzakh Uzbekistan, dental implants, braces, root canal therapy, zirconia crowns, porcelain veneers, teeth whitening, AirFlow cleaning",
+      uz: "Aura Smile Jizzax, Jizzax stomatologiya 24/7, Toshloq MFY Gavhar 85, Korzinka Jizzax, tish implanti Jizzax, breket Jizzax, tish davolash, restavratsiya plomba, metalkeramika sirkon, vinirlar, tish oqartirish, chistka AirFlow, Аура Смайл Жиззах",
+      ru: "Aura Smile Джизак, круглосуточная стоматология Джизак 24/7, махалля Ташлак Гавхар 85, Корзинка Джизак, ДжизПИ, имплантация зубов Джизак, брекеты Джизак, циркониевые коронки, виниры, отбеливание, чистка AirFlow",
+      en: "Aura Smile Jizzakh, 24/7 dentist Jizzakh Uzbekistan, Tashlak MFY Gavhar 85, dental implants Jizzakh, braces, root canal therapy, zirconia crowns, porcelain veneers, teeth whitening, AirFlow cleaning",
     },
   },
   "/xizmatlar": {
@@ -149,7 +151,7 @@ export const getSeoMeta = (cleanPathname = "/", lang = "uz") => {
     }
   }
 
-  const normalized = cleanPathname === "/booking" ? "/qabul" : cleanPathname === "/review" ? "/baho" : cleanPathname;
+  const normalized = ALIAS_PATH_MAP[cleanPathname] || cleanPathname;
   const entry = PAGE_SEO[normalized] || PAGE_SEO["/"];
   return {
     title: entry.title[lang] || entry.title.uz,

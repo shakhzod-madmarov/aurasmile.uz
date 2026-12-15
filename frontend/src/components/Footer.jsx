@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
+import { A11Y_LABELS } from "../constants/a11yLabels";
 import { CLINIC } from "../constants/clinic";
 import { UI_COPY } from "../constants/nav";
 import { SERVICES } from "../constants/services";
@@ -12,13 +13,16 @@ export const Footer = () => {
   const { pathname } = useLocation();
   const cleanRoute = stripLangPrefix(pathname);
   const isContactPage = cleanRoute === "/aloqa" || cleanRoute === "/contact";
+  const currentYear = 2026;
 
   return (
     <footer id="footer-manzil" className="relative overflow-hidden bg-[#132929] text-[#E6F4F3]">
-      {/* Brand Palette Ribbon (#478D8B -> #ABE0F0 -> #FFEE91 -> #F5C857 -> #E2852E) */}
+      {/* Brand Palette Ribbon */}
       <div className="aura-swatch-bar h-1 w-full" />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <h2 className="sr-only">{t(UI_COPY.footer.navHeading)}</h2>
+
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="space-y-4 lg:col-span-3">
@@ -47,7 +51,7 @@ export const Footer = () => {
           </div>
 
           {/* Navigation Links */}
-          <div className="lg:col-span-2">
+          <nav aria-label={t(A11Y_LABELS.footerQuickNav)} className="lg:col-span-2">
             <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#F5C857]">
               {t(UI_COPY.footer.quickLinks)}
             </h3>
@@ -79,10 +83,10 @@ export const Footer = () => {
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* All 8 Core Services */}
-          <div className="lg:col-span-3">
+          <nav aria-label={t(A11Y_LABELS.footerServicesNav)} className="lg:col-span-3">
             <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#F5C857]">
               {t(UI_COPY.footer.coreServices)}
             </h3>
@@ -98,7 +102,7 @@ export const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Location, Map & 24/7 Contact Column */}
           <div className="space-y-4 lg:col-span-4">
@@ -106,7 +110,7 @@ export const Footer = () => {
               {t(UI_COPY.footer.contactTitle)}
             </h3>
 
-            <div className="space-y-2.5 text-sm">
+            <address className="not-italic space-y-2.5 text-sm">
               <div className="flex flex-wrap gap-x-5 gap-y-1.5">
                 {CLINIC.phones.map((phone) => (
                   <a
@@ -122,7 +126,7 @@ export const Footer = () => {
 
               <div className="flex items-start gap-2 text-xs text-[#CDE2E1]/85">
                 <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C857]" />
-                <span>{t(CLINIC.hours.schedule)}</span>
+                <time dateTime="Mo-Su 00:00-24:00">{t(CLINIC.hours.schedule)}</time>
               </div>
 
               <a
@@ -134,14 +138,14 @@ export const Footer = () => {
                 <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{t(CLINIC.address)}</span>
               </a>
-            </div>
+            </address>
 
             {!isContactPage ? (
               <div className="overflow-hidden rounded-2xl border border-[#8BBFBD]/25 bg-white/5">
                 <div className="h-40 w-full">
                   <iframe
                     src={CLINIC.maps.yandexWidgetSrc}
-                    title="Aura Smile Jizzakh Location Map"
+                    title={t(UI_COPY.footer.mapFrameTitle)}
                     width="100%"
                     height="100%"
                     frameBorder="0"
@@ -149,39 +153,61 @@ export const Footer = () => {
                     className="h-full w-full"
                   />
                 </div>
-                <div className="flex items-center justify-between bg-[#0E2020]/60 px-3.5 py-2 text-[11px]">
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E2020]/60 px-3.5 py-2 text-[11px]">
                   <a
                     href={CLINIC.maps.yandexRouteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-[#FFEE91] hover:underline"
                   >
-                    {t({ uz: "Marshrut (Yandex)", ru: "Маршрут в Яндекс", en: "Yandex Directions" })} →
+                    {t(UI_COPY.footer.yandexDirections)} →
+                  </a>
+                  <a
+                    href={CLINIC.maps.googleRouteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#CDE2E1] hover:underline"
+                  >
+                    {t(UI_COPY.footer.googleDirections)}
                   </a>
                   <Link
                     to={localizePath("/aloqa", lang)}
                     className="font-semibold text-[#ABE0F0] hover:underline"
                   >
-                    {t({ uz: "To'liq xarita", ru: "Полная карта", en: "Full map" })}
+                    {t(UI_COPY.footer.fullMapBtn)}
                   </Link>
                 </div>
               </div>
             ) : (
-              <a
-                href={CLINIC.maps.yandexRouteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#8BBFBD]/40 bg-[#8BBFBD]/15 px-4 py-2 text-xs font-semibold text-[#ABE0F0] transition-colors hover:bg-[#ABE0F0] hover:text-[#132929]"
-              >
-                <MapPinIcon className="h-3.5 w-3.5" />
-                <span>{t({ uz: "Yandex Xaritada marshrut", ru: "Проложить маршрут", en: "Open Route" })}</span>
-              </a>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={CLINIC.maps.yandexRouteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#8BBFBD]/40 bg-[#8BBFBD]/15 px-4 py-2 text-xs font-semibold text-[#ABE0F0] transition-colors hover:bg-[#ABE0F0] hover:text-[#132929]"
+                >
+                  <MapPinIcon className="h-3.5 w-3.5" />
+                  <span>{t(UI_COPY.footer.openRouteBtn)}</span>
+                </a>
+                <a
+                  href={CLINIC.maps.googleRouteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/15"
+                >
+                  <MapPinIcon className="h-3.5 w-3.5" />
+                  <span>{t(UI_COPY.footer.googleDirections)}</span>
+                </a>
+              </div>
             )}
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#CDE2E1]/70 sm:flex-row">
-          <p>{t(UI_COPY.footer.copyright)} • {CLINIC.legalEntity}</p>
+          <p>
+            © <time dateTime={String(currentYear)}>{currentYear}</time>{" "}
+            {t(UI_COPY.footer.copyrightPrefix)} • {CLINIC.legalEntity}
+          </p>
           <a
             href={CLINIC.maps.yandexShortUrl}
             target="_blank"

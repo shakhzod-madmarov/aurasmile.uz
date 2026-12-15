@@ -1,12 +1,12 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { ASSETS } from "../assets/assets";
 import { useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
-import { useModalA11y } from "../hooks/useModalA11y";
 import { localizePath } from "../utils/language";
 import { DentalSticker } from "./DentalSticker";
-import { CameraIcon, CloseIcon, ShieldCheckIcon } from "./MedicalIcons";
+import { CameraIcon, ShieldCheckIcon } from "./MedicalIcons";
+import { PosterLightboxModal } from "./PosterLightboxModal";
 
 const COMPARISONS = [
   {
@@ -281,18 +281,18 @@ export const ClinicalStandardsComparison = () => {
   const { openBooking } = useBooking();
   const [activeIdx, setActiveIdx] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
-  const dialogRef = useModalA11y(modalOpen, () => setModalOpen(false));
+  const headingId = useId();
 
   const item = COMPARISONS[activeIdx] || COMPARISONS[0];
 
   return (
-    <section className="border-t border-[#478D8B]/15 bg-[#F1F9F8] py-20">
+    <section aria-labelledby={headingId} className="border-t border-[#478D8B]/15 bg-[#F1F9F8] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="aura-pill-teal">
             {t({ uz: "Katalog dalillari", ru: "Сравнение протоколов", en: "Catalog Evidence" })}
           </span>
-          <h2 className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
+          <h2 id={headingId} className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
             {t({
               uz: "Oddiy yondashuv vs",
               ru: "Обычный подход vs",
@@ -316,13 +316,15 @@ export const ClinicalStandardsComparison = () => {
         </div>
 
         {/* Interactive Tabs */}
-        <div className="mt-8 flex flex-wrap justify-center gap-2">
+        <div role="tablist" aria-labelledby={headingId} className="mt-8 flex flex-wrap justify-center gap-2">
           {COMPARISONS.map((entry, idx) => {
             const active = idx === activeIdx;
             return (
               <button
                 key={entry.id}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setActiveIdx(idx)}
                 className={`rounded-full border px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
                   active
@@ -337,10 +339,10 @@ export const ClinicalStandardsComparison = () => {
         </div>
 
         {/* Comparison Bento Layout */}
-        <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
+        <div role="tabpanel" className="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
           {/* Left: Risk vs Standard Split Cards */}
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
-            <div className="rounded-3xl border border-rose-200/80 bg-[#FFF8F6] p-6 sm:p-7">
+            <article className="rounded-3xl border border-rose-200/80 bg-[#FFF8F6] p-6 sm:p-7">
               <span className="inline-block rounded-full border border-rose-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-rose-800">
                 {t({ uz: "Asorat xavfi", ru: "Риск осложнений", en: "Common Pitfall" })}
               </span>
@@ -355,9 +357,9 @@ export const ClinicalStandardsComparison = () => {
                   </li>
                 ))}
               </ul>
-            </div>
+            </article>
 
-            <div className="flex flex-col justify-between rounded-3xl border border-[#478D8B]/25 bg-gradient-to-br from-[#F2FAFA] via-white to-[#FFFBEB] p-6 shadow-sm sm:p-7">
+            <article className="flex flex-col justify-between rounded-3xl border border-[#478D8B]/25 bg-gradient-to-br from-[#F2FAFA] via-white to-[#FFFBEB] p-6 shadow-sm sm:p-7">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="aura-pill-teal">{t(item.badge)}</span>
@@ -391,7 +393,7 @@ export const ClinicalStandardsComparison = () => {
                   {t({ uz: "Batafsil", ru: "Подробнее", en: "Protocol" })} →
                 </Link>
               </div>
-            </div>
+            </article>
           </div>
 
           {/* Right: Clickable Catalog Sheet Preview */}
@@ -423,41 +425,12 @@ export const ClinicalStandardsComparison = () => {
         </div>
       </div>
 
-      {modalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t(item.standardTitle)}
-          onClick={() => setModalOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-        >
-          <div
-            ref={dialogRef}
-            tabIndex={-1}
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl"
-          >
-            <div className="mb-3 flex items-center justify-between gap-4">
-              <h3 className="font-display text-base font-bold text-brand-ink">
-                {t(item.standardTitle)}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                aria-label="Close"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-surface-warm text-brand-ink"
-              >
-                <CloseIcon className="h-4 w-4" />
-              </button>
-            </div>
-            <img
-              src={item.poster}
-              alt={t(item.standardTitle)}
-              className="mx-auto max-h-[78vh] w-auto rounded-xl object-contain"
-            />
-          </div>
-        </div>
-      )}
+      <PosterLightboxModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        title={t(item.standardTitle)}
+        src={item.poster}
+      />
     </section>
   );
 };
