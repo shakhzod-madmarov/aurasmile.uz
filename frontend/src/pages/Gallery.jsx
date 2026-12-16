@@ -6,7 +6,7 @@ import { Seo } from "../components/Seo";
 import { A11Y_LABELS } from "../constants/a11yLabels";
 import { CATALOG_POSTER_LIST } from "../constants/catalogPosters";
 import { CLINIC_ROOMS } from "../constants/clinicRooms";
-import { UI_COPY } from "../constants/nav";
+import { navLabel } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
 import { useLanguage } from "../context/LanguageContext";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
@@ -34,8 +34,8 @@ export const Gallery = () => {
 
   const meta = getSeoMeta("/galereya", lang);
   const breadcrumbs = [
-    { name: t(UI_COPY.nav.links[0].label), path: "/" },
-    { name: t(UI_COPY.nav.links[3].label), path: "/galereya" },
+    { name: t(navLabel("/")), path: "/" },
+    { name: t(navLabel("/galereya")), path: "/galereya" },
   ];
 
   const jsonLd = buildDentistSchemaGraph({
@@ -46,16 +46,18 @@ export const Gallery = () => {
     breadcrumbs,
   });
 
-  const clinicTabLabel = t({
-    uz: "Klinika kabinetlari (4)",
-    ru: "Кабинеты клиники (4)",
-    en: "Clinic Suites (4)",
-  });
-  const catalogTabLabel = t({
-    uz: "Klinik katalog (19)",
-    ru: "Клинический каталог (19)",
-    en: "Clinical Catalog (19)",
-  });
+  const clinicTabLabel = `${t({
+    uz: "Klinika rasmlari",
+    ru: "Фото клиники",
+    en: "Clinic Photos",
+  })} (${CLINIC_ROOMS.length})`;
+  const catalogTabLabel = `${t({
+    uz: "Klinik katalog",
+    ru: "Клинический каталог",
+    en: "Clinical Catalog",
+  })} (${CATALOG_POSTER_LIST.length})`;
+  const tabIds = { clinic: `${gridHeadingId}-tab-clinic`, posters: `${gridHeadingId}-tab-posters` };
+  const panelId = `${gridHeadingId}-panel`;
 
   return (
     <>
@@ -71,7 +73,7 @@ export const Gallery = () => {
       <section aria-labelledby={heroHeadingId} className="aura-mesh-bg border-b border-[#478D8B]/15 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BreadcrumbNav items={breadcrumbs} />
-          <span className="aura-pill-teal">{t(UI_COPY.nav.links[3].label)}</span>
+          <span className="aura-pill-teal">{t(navLabel("/galereya"))}</span>
           <h1 id={heroHeadingId} className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-5xl">
             {t({
               uz: "Klinika interyeri va",
@@ -95,6 +97,8 @@ export const Gallery = () => {
             <button
               type="button"
               role="tab"
+              id={tabIds.clinic}
+              aria-controls={panelId}
               aria-selected={tab === "clinic"}
               onClick={() => setTab("clinic")}
               className={`rounded-full border px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
@@ -108,6 +112,8 @@ export const Gallery = () => {
             <button
               type="button"
               role="tab"
+              id={tabIds.posters}
+              aria-controls={panelId}
               aria-selected={tab === "posters"}
               onClick={() => setTab("posters")}
               className={`rounded-full border px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
@@ -155,7 +161,7 @@ export const Gallery = () => {
             {tab === "clinic" ? clinicTabLabel : catalogTabLabel}
           </h2>
           {tab === "clinic" ? (
-            <div role="tabpanel" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div role="tabpanel" id={panelId} aria-labelledby={tabIds.clinic} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {CLINIC_ROOMS.map((room) => {
                 const roomTitle = t(room.badge);
                 return (
@@ -168,13 +174,22 @@ export const Gallery = () => {
                     <figure className="m-0">
                       <img
                         src={room.image}
+                        srcSet={room.srcSet}
+                        sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                        width={room.width || 768}
+                        height={room.height || 1024}
                         alt={t(room.title)}
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[3/4] w-full object-cover"
+                        className="aspect-[4/3] w-full object-cover"
                       />
-                      <figcaption className="p-4 font-display text-sm font-bold text-brand-ink">
-                        {roomTitle}
+                      <figcaption className="p-4">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#377270]">
+                          {roomTitle}
+                        </span>
+                        <span className="mt-1 block font-display text-sm font-bold leading-snug text-brand-ink">
+                          {t(room.title)}
+                        </span>
                       </figcaption>
                     </figure>
                   </button>
@@ -182,7 +197,7 @@ export const Gallery = () => {
               })}
             </div>
           ) : (
-            <div role="tabpanel" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div role="tabpanel" id={panelId} aria-labelledby={tabIds.posters} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {visiblePosters.map((item) => (
                 <button
                   key={item.key}

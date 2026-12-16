@@ -1,18 +1,18 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ClinicalStandardsComparison } from "../components/ClinicalStandardsComparison";
 import { ClinicTourShowcase } from "../components/ClinicTourShowcase";
+import { DoctorsSection } from "../components/DoctorsSection";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { InlineBookingSection } from "../components/InlineBookingSection";
-import { InteractiveTreatmentPlanner } from "../components/InteractiveTreatmentPlanner";
 import { PhoneIcon, VolumeMuteIcon, VolumeUpIcon } from "../components/MedicalIcons";
 import { PatientCareGuides } from "../components/PatientCareGuides";
-import { QualityProtocolFeatures } from "../components/QualityProtocolFeatures";
 import { Seo } from "../components/Seo";
 import { ServiceCard } from "../components/ServiceCard";
 import { SmileAssessmentWizard } from "../components/SmileAssessmentWizard";
 import { TrustStickers } from "../components/TrustStickers";
+import { WhyAuraSmileSection } from "../components/WhyAuraSmileSection";
 import { CLINIC } from "../constants/clinic";
+import { DOCTORS } from "../constants/doctors";
 import { CLINIC_FAQS } from "../constants/faq";
 import { UI_COPY } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
@@ -127,18 +127,18 @@ export const Home = () => {
   const heroStats = {
     uz: [
       { value: "24/7", label: "Tunu-kun qabul", accent: "text-[#ABE0F0]" },
-      { value: "3.5×", label: "Binokulyar lupa", accent: "text-[#F5C857]" },
-      { value: "100%", label: "Shartnoma kafolati", accent: "text-white" },
+      { value: "8+", label: "Yillik tajriba", accent: "text-[#F5C857]" },
+      { value: String(DOCTORS.length), label: "Shifokor", accent: "text-white" },
     ],
     ru: [
       { value: "24/7", label: "Круглосуточно", accent: "text-[#ABE0F0]" },
-      { value: "3.5×", label: "Оптика 2.5–3.5×", accent: "text-[#F5C857]" },
-      { value: "100%", label: "Договор гарантии", accent: "text-white" },
+      { value: "8+", label: "Лет опыта", accent: "text-[#F5C857]" },
+      { value: String(DOCTORS.length), label: "Врачей", accent: "text-white" },
     ],
     en: [
-      { value: "24/7", label: "Round-the-Clock", accent: "text-[#ABE0F0]" },
-      { value: "3.5×", label: "Optical Loupes", accent: "text-[#F5C857]" },
-      { value: "100%", label: "Written Warranty", accent: "text-white" },
+      { value: "24/7", label: "Open daily", accent: "text-[#ABE0F0]" },
+      { value: "8+", label: "Years' experience", accent: "text-[#F5C857]" },
+      { value: String(DOCTORS.length), label: "Dentists", accent: "text-white" },
     ],
   }[lang];
 
@@ -299,6 +299,8 @@ export const Home = () => {
 
       <TrustStickers />
 
+      <WhyAuraSmileSection />
+
       {/* 8 Specialties Editorial Grid */}
       <section aria-labelledby={servicesHeadingId} className="bg-surface-warm py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -331,15 +333,8 @@ export const Home = () => {
         </div>
       </section>
 
-      <div className="aura-cv-section">
-        <QualityProtocolFeatures />
-      </div>
-      <div className="aura-cv-section">
-        <ClinicalStandardsComparison />
-      </div>
-      <div className="aura-cv-section">
-        <InteractiveTreatmentPlanner />
-      </div>
+      <DoctorsSection showAllLink className="bg-white" />
+
       <div className="aura-cv-section">
         <ClinicTourShowcase />
       </div>

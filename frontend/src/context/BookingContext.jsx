@@ -31,6 +31,7 @@ export const BookingProvider = ({ children }) => {
       const payload = {
         serviceId: options.serviceId || "",
         serviceLabel: options.serviceLabel || "",
+        doctorId: options.doctorId || "",
         notes: options.notes || "",
         source: options.source || "cta",
       };

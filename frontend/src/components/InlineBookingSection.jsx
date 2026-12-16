@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { BOOKING_UI } from "../constants/booking";
 import { BOOKING_SERVICES } from "../constants/bookingServices";
 import { CLINIC } from "../constants/clinic";
+import { DOCTOR_BY_ID, DOCTOR_UI, DOCTORS, getDoctorsForService } from "../constants/doctors";
 import { BOOKING_PREFILL_EVENT, useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
 import { fetchDentistAvailability, submitDentistBooking } from "../lib/medinsonBooking";
@@ -20,6 +21,7 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
   const [loadingSlots, setLoadingSlots] = useState(true);
 
   const [selectedServiceId, setSelectedServiceId] = useState(defaultServiceId);
+  const [selectedDoctorId, setSelectedDoctorId] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
   const [patientName, setPatientName] = useState("");
@@ -57,6 +59,9 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
       if (detail.serviceId && BOOKING_SERVICES.some((s) => s.id === detail.serviceId)) {
         setSelectedServiceId(detail.serviceId);
       }
+      if (detail.doctorId && DOCTOR_BY_ID[detail.doctorId]) {
+        setSelectedDoctorId(detail.doctorId);
+      }
       if (detail.notes) setNotes(detail.notes);
       setResultReceipt(null);
     };
@@ -84,6 +89,20 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
     () => BOOKING_SERVICES.find((s) => s.id === selectedServiceId) || BOOKING_SERVICES[0],
     [selectedServiceId],
   );
+
+  // Doctors who perform the chosen service (a general consultation can go to anyone).
+  const serviceDoctors = useMemo(() => {
+    const list = getDoctorsForService(selectedServiceId);
+    return list.length > 0 ? list : DOCTORS;
+  }, [selectedServiceId]);
+
+  useEffect(() => {
+    if (selectedDoctorId && !serviceDoctors.some((d) => d.id === selectedDoctorId)) {
+      setSelectedDoctorId("");
+    }
+  }, [serviceDoctors, selectedDoctorId]);
+
+  const activeDoctor = selectedDoctorId ? DOCTOR_BY_ID[selectedDoctorId] : null;
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -114,6 +133,8 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
         phone: patientPhone,
         serviceId: activeService.id,
         serviceLabel: t(activeService.title),
+        doctorId: activeDoctor?.id || "",
+        doctorName: activeDoctor?.name || "",
         date: selectedDate,
         time: selectedTime,
         notes,
@@ -123,7 +144,9 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
       setResultReceipt(receipt);
       setCopied(false);
       await loadSchedule();
-      notify.success(t(BOOKING_UI.success.title));
+      notify.success(
+        receipt.mode === "relay" ? t(BOOKING_UI.success.title) : t(BOOKING_UI.success.directTitle),
+      );
       try {
         const { default: fireConfetti } = await import("canvas-confetti");
         fireConfetti({
@@ -154,13 +177,14 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
   return (
     <section
       id="uchrashuv-vaqti"
+      aria-labelledby="uchrashuv-vaqti-title"
       className="relative overflow-hidden border-t border-[#478D8B]/15 bg-surface-warm py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col justify-between gap-4 border-b border-[#478D8B]/15 pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <span className="aura-pill-teal">{t(BOOKING_UI.eyebrow)}</span>
-            <h2 className="mt-4 font-display text-3xl font-bold text-brand-ink sm:text-4xl">
+            <h2 id="uchrashuv-vaqti-title" className="mt-4 font-display text-3xl font-bold text-brand-ink sm:text-4xl">
               {t(BOOKING_UI.title)}
             </h2>
             <p className="mt-3 text-base text-ink-muted">{t(BOOKING_UI.subtitle)}</p>
@@ -192,7 +216,30 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
                 >
                   {BOOKING_SERVICES.map((item) => (
                     <option key={item.id} value={item.id}>
-                      {t(item.title)} — ({item.durationMin} {t({ uz: "daq", ru: "мин", en: "min" })} • {t(item.priceRange)})
+                      {t(item.title)} — ~{item.durationMin} {t({ uz: "daqiqa", ru: "мин", en: "min" })}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="booking-doctor"
+                  className="mb-2.5 block font-display text-sm font-bold text-brand-ink"
+                >
+                  <span className="mr-1.5 text-[#478D8B]">02.</span>
+                  {t(DOCTOR_UI.doctorField)}
+                </label>
+                <select
+                  id="booking-doctor"
+                  value={selectedDoctorId}
+                  onChange={(e) => setSelectedDoctorId(e.target.value)}
+                  className="w-full rounded-xl border border-[#478D8B]/25 bg-white px-4 py-3.5 text-sm font-semibold text-brand-ink focus:border-[#478D8B] focus:outline-none"
+                >
+                  <option value="">{t(DOCTOR_UI.anyDoctor)}</option>
+                  {serviceDoctors.map((doc) => (
+                    <option key={doc.id} value={doc.id}>
+                      {doc.name} — {t(doc.role)}
                     </option>
                   ))}
                 </select>
@@ -200,7 +247,7 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
 
               <div className="min-w-0">
                 <p className="mb-2.5 font-display text-sm font-bold text-brand-ink">
-                  <span className="mr-1.5 text-[#478D8B]">02.</span>
+                  <span className="mr-1.5 text-[#478D8B]">03.</span>
                   {t(BOOKING_UI.fields.date)}
                 </p>
                 <div className="no-scrollbar flex max-w-full gap-2.5 overflow-x-auto pb-2">
@@ -235,7 +282,7 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
 
               <div>
                 <p className="mb-2.5 font-display text-sm font-bold text-brand-ink">
-                  <span className="mr-1.5 text-[#478D8B]">03.</span>
+                  <span className="mr-1.5 text-[#478D8B]">04.</span>
                   {t(BOOKING_UI.fields.time)}
                 </p>
                 <div className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-6">
@@ -277,9 +324,15 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
                   </div>
 
                   <h3 className="font-display text-2xl font-bold text-brand-ink">
-                    {t(BOOKING_UI.success.title)}
+                    {resultReceipt.mode === "relay"
+                      ? t(BOOKING_UI.success.title)
+                      : t(BOOKING_UI.success.directTitle)}
                   </h3>
-                  <p className="text-sm leading-relaxed text-ink-muted">{t(BOOKING_UI.success.hint)}</p>
+                  <p className="text-sm leading-relaxed text-ink-muted">
+                    {resultReceipt.mode === "relay"
+                      ? t(BOOKING_UI.success.hint)
+                      : t(BOOKING_UI.success.directHint)}
+                  </p>
 
                   <pre className="overflow-x-auto whitespace-pre-wrap rounded-2xl border border-amber-900/10 bg-surface-warm p-4 font-sans text-xs font-medium leading-relaxed text-brand-ink">
                     {resultReceipt.summaryText}
@@ -326,7 +379,10 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="rounded-2xl border border-[#478D8B]/25 bg-[#F1F9F8] px-4 py-3 text-xs">
-                  <div className="font-semibold text-brand-ink">{t(activeService.title)}</div>
+                  <div className="font-semibold text-brand-ink">
+                    {t(activeService.title)}
+                    {activeDoctor ? <span className="font-normal text-ink-muted"> • {activeDoctor.name}</span> : null}
+                  </div>
                   <div className="mt-1 font-display text-sm font-bold text-[#377270]">
                     {selectedDate ? formatReadableDate(selectedDate, lang) : "—"} • {selectedTime || "—"}
                   </div>

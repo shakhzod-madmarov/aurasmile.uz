@@ -1,8 +1,25 @@
 import { CLINIC } from "../constants/clinic";
+import { CLINIC_PHOTO_URLS } from "../constants/clinicPhotos";
+import { DOCTORS } from "../constants/doctors";
 import { SERVICES } from "../constants/services";
 import { toCanonicalUrl } from "../utils/language";
 
+/** Schema.org Person for one Aura Smile doctor, linked back to the clinic entity. */
+export const buildDoctorPerson = (doc, lang = "uz") => ({
+  "@type": "Person",
+  "@id": `${CLINIC.siteUrl}/shifokorlar/#${doc.id}`,
+  name: doc.name,
+  alternateName: doc.fullName,
+  jobTitle: doc.role[lang] || doc.role.uz,
+  image: `${CLINIC.siteUrl}${doc.photo.src}`,
+  alumniOf: { "@type": "CollegeOrUniversity", name: doc.education[lang] || doc.education.uz },
+  worksFor: { "@id": `${CLINIC.siteUrl}/#clinic` },
+  knowsAbout: doc.services.map((slug) => SERVICES.find((s) => s.slug === slug)?.title[lang] || slug),
+  ...(doc.instagram ? { sameAs: [doc.instagram] } : {}),
+});
+
 const PAGE_TYPE_BY_ROUTE = {
+  "/shifokorlar": "CollectionPage",
   "/xizmatlar": "CollectionPage",
   "/galereya": "CollectionPage",
   "/biz-haqimizda": "AboutPage",
@@ -53,7 +70,8 @@ export const buildDentistSchemaGraph = ({
     description: CLINIC.subTagline[lang] || CLINIC.subTagline.uz,
     slogan: CLINIC.tagline[lang] || CLINIC.tagline.uz,
     url: `${CLINIC.siteUrl}/`,
-    image: `${CLINIC.siteUrl}/aurasmile_og.jpg`,
+    image: [`${CLINIC.siteUrl}/aurasmile_og.jpg`, ...CLINIC_PHOTO_URLS(CLINIC.siteUrl)],
+    photo: CLINIC_PHOTO_URLS(CLINIC.siteUrl).map((url) => ({ "@type": "ImageObject", url })),
     logo: {
       "@type": "ImageObject",
       url: `${CLINIC.siteUrl}/logo.png`,
@@ -132,14 +150,7 @@ export const buildDentistSchemaGraph = ({
         availableLanguage: ["Uzbek", "Russian", "English"],
       },
     ],
-    employee: [
-      {
-        "@type": "Person",
-        name: "Dr. Abrorbek Usarov",
-        jobTitle: "Orthodontist",
-        sameAs: CLINIC.social.orthodontistUrl,
-      },
-    ],
+    employee: DOCTORS.map((doc) => buildDoctorPerson(doc, lang)),
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "24/7 Emergency Dental Care", value: true },
       { "@type": "LocationFeatureSpecification", name: "Eighteeth Digital Visiograph & WebCeph", value: true },

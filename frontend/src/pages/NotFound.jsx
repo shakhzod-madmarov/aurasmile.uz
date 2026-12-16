@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { Link } from "react-router-dom";
 import { Seo } from "../components/Seo";
-import { UI_COPY } from "../constants/nav";
+import { navLabel, UI_COPY } from "../constants/nav";
 import { useLanguage } from "../context/LanguageContext";
 import { localizePath } from "../utils/language";
 
@@ -50,7 +50,7 @@ export const NotFound = () => {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to={localizePath("/", lang)} className="btn-aura-primary">
-              {t(UI_COPY.nav.links[0].label)}
+              {t(navLabel("/"))}
             </Link>
             <Link to={localizePath("/qabul", lang)} className="btn-aura-gold">
               {t(UI_COPY.nav.bookBtn)}

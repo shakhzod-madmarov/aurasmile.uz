@@ -3,7 +3,7 @@ import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { InlineBookingSection } from "../components/InlineBookingSection";
 import { Seo } from "../components/Seo";
 import { SmileAssessmentWizard } from "../components/SmileAssessmentWizard";
-import { UI_COPY } from "../constants/nav";
+import { navLabel, UI_COPY } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
 import { useLanguage } from "../context/LanguageContext";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
@@ -14,7 +14,7 @@ export const Booking = () => {
   const headingId = useId();
 
   const breadcrumbs = [
-    { name: t(UI_COPY.nav.links[0].label), path: "/" },
+    { name: t(navLabel("/")), path: "/" },
     { name: t(UI_COPY.nav.bookBtn), path: "/qabul" },
   ];
 

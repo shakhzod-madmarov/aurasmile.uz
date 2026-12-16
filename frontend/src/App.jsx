@@ -9,6 +9,7 @@ import { useLanguage } from "./context/LanguageContext";
 import { About } from "./pages/About";
 import { Booking } from "./pages/Booking";
 import { Contact } from "./pages/Contact";
+import { Doctors } from "./pages/Doctors";
 import { FeedbackGate } from "./pages/FeedbackGate";
 import { Gallery } from "./pages/Gallery";
 import { Home } from "./pages/Home";
@@ -45,6 +46,8 @@ const renderLocalizedRoutes = () =>
       <Route key={`${code}-services-en`} path={`${prefix}/services`} element={<Services />} />,
       <Route key={`${code}-service-detail`} path={`${prefix}/xizmatlar/:slug`} element={<ServiceDetail />} />,
       <Route key={`${code}-service-detail-en`} path={`${prefix}/services/:slug`} element={<ServiceDetail />} />,
+      <Route key={`${code}-doctors`} path={`${prefix}/shifokorlar`} element={<Doctors />} />,
+      <Route key={`${code}-doctors-en`} path={`${prefix}/doctors`} element={<Doctors />} />,
       <Route key={`${code}-about`} path={`${prefix}/biz-haqimizda`} element={<About />} />,
       <Route key={`${code}-about-en`} path={`${prefix}/about`} element={<About />} />,
       <Route key={`${code}-gallery`} path={`${prefix}/galereya`} element={<Gallery />} />,

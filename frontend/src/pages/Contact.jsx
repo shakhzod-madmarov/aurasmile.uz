@@ -5,7 +5,7 @@ import { InlineBookingSection } from "../components/InlineBookingSection";
 import { ClockIcon, InstagramIcon, MapPinIcon, PhoneIcon, TelegramIcon } from "../components/MedicalIcons";
 import { Seo } from "../components/Seo";
 import { CLINIC } from "../constants/clinic";
-import { UI_COPY } from "../constants/nav";
+import { navLabel } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
 import { useLanguage } from "../context/LanguageContext";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
@@ -16,8 +16,8 @@ export const Contact = () => {
   const heroHeadingId = useId();
 
   const breadcrumbs = [
-    { name: t(UI_COPY.nav.links[0].label), path: "/" },
-    { name: t(UI_COPY.nav.links[4].label), path: "/aloqa" },
+    { name: t(navLabel("/")), path: "/" },
+    { name: t(navLabel("/aloqa")), path: "/aloqa" },
   ];
 
   const jsonLd = buildDentistSchemaGraph({

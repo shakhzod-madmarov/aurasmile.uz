@@ -116,6 +116,23 @@ export const buildWorkingHoursSchedule = (days = 14) => {
 };
 
 /**
+ * FuTib relay has shipped availability as `dates`, `days` or `availableDates`,
+ * with slot lists under `slots`, `times` or `availableSlots`. Normalize all of them.
+ */
+const normalizeRelayDates = (data) => {
+  const list = [data?.dates, data?.days, data?.availableDates].find((v) => Array.isArray(v) && v.length) || [];
+  return list
+    .filter((entry) => entry && typeof entry === "object" && entry.date)
+    .map((entry) => ({
+      date: entry.date,
+      weekday: entry.weekday || getWeekdayKey(entry.date),
+      slots: (entry.slots || entry.times || entry.availableSlots || [])
+        .map((slot) => (typeof slot === "string" ? slot : slot?.time))
+        .filter(Boolean),
+    }));
+};
+
+/**
  * Fetches live slot availability from MedInson Relay when configured, otherwise
  * serves Aura Smile's built-in 24/7 Jizzakh schedule cleanly.
  */
@@ -137,11 +154,13 @@ export const fetchDentistAvailability = async (days = 14) => {
 
     if (!res.ok) return buildWorkingHoursSchedule(days);
     const data = await res.json();
-    if (!Array.isArray(data?.dates) || data.dates.length === 0) {
+    const liveDates = normalizeRelayDates(data);
+    // FuTib returns an empty list until the desktop app syncs its schedule (`stale: true`).
+    if (liveDates.length === 0) {
       return buildWorkingHoursSchedule(days);
     }
     return {
-      dates: filterAvailabilitySchedule(data.dates),
+      dates: filterAvailabilitySchedule(liveDates),
       fallbackMode: false,
       publicKeyPem: data.publicKey || null,
       timezone: data.timezone || "Asia/Tashkent",
@@ -195,7 +214,7 @@ const createBookingRef = () => {
   return `AS-${stamp}-${rand}`;
 };
 
-export const buildPatientSummaryText = ({ name, phone, serviceLabel, date, time, notes, lang = "uz" }) => {
+export const buildPatientSummaryText = ({ name, phone, serviceLabel, doctorName, date, time, notes, lang = "uz" }) => {
   const headings = {
     uz: "Aura Smile — Qabulga yozilish so'rovi",
     ru: "Aura Smile — Заявка на приём",
@@ -206,6 +225,7 @@ export const buildPatientSummaryText = ({ name, phone, serviceLabel, date, time,
     `Bemor / Пациент: ${name}`,
     `Tel: ${phone}`,
     `Xizmat / Услуга: ${serviceLabel}`,
+    doctorName ? `Shifokor / Врач: ${doctorName}` : null,
     `Sana / Дата: ${date} | ${time}`,
     notes ? `Izoh: ${notes}` : null,
     `Manzil: ${CLINIC.address.uz}`,
@@ -223,6 +243,8 @@ export const submitDentistBooking = async ({
   phone,
   serviceId,
   serviceLabel,
+  doctorId = "",
+  doctorName = "",
   date,
   time,
   notes = "",
@@ -237,11 +259,15 @@ export const submitDentistBooking = async ({
     name: cleanName,
     phone: cleanPhone,
     serviceLabel,
+    doctorName,
     date,
     time,
     notes: cleanNotes,
     lang,
   });
+  // Put the requested doctor at the front of the note too, so it shows in FuTib
+  // even if the app ignores the dedicated `doctor` field.
+  const relayNotes = doctorName ? `Shifokor: ${doctorName}${cleanNotes ? `. ${cleanNotes}` : ""}` : cleanNotes;
 
   const payload = {
     bookingRef,
@@ -249,9 +275,11 @@ export const submitDentistBooking = async ({
     phone: cleanPhone,
     serviceId,
     service: serviceLabel,
+    doctorId,
+    doctor: doctorName,
     date,
     time,
-    notes: cleanNotes,
+    notes: relayNotes,
     lang,
     clinic: "Aura Smile",
     domain: "aura-smile.uz",

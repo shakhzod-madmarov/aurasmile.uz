@@ -7,6 +7,7 @@ export { STATIC_ROUTES };
 
 const ALIAS_PATH_MAP = {
   "/services": "/xizmatlar",
+  "/doctors": "/shifokorlar",
   "/about": "/biz-haqimizda",
   "/gallery": "/galereya",
   "/contact": "/aloqa",
@@ -22,9 +23,9 @@ export const PAGE_SEO = {
       en: "Aura Smile — 24/7 Dental Clinic in Jizzakh | Implants, Braces & Veneers",
     },
     description: {
-      uz: "Aura Smile — Jizzaxda 24/7 stomatologiya (Toshloq MFY, Gavhar 85; Markaziy apteka va Teri-tanosil shifoxonasi yonida). Toshkentda ishlagan mutaxassislardan qat'iy sifat nazorati orqali ishonchli xizmatlar.",
-      ru: "Aura Smile в Джизаке (ул. Гавхар, 85, рядом с Центральной аптекой и кожвендиспансером) 24/7. Опытные специалисты из Ташкента, строгий контроль качества, импланты, брекеты, виниры и лечение.",
-      en: "Aura Smile (85 Gavhar St, Jizzakh, near Markaziy Apteka & Dermatovenereological Hospital) 24/7: reliable dental services under strict quality control by specialists trained in Tashkent.",
+      uz: "Aura Smile — Jizzaxda 24/7 stomatologiya: Toshkentda ishlagan mutaxassislar, har bir ishda mas'uliyat va sifat nazorati. Implant, breket, vinir. Gavhar ko'chasi 85.",
+      ru: "Aura Smile — стоматология 24/7 в Джизаке: врачи с опытом работы в Ташкенте, ответственность и контроль качества в каждой работе. Импланты, брекеты, виниры. ул. Гавхар, 85.",
+      en: "Aura Smile — 24/7 dental clinic in Jizzakh: Tashkent-experienced specialists, responsibility and quality control in every case. Implants, braces, veneers. 85 Gavhar St.",
     },
     keywords: {
       uz: "Aura Smile Jizzax, Toshkent shifokorlari Jizzax stomatologiya, ishonchli stomatologiya sifat nazorati, Toshloq MFY Gavhar 85, Markaziy apteka Jizzax, tish implanti breket vinirlar chistka",
@@ -47,6 +48,23 @@ export const PAGE_SEO = {
       uz: "stomatologiya xizmatlari Jizzax, tish davolash narxlari, implantatsiya breket vinirlar Aura Smile",
       ru: "услуги стоматологии Джизак, имплантация зубов, реставрация, AirFlow Aura Smile",
       en: "dental services Jizzakh, implants braces veneers crowns Aura Smile Uzbekistan",
+    },
+  },
+  "/shifokorlar": {
+    title: {
+      uz: "Shifokorlar — Ortodont, Implantolog, Terapevt | Aura Smile Jizzax",
+      ru: "Врачи Aura Smile в Джизаке — ортодонт, имплантолог, терапевт",
+      en: "Our Dentists — Orthodontist, Implantologist, Hygienist | Aura Smile Jizzakh",
+    },
+    description: {
+      uz: "Aura Smile shifokorlari: Abrorbek Usarov (ortoped-ortodont), Sardor Sharafiddinov (implantolog), Malika Abduraximova (gigienist), Samandar Xolmirzayev va Ma'ruf Abdusamadov. Ta'lim, tajriba va xizmatlar.",
+      ru: "Врачи Aura Smile: Аброрбек Усаров (ортопед-ортодонт), Сардор Шарафиддинов (имплантолог), Малика Абдурахимова (гигиенист), Самандар Холмирзаев и Маъруф Абдусамадов. Образование, опыт, услуги.",
+      en: "Meet Aura Smile's dentists: Abrorbek Usarov (orthodontist), Sardor Sharafiddinov (implantologist), Malika Abduraximova (hygienist), Samandar Xolmirzayev and Ma'ruf Abdusamadov.",
+    },
+    keywords: {
+      uz: "Aura Smile shifokorlari, Abrorbek Usarov ortodont, Sardor Sharafiddinov implant, Malika Abduraximova gigienist, Jizzax stomatolog",
+      ru: "врачи Aura Smile, Аброрбек Усаров ортодонт, Сардор Шарафиддинов имплантолог, стоматолог Джизак",
+      en: "Aura Smile dentists, Abrorbek Usarov orthodontist, Sardor Sharafiddinov implantologist, dentist Jizzakh",
     },
   },
   "/biz-haqimizda": {

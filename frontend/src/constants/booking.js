@@ -51,14 +51,24 @@ export const BOOKING_UI = {
   },
   success: {
     title: {
-      uz: "So'rovingiz tayyor — qabul vaqti band qilindi!",
-      ru: "Заявка готова — выбранное время зарезервировано!",
-      en: "Request registered — your time slot is reserved!",
+      uz: "So'rovingiz klinikaga yuborildi!",
+      ru: "Заявка отправлена в клинику!",
+      en: "Your request has been sent to the clinic!",
     },
     hint: {
-      uz: "Klinika administratori tez orada bog'lanadi. Istasangiz Telegram kanalimiz yoki telefon orqali so'rovni darhol tasdiqlang.",
+      uz: "Administrator tez orada qo'ng'iroq qilib, vaqtni tasdiqlaydi. Shoshilinch bo'lsa, o'zingiz qo'ng'iroq qiling.",
       ru: "Администратор клиники скоро свяжется с вами. Вы также можете сразу подтвердить запись в Telegram или по телефону.",
       en: "Our clinic coordinator will reach out shortly. You can also send your booking summary via Telegram or call directly.",
+    },
+    directTitle: {
+      uz: "So'rov tayyor — uni klinikaga yuboring",
+      ru: "Заявка готова — отправьте её в клинику",
+      en: "Request ready — please send it to the clinic",
+    },
+    directHint: {
+      uz: "Internet aloqasi tufayli so'rov avtomatik yetib bormadi. Quyidagi ma'lumotni nusxalab Telegramga yuboring yoki qo'ng'iroq qiling — vaqtingizni darhol tasdiqlaymiz.",
+      ru: "Из-за связи заявка не дошла автоматически. Скопируйте данные и отправьте в Telegram или позвоните — мы сразу подтвердим время.",
+      en: "The request couldn't be delivered automatically. Copy the details and send them via Telegram, or call us — we'll confirm your time right away.",
     },
     copyBtn: {
       uz: "Ma'lumotni nusxalash",
