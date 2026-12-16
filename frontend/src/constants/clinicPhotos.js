@@ -24,7 +24,7 @@ export const CLINIC_PHOTOS = {
     { w: 1280, h: 960 },
   ]),
   suite: photo("aura-smile-jizzax-davolash-kabineti", [{ w: 680, h: 632 }]),
-  facade: photo("aura-smile-jizzax-klinika-fasadi", [{ w: 681, h: 615 }]),
+  facade: photo("aura-smile-jizzax-klinika-fasadi", [{ w: 681, h: 474 }]),
   team: photo("aura-smile-jizzax-shifokorlar-jamoasi", [
     { w: 640, h: 507 },
     { w: 954, h: 756 },
