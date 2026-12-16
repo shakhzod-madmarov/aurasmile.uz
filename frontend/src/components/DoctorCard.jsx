@@ -37,11 +37,18 @@ export const DoctorCard = ({ doctor, highlightService = null, headingLevel = "h3
           decoding="async"
           className="aspect-[4/5] w-full bg-[#EEF9F9] object-cover"
         />
-        {doctor.experienceYears ? (
-          <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#244E4D] shadow-sm">
-            {t(DOCTOR_UI.experience(doctor.experienceYears))}
-          </span>
-        ) : null}
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          {doctor.experienceYears ? (
+            <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#244E4D] shadow-sm">
+              {t(DOCTOR_UI.experience(doctor.experienceYears))}
+            </span>
+          ) : null}
+          {doctor.female ? (
+            <span className="rounded-full bg-[#9C3D6B] px-3 py-1 text-xs font-bold text-white shadow-sm">
+              {t(DOCTOR_UI.femaleBadge)}
+            </span>
+          ) : null}
+        </div>
       </div>
 
       <div className={`flex flex-1 flex-col ${compact ? "p-4" : "p-5 sm:p-6"}`}>
@@ -122,6 +129,15 @@ export const DoctorCard = ({ doctor, highlightService = null, headingLevel = "h3
             ))}
           </ul>
         </div>
+
+        {!compact && doctor.certificates?.length ? (
+          <a
+            href="#sertifikatlar"
+            className="mt-4 inline-flex items-center gap-1.5 self-start text-xs font-semibold text-[#377270] underline-offset-2 hover:underline"
+          >
+            🏅 {t(DOCTOR_UI.certificates(doctor.certificates.length))} →
+          </a>
+        ) : null}
 
         <div className={`mt-auto flex flex-wrap items-center gap-3 ${compact ? "pt-4" : "pt-5"}`}>
           <button

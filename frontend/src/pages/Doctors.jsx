@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { BreadcrumbNav } from "../components/BreadcrumbNav";
+import { CertificatesSection } from "../components/CertificatesSection";
 import { DoctorsSection } from "../components/DoctorsSection";
 import { InlineBookingSection } from "../components/InlineBookingSection";
 import { Seo } from "../components/Seo";
@@ -63,6 +64,7 @@ export const Doctors = () => {
       </section>
 
       <DoctorsSection className="bg-white" />
+      <CertificatesSection />
       <InlineBookingSection />
     </>
   );

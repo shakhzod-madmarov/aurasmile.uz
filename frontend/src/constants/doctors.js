@@ -16,6 +16,46 @@ const TDSI = {
   en: "Tashkent State Dental Institute",
 };
 
+const cert = (slug, year, issuer, title) => ({
+  slug,
+  year,
+  issuer,
+  title,
+  src: `/photos/sertifikatlar/${slug}-1400.webp`,
+  thumb: `/photos/sertifikatlar/${slug}-640.webp`,
+  width: 1400,
+  height: 1050,
+});
+
+/** Course certificates, transcribed from the framed originals in the clinic. */
+const ABRORBEK_CERTIFICATES = [
+  cert("ortho-academy-mini-rezidentura-2025", 2025, "Ortho Academy", {
+    uz: "Ortodontiya bo'yicha «Mini-Rezidentura» dasturi",
+    ru: "Программа «Мини-резидентура» по ортодонтии",
+    en: "“Mini-Residency” orthodontics programme",
+  }),
+  cert("dental-academy-vinirlar-a-z-2025", 2025, "Dental Academy, Toshkent", {
+    uz: "«Vinirlar A dan Z gacha» kursi, 16 soat",
+    ru: "Курс «Виниры от А до Я», 16 часов",
+    en: "“Veneers from A to Z” course, 16 hours",
+  }),
+  cert("dental-academy-toj-vinir-preparatsiya-2024", 2024, "Dental Academy", {
+    uz: "Toj va vinir uchun tishni tayyorlash (ortopediya kursi)",
+    ru: "Препарирование зубов под коронки и виниры (курс ортопедии)",
+    en: "Tooth preparation for crowns and veneers (prosthodontics course)",
+  }),
+  cert("bek-dental-ortodontiya-2024", 2024, "Bek Dental — Project Orthofocus", {
+    uz: "«Ortodontiyada zamonaviy davolash usullari 2.0», 32 soat",
+    ru: "«Современные методы лечения в ортодонтии 2.0», 32 часа",
+    en: "“Modern orthodontic treatment methods 2.0”, 32 hours",
+  }),
+  cert("dental-academy-restavratsiya-2024", 2024, "Dental Academy, Bek Dental Academy", {
+    uz: "Old va chaynov tishlarini restavratsiya qilish — amaliy kurs",
+    ru: "Реставрация передних и жевательных зубов — практический курс",
+    en: "Front and back tooth restoration — hands-on course",
+  }),
+];
+
 export const DOCTORS = [
   {
     id: "abrorbek-usarov",
@@ -43,6 +83,7 @@ export const DOCTORS = [
     services: ["breketlar", "vinirlar", "metalkeramika-sirkon", "implantatsiya"],
     extraSkills: { uz: ["Elaynerlar"], ru: ["Элайнеры"], en: ["Aligners"] },
     instagram: "https://www.instagram.com/dr_abrorbek_usarov/",
+    certificates: ABRORBEK_CERTIFICATES,
   },
   {
     id: "sardor-sharafiddinov",
@@ -76,6 +117,7 @@ export const DOCTORS = [
     },
     education: TDSI,
     experienceYears: 2,
+    female: true,
     bio: {
       uz: "2 yildan ortiq tishlarni professional davolab keladi. Og'iz gigiyenasini tiklash va professional tozalash (chistka) bo'yicha mutaxassis. Asosiy maqsadi — har bir bemor qabuldan mamnun chiqishi.",
       ru: "Более 2 лет профессионально лечит зубы. Специалист по восстановлению гигиены полости рта и профессиональной чистке. Главная цель — чтобы каждый пациент уходил довольным.",
@@ -129,6 +171,12 @@ export const DOCTORS = [
   },
 ];
 
+export const FEMALE_DOCTORS = DOCTORS.filter((d) => d.female);
+
+export const ALL_CERTIFICATES = DOCTORS.flatMap((d) =>
+  (d.certificates || []).map((c) => ({ ...c, doctorId: d.id, doctorName: d.name })),
+);
+
 export const DOCTOR_BY_ID = Object.fromEntries(DOCTORS.map((d) => [d.id, d]));
 
 export const getDoctorsForService = (slug) => DOCTORS.filter((d) => d.services.includes(slug));
@@ -141,6 +189,8 @@ export const DOCTOR_UI = {
   }),
   bookWith: { uz: "Shu shifokorga yozilish", ru: "Записаться к врачу", en: "Book with this doctor" },
   bookShort: { uz: "Yozilish", ru: "Записаться", en: "Book" },
+  femaleBadge: { uz: "Ayol shifokor", ru: "Женщина-врач", en: "Female dentist" },
+  certificates: (n) => ({ uz: `${n} ta sertifikat`, ru: `Сертификаты: ${n}`, en: `${n} certificates` }),
   services: { uz: "Xizmatlari", ru: "Услуги", en: "Services" },
   anyDoctor: {
     uz: "Farqi yo'q — klinika tanlab beradi",

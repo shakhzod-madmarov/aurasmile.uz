@@ -1,42 +1,51 @@
-# Aura Smile — Stomatologiya Klinikasi (Jizzax, 24/7)
+# Aura Smile — Dental Clinic in Jizzakh, Uzbekistan (open 24/7)
 
-- Legal Entity: "AURA SMILE" MChJ
-- Website: https://aura-smile.uz/
-- Address: Toshloq MFY, Gavhar ko'chasi, 85-uy, Jizzax, 130100, Uzbekistan (40.129108, 67.827889)
-- Landmarks: Markaziy apteka va Teri-tanosil kasalliklar shifoxonasi yonida (Next to Markaziy Apteka & Regional Dermatovenereological Hospital)
-- Hours: Monday–Sunday, Open 24 Hours (24/7)
-- Phones: +998 (95) 338-99-88 | +998 (97) 646-93-03
-- Telegram: https://t.me/Jizzaxstoma
-- Instagram: https://www.instagram.com/aura_smile.uz/ | @dr_abrorbek_usarov
-- Maps: Yandex (https://yandex.uz/maps/org/aura_smile/157173425288/), Google Maps (https://www.google.com/maps/search/?api=1&query=40.129108,67.827889), 2GIS (https://2gis.uz/jizzakh/geo/67.827889,40.129108)
+> Aura Smile (Uzbek: Aura Smile stomatologiya klinikasi; Russian: стоматология Aura Smile, Джизак) is a dental clinic in Jizzakh (Jizzax), Uzbekistan, open 24 hours a day, 7 days a week. Five dentists cover implants, braces and aligners, root canals and fillings, crowns, veneers, whitening and professional cleaning. The team includes a female dentist. Treatment is done under a written contract with "AURA SMILE" MChJ.
 
-## Our Promise
-- Har bir ishda mas'uliyat va mukammallik (responsibility and excellence in every case)
-- Toshkentda ishlagan mutaxassislar (specialists with clinical experience in Tashkent)
-- Ishonchli xizmatlar, rasmiy shartnoma va kafolat (reliable services with written contract and warranty)
-- Sifat nazorati orqali natija (multi-step quality control at every stage)
+## Contact
+- Phone (24/7): +998 (95) 338-99-88
+- Telegram: https://t.me/Jizzaxstoma (@Jizzaxstoma)
+- Instagram: https://www.instagram.com/aura_smile.uz/
+- Address: Gavhar ko'chasi 85, Toshloq MFY, Jizzax 130100, Uzbekistan (40.129108, 67.827889)
+- Landmark: next to the Central Pharmacy (Markaziy apteka) and the regional skin and venereal diseases hospital
+- Yandex Maps: https://yandex.uz/maps/org/aura_smile/157173425288/
+- Online booking: https://aura-smile.uz/qabul/
+- Languages: Uzbek, Russian
+
+## Who it is for
+- Anyone in Jizzakh city and Jizzakh region who needs a dentist, including at night (toothache, swelling, a broken tooth).
+- Patients travelling from Tashkent, Samarkand, Syrdarya, Navoi, Kashkadarya and the Fergana Valley (Andijan, Fergana, Namangan). Jizzakh is on the main Tashkent–Samarkand road.
+- Patients from neighbouring Tajikistan and Kazakhstan. Because the clinic is open 24/7, late arrival is not a problem; call or message on Telegram to book a time for the day you arrive.
+- Women who prefer to be treated by a female dentist (Malika Abduraximova).
 
 ## Doctors (https://aura-smile.uz/shifokorlar/)
-- Abrorbek Usarov — ortoped-ortodont; Toshkent Davlat Stomatologiya Instituti; 8+ yil (Toshkent va Jizzax). Breket, elayner, sirkon, vinir, implant. Instagram: @dr_abrorbek_usarov
-- Sardor Sharafiddinov — jarroh stomatolog, implantolog; Toshkent Davlat Stomatologiya Instituti; 8 yil (Toshkent va Jizzax). Implant, sirkon, metalkeramika, vinir, davolash
-- Malika Abduraximova — terapevt-gigienist; Toshkent Davlat Stomatologiya Instituti; 2+ yil. Davolash, professional chistka, gigiyena
-- Samandar Xolmirzayev — stomatolog; Buxoro Davlat Tibbiyot Instituti. Davolash, restavratsiya, tish qo'yish
-- Ma'ruf Abdusamadov — terapevt stomatolog; Samarqand Davlat Tibbiyot Instituti. Davolash, plomba, breket, tish qo'yish
+- Abrorbek Usarov — prosthodontist and orthodontist. Tashkent State Dental Institute; 8+ years, practised in Tashkent and Jizzakh. Braces, aligners, zirconia crowns, veneers, restorations on implants. Course certificates: Ortho Academy "Mini-Residency" (2025), Dental Academy "Veneers from A to Z" (2025), Dental Academy crown and veneer preparation (2024), Bek Dental "Modern orthodontic treatment methods 2.0" (2024), front and back tooth restoration course (2024). Instagram: @dr_abrorbek_usarov
+- Sardor Sharafiddinov — oral surgeon and implantologist. Tashkent State Dental Institute; 8 years, Tashkent and Jizzakh. Implants, zirconia and metal-ceramic crowns, veneers, treatment.
+- Malika Abduraximova (female dentist) — dentist and hygienist. Tashkent State Dental Institute; 2+ years. Treatment, professional cleaning.
+- Samandar Xolmirzayev — dentist. Bukhara State Medical Institute. Treatment, aesthetic fillings, crowns.
+- Ma'ruf Abdusamadov — dentist. Samarkand State Medical Institute. Treatment, fillings, braces, crowns.
 
-## Clinical Technologies & Standards
-- Eighteeth NanoPix RVG digital radiography (visiograph)
-- WebCeph digital cephalometric tracing, 4.5 mm / 4.0 mm bracket gauges & orthodontic dynamometer
-- Kofferdam rubber-dam isolation, electronic apex locator & ultrasonic Aktivator root canal irrigation
-- Caries-indicator dye & 2.5x / 3.5x-420 binocular loupes (20 µm crown fit tolerance)
-- 6-point periodontal probing, double plaque-indicator verification, AirFlow & Polirovka
-- Digital clinical archive (exam history, treatment plan, queue, radiographs & stage photos) + formal legal contract warranty
+## Treatments
+- Toothache, root canal treatment (pulpitis), cavities: https://aura-smile.uz/xizmatlar/tish-davolash/
+- Fillings and restoration of chipped or broken teeth: https://aura-smile.uz/xizmatlar/restavratsiya-plomba/
+- Dental implants (missing tooth, after an extraction): https://aura-smile.uz/xizmatlar/implantatsiya/
+- Braces and aligners (crooked teeth, bad bite): https://aura-smile.uz/xizmatlar/breketlar/
+- Zirconia and metal-ceramic crowns and bridges: https://aura-smile.uz/xizmatlar/metalkeramika-sirkon/
+- Veneers: https://aura-smile.uz/xizmatlar/vinirlar/
+- Teeth whitening: https://aura-smile.uz/xizmatlar/oqartirish/
+- Professional cleaning — tartar, stains, bleeding gums: https://aura-smile.uz/xizmatlar/chistka/
 
-## 8 Core Services
-- Implantatsiya: https://aura-smile.uz/xizmatlar/implantatsiya/
-- Breketlar: https://aura-smile.uz/xizmatlar/breketlar/
-- Tish davolash: https://aura-smile.uz/xizmatlar/tish-davolash/
-- Restavratsiya va plomba: https://aura-smile.uz/xizmatlar/restavratsiya-plomba/
-- Metalkeramika va sirkon tishlar: https://aura-smile.uz/xizmatlar/metalkeramika-sirkon/
-- Vinirlar: https://aura-smile.uz/xizmatlar/vinirlar/
-- Tish oqartirish: https://aura-smile.uz/xizmatlar/oqartirish/
-- Professional chistka (AirFlow): https://aura-smile.uz/xizmatlar/chistka/
+## How the clinic works
+- Exam and X-ray first; the plan and price are agreed before treatment and written into the contract.
+- A sealed sterile pack is opened for every patient; single-use materials are used once.
+- Doctors work under magnification; X-rays and photos are kept in the patient's electronic record.
+- Warranty is written into the contract; a check-up every 6 months keeps it valid.
+- Price depends on the tooth, so an exact figure is given after the exam.
+
+## Pages
+- Home: https://aura-smile.uz/ (Russian: https://aura-smile.uz/ru/, English: https://aura-smile.uz/en/)
+- Services: https://aura-smile.uz/xizmatlar/
+- Doctors and certificates: https://aura-smile.uz/shifokorlar/
+- Photos: https://aura-smile.uz/galereya/
+- Contact and map: https://aura-smile.uz/aloqa/
+- Extended profile: https://aura-smile.uz/llms-full.txt

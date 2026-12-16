@@ -33,7 +33,7 @@ export const CLINIC_FAQS = [
       en: "Can I choose my doctor?",
     },
     answer: {
-      uz: "Ha. «Shifokorlar» sahifasida har bir shifokor qaysi xizmatlarni bajarishini ko'rasiz va kerakli shifokorga to'g'ridan-to'g'ri yozilasiz. Tanlamasangiz, klinika muammongizga mos mutaxassisni o'zi belgilaydi.",
+      uz: "Ha. «Shifokorlar» sahifasida har bir shifokor qaysi xizmatlarni bajarishini ko'rasiz va kerakli shifokorga to'g'ridan-to'g'ri yozilasiz. Tanlamasangiz, muammoingizga mos mutaxassisni klinikaning o'zi belgilaydi.",
       ru: "Да. На странице «Врачи» видно, какие услуги выполняет каждый врач, и можно записаться сразу к нужному. Если не выберете, клиника сама подберёт подходящего специалиста.",
       en: "Yes. The «Doctors» page shows which treatments each doctor provides, and you can book with the one you want. If you don't choose, the clinic will match you with the right specialist.",
     },
@@ -49,6 +49,32 @@ export const CLINIC_FAQS = [
       uz: "Narx tishning holatiga bog'liq, shuning uchun uni ko'rik va rentgendan keyin aniq aytamiz. Reja va narx davolash boshlanishidan oldin kelishiladi va shartnomaga yoziladi. Reja o'zgarishi kerak bo'lsa, avval siz bilan kelishamiz.",
       ru: "Цена зависит от состояния зуба, поэтому точную сумму называем после осмотра и снимка. План и цена согласуются до начала лечения и записываются в договор. Если план нужно изменить, мы сначала согласуем это с вами.",
       en: "The price depends on the condition of the tooth, so we give an exact figure after an exam and X-ray. The plan and price are agreed before treatment starts and written into the contract. If the plan needs to change, we agree it with you first.",
+    },
+  },
+  {
+    id: "female-dentist",
+    question: {
+      uz: "Klinikada ayol shifokor bormi?",
+      ru: "Есть ли в клинике женщина-врач?",
+      en: "Is there a female dentist?",
+    },
+    answer: {
+      uz: "Ha. Malika Abduraximova — terapevt-gigienist stomatolog, Toshkent Davlat Stomatologiya Institutini tamomlagan. U tish davolash va professional tozalash (chistka) bilan shug'ullanadi. Qabulga yozilayotganda uni tanlashingiz mumkin.",
+      ru: "Да. Малика Абдурахимова — стоматолог-терапевт и гигиенист, окончила Ташкентский стоматологический институт. Лечит зубы и проводит профессиональную чистку. При записи её можно выбрать.",
+      en: "Yes. Malika Abduraximova is a dentist and hygienist who graduated from the Tashkent State Dental Institute. She treats teeth and does professional cleaning, and you can choose her when you book.",
+    },
+  },
+  {
+    id: "out-of-town",
+    question: {
+      uz: "Boshqa viloyat yoki davlatdan kelsam bo'ladimi?",
+      ru: "Можно ли приехать из другой области или страны?",
+      en: "Can I come from another region or country?",
+    },
+    answer: {
+      uz: "Albatta. Jizzax Toshkent–Samarqand yo'li ustida, Andijon, Farg'ona, Namangan, Sirdaryo, Tojikiston va Qozog'istondan kelish ham qulay. Kelishdan oldin qo'ng'iroq qiling yoki Telegramda yozing — kelish kuningizga qabulni belgilaymiz. Klinika 24/7 ochiq, kech yetib kelsangiz ham qabul qilamiz.",
+      ru: "Конечно. Джизак стоит на трассе Ташкент–Самарканд, сюда удобно добираться из Андижана, Ферганы, Намангана, Сырдарьи, Таджикистана и Казахстана. Позвоните или напишите в Telegram до поездки — запишем на день приезда. Клиника работает 24/7, примем и поздно вечером.",
+      en: "Of course. Jizzakh is on the Tashkent–Samarkand road and easy to reach from Andijan, Fergana, Namangan, Syrdarya, Tajikistan and Kazakhstan. Call or message us on Telegram before you travel and we'll book you in for your arrival day. We're open 24/7, so arriving late is fine.",
     },
   },
   {

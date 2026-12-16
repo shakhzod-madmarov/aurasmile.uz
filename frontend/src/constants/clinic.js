@@ -17,9 +17,9 @@ export const CLINIC = {
     en: "Accurate diagnosis — half the cure",
   },
   subTagline: {
-    uz: "Toshkentda o'qigan va ishlagan shifokorlar, rasmiy shartnoma bilan ishonchli xizmat va har bosqichda sifat nazorati. Implant, breket, vinir, davolash va chistka — tunu-kun 24/7.",
-    ru: "Врачи, учившиеся и работавшие в Ташкенте, надёжное лечение по официальному договору и контроль качества на каждом этапе. Импланты, брекеты, виниры, лечение и чистка — 24/7.",
-    en: "Doctors trained and experienced in Tashkent, reliable care under an official contract, and quality control at every step. Implants, braces, veneers, fillings and cleaning — open 24/7.",
+    uz: "Toshkentda o'qigan va ishlagan shifokorlar, jamoada ayol shifokor ham bor. Rasmiy shartnoma va har bosqichda nazorat. Implant, breket, vinir, davolash va chistka — tunu-kun 24/7.",
+    ru: "Врачи, учившиеся и работавшие в Ташкенте, в команде есть и женщина-врач. Официальный договор и контроль на каждом этапе. Импланты, брекеты, виниры, лечение и чистка — 24/7.",
+    en: "Doctors trained and experienced in Tashkent, including a female dentist. An official contract and checks at every step. Implants, braces, veneers, fillings and cleaning, open 24/7.",
   },
   phones: [
     {
@@ -27,14 +27,7 @@ export const CLINIC = {
       href: "tel:+998953389988",
       raw: "+998953389988",
       primary: true,
-      label: { uz: "Asosiy qabulxona", ru: "Основная регистратура", en: "Main Reception" },
-    },
-    {
-      display: "+998 (97) 646-93-03",
-      href: "tel:+998976469303",
-      raw: "+998976469303",
-      primary: false,
-      label: { uz: "Tezkor aloqa (24/7)", ru: "Круглосуточная связь", en: "24/7 Direct Line" },
+      label: { uz: "Qabulxona, 24/7", ru: "Регистратура, 24/7", en: "Reception, 24/7" },
     },
   ],
   social: {
@@ -90,6 +83,21 @@ export const CLINIC = {
     "Arnasoy tumani",
     "Yangiobod tumani",
   ],
+  /** Where patients travel from: shown on the site and emitted as schema.org areaServed. */
+  regionsServed: [
+    { uz: "Toshkent", ru: "Ташкент", en: "Tashkent", type: "City" },
+    { uz: "Samarqand", ru: "Самарканд", en: "Samarkand", type: "City" },
+    { uz: "Sirdaryo viloyati", ru: "Сырдарьинская область", en: "Syrdarya Region", type: "AdministrativeArea" },
+    { uz: "Andijon", ru: "Андижан", en: "Andijan", type: "City" },
+    { uz: "Farg'ona", ru: "Фергана", en: "Fergana", type: "City" },
+    { uz: "Namangan", ru: "Наманган", en: "Namangan", type: "City" },
+    { uz: "Qashqadaryo", ru: "Кашкадарья", en: "Kashkadarya", type: "AdministrativeArea" },
+    { uz: "Navoiy", ru: "Навои", en: "Navoi", type: "City" },
+    { uz: "Tojikiston", ru: "Таджикистан", en: "Tajikistan", type: "Country" },
+    { uz: "Qozog'iston", ru: "Казахстан", en: "Kazakhstan", type: "Country" },
+    { uz: "Qirg'iziston", ru: "Кыргызстан", en: "Kyrgyzstan", type: "Country" },
+  ],
+  languagesSpoken: { uz: "o'zbek, rus", ru: "узбекский, русский", en: "Uzbek, Russian" },
   city: {
     uz: "Jizzax",
     ru: "Джизак",
@@ -114,9 +122,6 @@ export const CLINIC = {
       "https://yandex.uz/maps/21606/jizzakh/house/gavxar_ko_chasi_85/Yk4YfgVnQU0PQFpqfX1zeH1jbA==/",
     yandexReviewsUrl: "https://yandex.uz/maps/org/aura_smile/157173425288/reviews/",
     yandexRouteUrl: "https://yandex.uz/maps/?rtext=~40.129108,67.827889&rtt=auto",
-    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=40.129108,67.827889",
-    googleRouteUrl: "https://www.google.com/maps/dir/?api=1&destination=40.129108,67.827889",
-    twoGisUrl: "https://2gis.uz/jizzakh/geo/67.827889,40.129108",
     yandexWidgetSrc:
       "https://yandex.uz/map-widget/v1/org/aura_smile/157173425288/?ll=67.827889%2C40.129108&z=16",
   },
@@ -178,9 +183,9 @@ export const CLINIC = {
         en: "Root canals under rubber dam",
       },
       detail: {
-        uz: "Rezina to'siq (kofferdam) tishni so'lakdan ajratadi, kanallar esa ultratovush bilan chuqur dezinfeksiya qilinadi. Natijada tish keyin qayta og'rimaydi.",
-        ru: "Резиновый платок (коффердам) изолирует зуб от слюны, а каналы глубоко дезинфицируются ультразвуком — зуб не болит повторно.",
-        en: "A rubber dam keeps saliva out and canals are disinfected with ultrasound, so the tooth doesn't flare up again.",
+        uz: "Rezina to'siq (kofferdam) tishni so'lakdan ajratadi, kanallar esa ultratovush bilan chuqur dezinfeksiya qilinadi. Shunda tishning keyin qayta og'rib qolish xavfi ancha kamayadi.",
+        ru: "Резиновый платок (коффердам) изолирует зуб от слюны, а каналы глубоко дезинфицируются ультразвуком — так зуб гораздо реже начинает болеть снова.",
+        en: "A rubber dam keeps saliva out and canals are disinfected with ultrasound, which greatly lowers the chance of the tooth flaring up again.",
       },
     },
     {
@@ -191,9 +196,9 @@ export const CLINIC = {
         en: "Magnifying loupes & caries dye",
       },
       detail: {
-        uz: "Maxsus bo'yoq ko'zga ko'rinmaydigan kariesni ko'rsatadi, lupa esa uni to'liq tozalashga yordam beradi. Shuning uchun plomba ostida tish qayta chirimaydi.",
-        ru: "Краситель показывает невидимый глазу кариес, а увеличение помогает удалить его полностью — под пломбой зуб не разрушается снова.",
-        en: "A dye reveals decay the eye can't see and magnification helps remove all of it — so the tooth doesn't decay again under the filling.",
+        uz: "Maxsus bo'yoq ko'zga ko'rinmaydigan kariesni ko'rsatadi, lupa esa uni to'liq tozalashga yordam beradi. Shunda plomba ostida tish qayta chirishi xavfi kamayadi.",
+        ru: "Краситель показывает невидимый глазу кариес, а увеличение помогает удалить его полностью — так меньше риск, что зуб снова разрушится под пломбой.",
+        en: "A dye reveals decay the eye can't see and magnification helps remove all of it which lowers the risk of new decay under the filling.",
       },
     },
     {

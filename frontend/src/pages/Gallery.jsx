@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { BreadcrumbNav } from "../components/BreadcrumbNav";
+import { CertificatesSection } from "../components/CertificatesSection";
 import { InlineBookingSection } from "../components/InlineBookingSection";
 import { PosterLightboxModal } from "../components/PosterLightboxModal";
 import { Seo } from "../components/Seo";
@@ -231,6 +232,7 @@ export const Gallery = () => {
         src={selected?.src}
       />
 
+      <CertificatesSection className="bg-white" />
       <InlineBookingSection />
     </>
   );

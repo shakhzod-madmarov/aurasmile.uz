@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { InlineBookingSection } from "../components/InlineBookingSection";
+import { SymptomIndex } from "../components/SymptomIndex";
 import { Seo } from "../components/Seo";
 import { ServiceCard } from "../components/ServiceCard";
 import { A11Y_LABELS } from "../constants/a11yLabels";
@@ -105,6 +106,7 @@ export const Services = () => {
         </div>
       </section>
 
+      <SymptomIndex />
       <InlineBookingSection />
     </>
   );

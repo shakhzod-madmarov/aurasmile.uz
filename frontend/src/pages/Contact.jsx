@@ -2,6 +2,7 @@ import { useId } from "react";
 import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { ClinicLocationMap } from "../components/ClinicLocationMap";
 import { InlineBookingSection } from "../components/InlineBookingSection";
+import { TravelingPatientsSection } from "../components/TravelingPatientsSection";
 import { ClockIcon, InstagramIcon, MapPinIcon, PhoneIcon, TelegramIcon } from "../components/MedicalIcons";
 import { Seo } from "../components/Seo";
 import { CLINIC } from "../constants/clinic";
@@ -143,6 +144,7 @@ export const Contact = () => {
       </section>
 
       <ClinicLocationMap />
+      <TravelingPatientsSection />
       <InlineBookingSection />
     </>
   );

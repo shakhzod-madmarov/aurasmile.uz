@@ -67,8 +67,7 @@ export const UI_COPY = {
     coreServices: { uz: "Xizmatlar", ru: "Услуги", en: "Treatments" },
     contactTitle: { uz: "Aloqa va manzil", ru: "Контакты и адрес", en: "Contact & address" },
     leaveReview: { uz: "Fikr qoldirish", ru: "Оставить отзыв", en: "Leave feedback" },
-    yandexDirections: { uz: "Marshrut (Yandex)", ru: "Маршрут (Яндекс)", en: "Yandex Directions" },
-    googleDirections: { uz: "Google Xarita", ru: "Google Карты", en: "Google Maps" },
+    yandexDirections: { uz: "Yo'lni ko'rsatish", ru: "Построить маршрут", en: "Get directions" },
     fullMapBtn: { uz: "To'liq xarita", ru: "Полная карта", en: "Full map" },
     openRouteBtn: { uz: "Yandex Xaritada marshrut", ru: "Проложить маршрут", en: "Open Route" },
     mapFrameTitle: {

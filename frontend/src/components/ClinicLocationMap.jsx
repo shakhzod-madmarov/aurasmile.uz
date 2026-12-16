@@ -20,29 +20,24 @@ const LABELS = {
     ru: "Маршрут Яндекс",
     en: "Yandex Directions",
   },
-  googleBtn: {
-    uz: "Google Maps",
-    ru: "Google Карты",
-    en: "Google Maps",
-  },
-  twoGisBtn: {
-    uz: "2GIS Jizzax",
-    ru: "2GIS Джизак",
-    en: "2GIS Jizzakh",
+  reviewsBtn: {
+    uz: "Yandex'da sharhlar",
+    ru: "Отзывы в Яндексе",
+    en: "Reviews on Yandex",
   },
   orgBtn: {
-    uz: "Klinika kartasi (Yandex)",
-    ru: "Карточка клиники",
-    en: "View Yandex Profile",
+    uz: "Yandex Xaritada ochish",
+    ru: "Открыть в Яндекс Картах",
+    en: "Open in Yandex Maps",
   },
   hoursLabel: { uz: "Ish vaqti", ru: "Режим работы", en: "Working hours" },
   addressLabel: { uz: "Manzil", ru: "Адрес", en: "Address" },
   landmarksLabel: {
-    uz: "Mo'ljal va jamoat transporti",
-    ru: "Ориентиры и транспорт",
-    en: "Landmarks & Transit",
+    uz: "Mo'ljal",
+    ru: "Ориентир",
+    en: "Landmark",
   },
-  phonesLabel: { uz: "24/7 Telefonlar", ru: "Телефоны 24/7", en: "24/7 Phone Lines" },
+  phonesLabel: { uz: "Telefon, 24/7", ru: "Телефон, 24/7", en: "Phone, 24/7" },
 };
 
 export const ClinicLocationMap = () => {
@@ -153,49 +148,28 @@ export const ClinicLocationMap = () => {
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <a
-                  href={CLINIC.maps.googleRouteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#478D8B]/25 bg-white px-3 py-2 text-[11px] font-semibold text-brand-ink transition-colors hover:border-[#478D8B] hover:bg-[#F3FAFA] sm:px-4 sm:text-xs"
-                >
-                  <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#377270]" />
-                  <span>{t(LABELS.googleBtn)}</span>
-                </a>
-                <a
-                  href={CLINIC.maps.twoGisUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#478D8B]/25 bg-white px-3 py-2 text-[11px] font-semibold text-brand-ink transition-colors hover:border-[#478D8B] hover:bg-[#F3FAFA] sm:px-4 sm:text-xs"
-                >
-                  <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#377270]" />
-                  <span>{t(LABELS.twoGisBtn)}</span>
-                </a>
+                {[
+                  { href: CLINIC.maps.yandexOrgUrl, label: LABELS.orgBtn },
+                  { href: CLINIC.maps.yandexReviewsUrl, label: LABELS.reviewsBtn },
+                ].map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#478D8B]/25 bg-white px-3 py-2 text-center text-[11px] font-semibold text-brand-ink transition-colors hover:border-[#478D8B] hover:bg-[#F3FAFA] sm:px-4 sm:text-xs"
+                  >
+                    <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#377270]" />
+                    <span>{t(l.label)}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>
 
           {/* Exact Yandex Maps Embed Frame */}
           <figure className="aura-photo-frame m-0 min-w-0 bg-white lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-xl border-b border-amber-900/10 bg-surface-warm px-4 py-3 text-xs sm:px-5">
-              <a
-                href={CLINIC.maps.yandexOrgUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-brand-orangeDark hover:underline"
-              >
-                {t(LABELS.orgBtn)}
-              </a>
-              <a
-                href={CLINIC.maps.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-ink-muted hover:text-brand-ink"
-              >
-                {CLINIC.geo.lat}, {CLINIC.geo.lng} • {t(LABELS.googleBtn)} →
-              </a>
-            </div>
-            <div className="relative h-[320px] w-full overflow-hidden rounded-b-xl sm:h-[400px] lg:h-[420px]">
+            <div className="relative h-[320px] w-full overflow-hidden rounded-xl sm:h-[400px] lg:h-full lg:min-h-[460px]">
               <LazyYandexMap />
             </div>
             <figcaption className="sr-only">{t(CLINIC.landmarks)}</figcaption>

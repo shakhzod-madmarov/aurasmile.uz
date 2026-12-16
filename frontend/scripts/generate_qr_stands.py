@@ -110,7 +110,7 @@ def build_stand_poster():
     draw.text((1048, 1626), "aura-smile.uz/qabul", font=f_small, fill="#C56816")
 
     draw.rounded_rectangle([(130, 1875), (1618, 2320)], radius=32, fill="#FFF8D8", outline="#F5C857", width=4)
-    draw.text((190, 1940), "+998 (95) 338-99-88   •   +998 (97) 646-93-03", font=f_cta, fill="#231A12")
+    draw.text((190, 1940), "+998 (95) 338-99-88", font=f_cta, fill="#231A12")
     draw.text((190, 2028), "Jizzax sh., Toshloq MFY, Gavhar ko'chasi, 85-uy", font=f_body, fill="#5D5043")
     draw.text((190, 2110), "Telegram: @Jizzaxstoma   •   Instagram: @aura_smile.uz", font=f_small, fill="#C56816")
     draw.text((190, 2195), "Har kuni 24/7 (tunu-kun xizmat)", font=f_sub, fill="#231A12")

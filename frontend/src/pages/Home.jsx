@@ -8,7 +8,8 @@ import { PhoneIcon, VolumeMuteIcon, VolumeUpIcon } from "../components/MedicalIc
 import { PatientCareGuides } from "../components/PatientCareGuides";
 import { Seo } from "../components/Seo";
 import { ServiceCard } from "../components/ServiceCard";
-import { SmileAssessmentWizard } from "../components/SmileAssessmentWizard";
+import { SymptomIndex } from "../components/SymptomIndex";
+import { TravelingPatientsSection } from "../components/TravelingPatientsSection";
 import { TrustStickers } from "../components/TrustStickers";
 import { WhyAuraSmileSection } from "../components/WhyAuraSmileSection";
 import { CLINIC } from "../constants/clinic";
@@ -333,13 +334,14 @@ export const Home = () => {
         </div>
       </section>
 
-      <DoctorsSection showAllLink compact className="bg-white" />
+      <SymptomIndex />
+      <DoctorsSection showAllLink compact />
 
       <div className="aura-cv-section">
         <ClinicTourShowcase />
       </div>
       <div className="aura-cv-section">
-        <SmileAssessmentWizard />
+        <TravelingPatientsSection />
       </div>
       <div className="aura-cv-section">
         <InlineBookingSection />
