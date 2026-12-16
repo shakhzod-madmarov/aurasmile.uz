@@ -1,6 +1,5 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
 import { FloatingActionHub } from "./components/FloatingActionHub";
 import { Footer } from "./components/Footer";
 import { Nav } from "./components/Nav";
@@ -17,6 +16,8 @@ import { NotFound } from "./pages/NotFound";
 import { ServiceDetail } from "./pages/ServiceDetail";
 import { Services } from "./pages/Services";
 import { DEFAULT_LANG, LANGS } from "./utils/language";
+
+const LazyToaster = lazy(() => import("./components/LazyToaster"));
 
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
@@ -59,6 +60,18 @@ const renderLocalizedRoutes = () =>
 
 export function App() {
   const { t } = useLanguage();
+  const [toasterReady, setToasterReady] = useState(false);
+
+  // Defer toast container bundle cleanly until after initial browser idle frame.
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(() => setToasterReady(true), { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(() => setToasterReady(true), 600);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <BookingProvider>
@@ -84,7 +97,11 @@ export function App() {
       </div>
 
       <FloatingActionHub />
-      <ToastContainer position="top-right" autoClose={4000} hideProgressBar={false} theme="light" />
+      {toasterReady && (
+        <Suspense fallback={null}>
+          <LazyToaster />
+        </Suspense>
+      )}
     </BookingProvider>
   );
 }

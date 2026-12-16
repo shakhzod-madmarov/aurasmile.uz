@@ -5,6 +5,7 @@ import { UI_COPY } from "../constants/nav";
 import { SERVICES } from "../constants/services";
 import { useLanguage } from "../context/LanguageContext";
 import { localizePath, stripLangPrefix } from "../utils/language";
+import { LazyYandexMap } from "./LazyYandexMap";
 import { Logo } from "./Logo";
 import { ClockIcon, InstagramIcon, MapPinIcon, PhoneIcon, TelegramIcon } from "./MedicalIcons";
 
@@ -23,9 +24,9 @@ export const Footer = () => {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <h2 className="sr-only">{t(UI_COPY.footer.navHeading)}</h2>
 
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand Column */}
-          <div className="space-y-4 lg:col-span-3">
+          <div className="min-w-0 space-y-4 lg:col-span-3">
             <Logo variant="dark" />
             <p className="text-sm leading-relaxed text-[#CDE2E1]/80">{t(UI_COPY.footer.aboutText)}</p>
             <div className="flex flex-wrap gap-2 pt-1">
@@ -105,7 +106,7 @@ export const Footer = () => {
           </nav>
 
           {/* Location, Map & 24/7 Contact Column */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="min-w-0 space-y-4 lg:col-span-4">
             <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#F5C857]">
               {t(UI_COPY.footer.contactTitle)}
             </h3>
@@ -143,15 +144,7 @@ export const Footer = () => {
             {!isContactPage ? (
               <div className="overflow-hidden rounded-2xl border border-[#8BBFBD]/25 bg-white/5">
                 <div className="h-40 w-full">
-                  <iframe
-                    src={CLINIC.maps.yandexWidgetSrc}
-                    title={t(UI_COPY.footer.mapFrameTitle)}
-                    width="100%"
-                    height="100%"
-                    frameBorder="0"
-                    loading="lazy"
-                    className="h-full w-full"
-                  />
+                  <LazyYandexMap compact />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E2020]/60 px-3.5 py-2 text-[11px]">
                   <a

@@ -71,13 +71,22 @@
     <link rel="yandex-tableau-widget" href="/yandex-tableau.json?v=7" />
     <meta name="msapplication-config" content="/browserconfig.xml?v=7" />
 
-    <!-- Fonts (Classic Editorial Serif + Geometric Sans Latin & Cyrillic) -->
+    <!-- Fonts & LCP Hero Poster Preload -->
+    <link rel="preload" as="image" href="/aura_clinic_hero_poster.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Baseline LocalBusiness / DentalClinic Schema -->
     <script id="seo-schema-json" type="application/ld+json">

@@ -49,7 +49,7 @@ export const About = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BreadcrumbNav items={breadcrumbs} />
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
               <span className="aura-pill-teal">{t(CLINIC.hours.badge)}</span>
               <h1 id={heroHeadingId} className="font-display text-3xl font-extrabold text-brand-ink sm:text-5xl">
                 {t({
@@ -83,12 +83,13 @@ export const About = () => {
               </ul>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <figure className="aura-photo-frame m-0 bg-white">
                 <img
                   src={ASSETS.posters.mission}
                   alt={missionPosterTitle}
-                  className="mx-auto max-h-[520px] w-auto rounded-xl object-contain"
+                  decoding="async"
+                  className="mx-auto max-h-[520px] max-w-full w-auto rounded-xl object-contain"
                 />
                 <figcaption className="sr-only">{missionPosterTitle}</figcaption>
               </figure>

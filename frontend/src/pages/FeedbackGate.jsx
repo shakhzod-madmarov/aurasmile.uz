@@ -1,5 +1,4 @@
 import { useId, useState } from "react";
-import { toast } from "react-toastify";
 import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { DentalSticker } from "../components/DentalSticker";
 import { MapPinIcon, PhoneIcon, TelegramIcon } from "../components/MedicalIcons";
@@ -9,6 +8,7 @@ import { CLINIC } from "../constants/clinic";
 import { UI_COPY } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
 import { useLanguage } from "../context/LanguageContext";
+import { notify } from "../utils/notify";
 import { sanitizeInput } from "../utils/security";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
 
@@ -46,7 +46,7 @@ export const FeedbackGate = () => {
       // Ignore clipboard failures.
     }
     setSubmittedPrivate(true);
-    toast.success(
+    notify.success(
       t({
         uz: "Fikringiz uchun rahmat! Rahbariyat bilan bevosita bog'lanishingiz mumkin.",
         ru: "Спасибо за отзыв! Ваше сообщение готово для отправки администрации.",

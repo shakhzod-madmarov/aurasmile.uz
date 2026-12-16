@@ -39,8 +39,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', "Manrope", "system-ui", "-apple-system", "sans-serif"],
-        display: ["Outfit", "Manrope", "system-ui", "sans-serif"],
+        sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
+        display: ["Outfit", "system-ui", "sans-serif"],
         serif: ['"Playfair Display"', "Georgia", "serif"],
       },
       boxShadow: {

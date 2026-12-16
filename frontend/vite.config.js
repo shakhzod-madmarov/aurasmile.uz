@@ -14,9 +14,22 @@ export default defineConfig(({ isSsrBuild }) => ({
       : {
           rollupOptions: {
             output: {
-              manualChunks: {
-                "vendor-react": ["react", "react-dom", "react-router-dom"],
-                "vendor-ui": ["react-toastify", "canvas-confetti", "qrcode"],
+              manualChunks(id) {
+                if (id.includes("node_modules")) {
+                  if (
+                    id.includes("react-dom") ||
+                    id.includes("react-router") ||
+                    id.includes("/react/") ||
+                    id.includes("\\react\\") ||
+                    id.includes("scheduler")
+                  ) {
+                    return "vendor-react";
+                  }
+                  if (id.includes("react-toastify") || id.includes("canvas-confetti")) {
+                    return "vendor-ui";
+                  }
+                }
+                return undefined;
               },
             },
           },

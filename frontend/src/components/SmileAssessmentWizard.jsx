@@ -88,12 +88,15 @@ export const SmileAssessmentWizard = () => {
   const recommendedService = SERVICES.find((s) => s.slug === chosen.slug) || SERVICES[0];
 
   return (
-    <section className="border-t border-[#478D8B]/15 bg-white py-16">
+    <section
+      aria-labelledby="smile-assessment-heading"
+      className="border-t border-[#478D8B]/15 bg-white py-16"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[2rem] border border-[#478D8B]/30 bg-gradient-to-br from-[#142D2C] via-[#1B3B3A] to-[#1D353F] text-white shadow-card">
           <div className="aura-swatch-bar h-1 w-full" />
           <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <div className="flex items-center gap-3">
                 <DentalSticker icon="crest" variant="crestLight" size={48} />
                 <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFEE91]">
@@ -101,7 +104,10 @@ export const SmileAssessmentWizard = () => {
                 </span>
               </div>
 
-              <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl">
+              <h2
+                id="smile-assessment-heading"
+                className="mt-4 font-display text-2xl font-bold sm:text-3xl"
+              >
                 {t({
                   uz: "Sizni ayni damda nima bezovta qilmoqda?",
                   ru: "Что беспокоит вас прямо сейчас?",
@@ -109,13 +115,19 @@ export const SmileAssessmentWizard = () => {
                 })}
               </h2>
 
-              <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              <div
+                role="radiogroup"
+                aria-labelledby="smile-assessment-heading"
+                className="mt-6 grid gap-2.5 sm:grid-cols-2"
+              >
                 {SYMPTOMS.map((item, idx) => {
                   const active = idx === selectedIdx;
                   return (
                     <button
                       key={item.id}
                       type="button"
+                      role="radio"
+                      aria-checked={active}
                       onClick={() => setSelectedIdx(idx)}
                       className={`rounded-2xl border px-4 py-3 text-left text-xs font-semibold transition-all sm:text-[13px] ${
                         active
@@ -130,7 +142,7 @@ export const SmileAssessmentWizard = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#8BBFBD]/25 bg-white/10 p-6 backdrop-blur-sm lg:col-span-5">
+            <div className="min-w-0 rounded-2xl border border-[#8BBFBD]/25 bg-white/10 p-6 backdrop-blur-sm lg:col-span-5">
               <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#ABE0F0]">
                 {t({ uz: "Tavsiya etilgan yo'nalish", ru: "Рекомендованное направление", en: "Recommended Care" })}
               </div>

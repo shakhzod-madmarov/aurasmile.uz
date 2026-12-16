@@ -9,7 +9,7 @@
   }
 
   body {
-    font-family: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     background-color: #fffcf4;
     color: #231a12;
     line-height: 1.65;
@@ -21,7 +21,7 @@
   h2,
   h3,
   h4 {
-    font-family: "Outfit", "Manrope", system-ui, sans-serif;
+    font-family: "Outfit", system-ui, sans-serif;
     letter-spacing: -0.025em;
   }
 
@@ -107,6 +107,11 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.aura-cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -41,12 +41,13 @@ export const ClinicTourShowcase = () => {
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Active Room Photo */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <figure className="aura-photo-frame m-0 bg-white">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white">
                 <img
                   src={activeRoom.image}
                   alt={t(activeRoom.title)}
+                  decoding="async"
                   className="aura-photo-img h-full w-full object-cover object-center transition-all duration-500"
                 />
               </div>
@@ -63,7 +64,7 @@ export const ClinicTourShowcase = () => {
           </div>
 
           {/* Room Selector List */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             {CLINIC_ROOMS.map((room, idx) => {
               const selected = idx === activeIndex;
               return (
@@ -83,8 +84,9 @@ export const ClinicTourShowcase = () => {
                     alt={t(room.title)}
                     className="aura-photo-img h-16 w-20 shrink-0 rounded-xl object-cover"
                     loading="lazy"
+                    decoding="async"
                   />
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#478D8B]">
                       <span>0{idx + 1}</span>
                       <span>• {t(room.badge)}</span>

@@ -37,11 +37,21 @@ export const Home = () => {
   const isHeaderInViewRef = useRef(true);
   const userExplicitlyMutedRef = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [videoReady, setVideoReady] = useState(false);
   const servicesHeadingId = useId();
 
   useEffect(() => {
     const video = bgVideoRef.current;
-    if (!video) return;
+    if (!video) return undefined;
+
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      video.pause();
+      return undefined;
+    }
 
     video.defaultMuted = true;
     video.muted = true;
@@ -147,16 +157,20 @@ export const Home = () => {
       <section
         ref={heroSectionRef}
         onClick={handleHeroClick}
-        className="relative flex min-h-[78vh] items-center overflow-hidden bg-[#132929] pt-10 pb-16 text-white sm:min-h-[82vh] sm:pt-14 sm:pb-20 lg:min-h-[84vh] lg:py-20"
+        className="relative flex min-h-[520px] items-center overflow-hidden bg-[#132929] pt-8 pb-16 text-white sm:min-h-[580px] sm:pt-12 sm:pb-20 lg:min-h-[min(82vh,740px)] lg:py-16 xl:py-20"
       >
-        {/* Ambient Coastal Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -left-24 h-[440px] w-[440px] rounded-full bg-[#478D8B]/20 blur-3xl"
-        />
-
-        {/* Right-Anchored Full-Height Clinic Video Showcase */}
+        {/* Right-Anchored Full-Height Clinic Video Showcase (Instant LCP Poster + Non-Blocking Video) */}
         <figure className="pointer-events-none absolute inset-y-0 right-0 z-0 m-0 h-full w-full select-none overflow-hidden md:w-[70%] lg:w-[62%] xl:w-[58%]">
+          <img
+            src="/aura_clinic_hero_poster.webp"
+            alt=""
+            aria-hidden="true"
+            width={848}
+            height={464}
+            fetchPriority="high"
+            decoding="sync"
+            className="h-full w-full object-cover object-center opacity-50 sm:opacity-65 md:opacity-90 lg:opacity-95"
+          />
           <video
             ref={bgVideoRef}
             src="/aura_clinic_hero.mp4?v=1"
@@ -165,9 +179,12 @@ export const Home = () => {
             loop
             muted={isMuted}
             playsInline
-            preload="auto"
+            preload="metadata"
             aria-hidden="true"
-            className="h-full w-full object-cover object-center opacity-50 sm:opacity-65 md:opacity-90 lg:opacity-95"
+            onCanPlay={() => setVideoReady(true)}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
+              videoReady ? "opacity-50 sm:opacity-65 md:opacity-90 lg:opacity-95" : "opacity-0"
+            }`}
           />
 
           {/* Mobile Dark Teal Legibility Scrim */}
@@ -199,31 +216,31 @@ export const Home = () => {
 
         {/* Left Editorial Hero Content */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-6">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#8BBFBD]/35 bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFEE91] backdrop-blur-md">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{t(UI_COPY.hero.pill)}</span>
+          <div className="max-w-2xl space-y-5 sm:space-y-6">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#8BBFBD]/35 bg-[#163433]/90 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#FFEE91] sm:px-4 sm:text-[11px] sm:tracking-[0.14em] md:bg-white/10 md:backdrop-blur-md">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+              <span className="truncate">{t(UI_COPY.hero.pill)}</span>
             </div>
 
-            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="font-display text-[1.85rem] font-extrabold leading-[1.12] tracking-tight text-white drop-shadow-sm min-[380px]:text-[2.2rem] sm:text-5xl lg:text-[3.35rem] xl:text-[3.6rem]">
               {t(UI_COPY.hero.titlePart1)}{" "}
               <span className="font-editorial text-[#ABE0F0]">
                 {t(UI_COPY.hero.titleHighlight)}
               </span>{" "}
-              <span className="mt-2.5 block text-xl font-semibold tracking-normal text-[#FFEE91] sm:text-2xl">
+              <span className="mt-2 block text-base font-semibold tracking-normal text-[#FFEE91] min-[380px]:text-lg sm:mt-2.5 sm:text-2xl">
                 {t(UI_COPY.hero.titlePart2)}
               </span>
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-[1.05rem]">
+            <p className="max-w-xl text-sm leading-relaxed text-white/85 sm:text-[1.05rem]">
               {t(CLINIC.subTagline)}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col flex-wrap items-stretch gap-3 pt-1 min-[420px]:flex-row min-[420px]:items-center">
               <button
                 type="button"
                 onClick={() => openBooking({ source: "hero" })}
-                className="btn-aura-primary px-8 py-4 shadow-[0_14px_34px_-10px_rgba(226,133,46,0.65)]"
+                className="btn-aura-primary justify-center px-6 py-3.5 shadow-[0_14px_34px_-10px_rgba(226,133,46,0.65)] sm:px-8 sm:py-4"
               >
                 <span>{t(UI_COPY.hero.ctaPrimary)}</span>
                 <span aria-hidden="true">→</span>
@@ -231,24 +248,24 @@ export const Home = () => {
 
               <a
                 href={CLINIC.phones[0].href}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-4 text-sm font-bold text-white backdrop-blur-md transition-all hover:border-[#ABE0F0]/60 hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-[#163433]/90 px-5 py-3.5 text-sm font-bold text-white transition-all hover:border-[#ABE0F0]/60 hover:bg-white/20 sm:py-4 md:bg-white/10 md:backdrop-blur-md"
               >
                 <PhoneIcon className="h-4 w-4 text-[#F5C857]" />
                 <span>{CLINIC.phones[0].display}</span>
               </a>
             </div>
 
-            {/* 3 Frosted Glass Hero Metrics */}
-            <div className="grid max-w-xl grid-cols-3 gap-2.5 pt-2 sm:gap-4">
+            {/* 3 Adaptive Metric Cards (GPU-light on mobile, frosted glass on desktop) */}
+            <div className="grid max-w-xl grid-cols-3 gap-2 pt-2 sm:gap-4">
               {heroStats.map((st) => (
                 <div
                   key={st.label}
-                  className="rounded-2xl border border-white/15 bg-white/10 px-3 py-3 backdrop-blur-md sm:px-4 sm:py-3.5"
+                  className="rounded-2xl border border-white/15 bg-[#153130]/90 px-2.5 py-2.5 sm:px-4 sm:py-3.5 md:bg-white/10 md:backdrop-blur-md"
                 >
-                  <span className={`block font-serif text-2xl font-bold leading-none sm:text-3xl ${st.accent}`}>
+                  <span className={`block font-serif text-xl font-bold leading-none min-[380px]:text-2xl sm:text-3xl ${st.accent}`}>
                     {st.value}
                   </span>
-                  <span className="mt-1.5 block text-[11px] font-semibold text-white/80 sm:text-xs">
+                  <span className="mt-1.5 block text-[10px] font-semibold leading-tight text-white/80 min-[380px]:text-[11px] sm:text-xs">
                     {st.label}
                   </span>
                 </div>
@@ -265,18 +282,12 @@ export const Home = () => {
           aria-label={isMuted ? soundCopy.unmute : soundCopy.mute}
           title={isMuted ? soundCopy.unmute : soundCopy.mute}
           aria-pressed={!isMuted}
-          className={`group absolute bottom-4 right-4 z-20 inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2.5 text-xs font-bold shadow-xl backdrop-blur-md transition-all duration-300 sm:bottom-6 sm:right-6 ${
+          className={`group absolute bottom-3.5 right-3.5 z-20 inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold shadow-xl transition-all duration-300 sm:bottom-6 sm:right-6 sm:py-2.5 md:backdrop-blur-md ${
             isMuted
-              ? "border-white/25 bg-[#132929]/75 text-white hover:border-[#ABE0F0]/60 hover:bg-[#132929]/95"
+              ? "border-white/25 bg-[#132929]/85 text-white hover:border-[#ABE0F0]/60 hover:bg-[#132929]/95"
               : "border-[#ABE0F0]/70 bg-[#478D8B] text-white shadow-[0_0_24px_rgba(171,224,240,0.45)]"
           }`}
         >
-          {isMuted && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-1 rounded-full border border-[#F5C857]/40 animate-ping"
-            />
-          )}
           {isMuted ? (
             <VolumeMuteIcon className="h-4 w-4 text-[#FFEE91]" />
           ) : (
@@ -320,14 +331,30 @@ export const Home = () => {
         </div>
       </section>
 
-      <QualityProtocolFeatures />
-      <ClinicalStandardsComparison />
-      <InteractiveTreatmentPlanner />
-      <ClinicTourShowcase />
-      <SmileAssessmentWizard />
-      <InlineBookingSection />
-      <PatientCareGuides />
-      <FaqAccordion />
+      <div className="aura-cv-section">
+        <QualityProtocolFeatures />
+      </div>
+      <div className="aura-cv-section">
+        <ClinicalStandardsComparison />
+      </div>
+      <div className="aura-cv-section">
+        <InteractiveTreatmentPlanner />
+      </div>
+      <div className="aura-cv-section">
+        <ClinicTourShowcase />
+      </div>
+      <div className="aura-cv-section">
+        <SmileAssessmentWizard />
+      </div>
+      <div className="aura-cv-section">
+        <InlineBookingSection />
+      </div>
+      <div className="aura-cv-section">
+        <PatientCareGuides />
+      </div>
+      <div className="aura-cv-section">
+        <FaqAccordion />
+      </div>
     </>
   );
 };

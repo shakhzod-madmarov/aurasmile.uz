@@ -115,11 +115,12 @@ export const ServiceDetail = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <figure className="aura-photo-frame m-0 bg-white">
                 <img
                   src={ASSETS.treatments[service.imageKey]}
                   alt={t(service.title)}
+                  decoding="async"
                   className="aura-photo-img aspect-[4/3] w-full rounded-xl object-cover"
                 />
                 <figcaption className="sr-only">{t(service.shortDesc)}</figcaption>
@@ -132,7 +133,7 @@ export const ServiceDetail = () => {
       <section aria-labelledby={protocolHeadingId} className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-7">
+            <div className="min-w-0 space-y-5 lg:col-span-7">
               <h2 id={protocolHeadingId} className="font-display text-2xl font-bold text-brand-ink sm:text-3xl">
                 {t({
                   uz: "Aura Smile klinik davolash bosqichlari",
@@ -202,7 +203,8 @@ export const ServiceDetail = () => {
                           src={posterSrc}
                           alt={`${t(service.title)} — ${posterTitle}`}
                           loading="lazy"
-                          className="mx-auto max-h-[420px] w-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                          decoding="async"
+                          className="mx-auto max-h-[420px] max-w-full w-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.015]"
                         />
                         <figcaption className="mt-3 px-1 font-display text-xs font-bold text-[#244E4D]">
                           {posterTitle}
@@ -245,8 +247,9 @@ export const ServiceDetail = () => {
                   alt={t(item.title)}
                   className="h-16 w-20 shrink-0 rounded-xl object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-display text-sm font-bold text-brand-ink">{t(item.title)}</h3>
                   <div className="mt-1 text-xs font-bold text-brand-orangeDark">
                     {t(item.badge)} →

@@ -170,6 +170,7 @@ export const Gallery = () => {
                         src={room.image}
                         alt={t(room.title)}
                         loading="lazy"
+                        decoding="async"
                         className="aspect-[3/4] w-full object-cover"
                       />
                       <figcaption className="p-4 font-display text-sm font-bold text-brand-ink">
@@ -194,6 +195,7 @@ export const Gallery = () => {
                       src={item.src}
                       alt={t(item.title)}
                       loading="lazy"
+                      decoding="async"
                       className="aspect-[3/4] w-full rounded-xl bg-[#EEF9F9]/40 object-contain"
                     />
                     <figcaption className="mt-3 px-1 font-display text-sm font-bold text-brand-ink">

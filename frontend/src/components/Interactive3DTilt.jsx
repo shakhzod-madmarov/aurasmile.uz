@@ -36,7 +36,7 @@ export const Interactive3DTilt = ({ children, className = "" }) => {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={style}
-      className={`transition-transform duration-200 ease-out will-change-transform ${className}`}
+      className={`transition-transform duration-200 ease-out ${className}`}
     >
       {children}
     </div>

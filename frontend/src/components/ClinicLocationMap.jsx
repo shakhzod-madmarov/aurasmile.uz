@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { CLINIC } from "../constants/clinic";
-import { UI_COPY } from "../constants/nav";
 import { useLanguage } from "../context/LanguageContext";
+import { LazyYandexMap } from "./LazyYandexMap";
 import { ClockIcon, MapPinIcon, PhoneIcon, TelegramIcon } from "./MedicalIcons";
 
 const LABELS = {
@@ -61,7 +61,7 @@ export const ClinicLocationMap = () => {
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Semantic Address & Transit Panel */}
-          <div className="aura-card flex flex-col justify-between bg-surface-warm p-6 sm:p-8 lg:col-span-5">
+          <div className="aura-card flex min-w-0 flex-col justify-between bg-surface-warm p-5 sm:p-8 lg:col-span-5">
             <address className="not-italic">
               <dl className="space-y-5">
                 <div className="flex items-start gap-4">
@@ -176,8 +176,8 @@ export const ClinicLocationMap = () => {
           </div>
 
           {/* Exact Yandex Maps Embed Frame */}
-          <figure className="aura-photo-frame m-0 bg-white lg:col-span-7">
-            <div className="flex items-center justify-between rounded-t-xl border-b border-amber-900/10 bg-surface-warm px-5 py-3 text-xs">
+          <figure className="aura-photo-frame m-0 min-w-0 bg-white lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-xl border-b border-amber-900/10 bg-surface-warm px-4 py-3 text-xs sm:px-5">
               <a
                 href={CLINIC.maps.yandexOrgUrl}
                 target="_blank"
@@ -195,17 +195,8 @@ export const ClinicLocationMap = () => {
                 {CLINIC.geo.lat}, {CLINIC.geo.lng} • {t(LABELS.googleBtn)} →
               </a>
             </div>
-            <div className="relative h-[380px] w-full overflow-hidden rounded-b-xl sm:h-[420px]">
-              <iframe
-                src={CLINIC.maps.yandexWidgetSrc}
-                title={t(UI_COPY.footer.mapFrameTitle)}
-                width="100%"
-                height="100%"
-                frameBorder="0"
-                allowFullScreen
-                loading="lazy"
-                className="h-full w-full"
-              />
+            <div className="relative h-[320px] w-full overflow-hidden rounded-b-xl sm:h-[400px] lg:h-[420px]">
+              <LazyYandexMap />
             </div>
             <figcaption className="sr-only">{t(CLINIC.landmarks)}</figcaption>
           </figure>

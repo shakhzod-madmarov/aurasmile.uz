@@ -35,6 +35,7 @@ export const ServiceCard = ({ service, index, variant = "compact", bookingSource
             src={ASSETS.treatments[service.imageKey]}
             alt={titleText}
             loading="lazy"
+            decoding="async"
             className="aura-photo-img h-full w-full rounded-t-xl object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="pointer-events-none absolute left-3 top-3 z-10">

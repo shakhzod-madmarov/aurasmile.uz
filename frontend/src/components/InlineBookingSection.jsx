@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import confetti from "canvas-confetti";
-import { toast } from "react-toastify";
 import { BOOKING_UI } from "../constants/booking";
 import { BOOKING_SERVICES } from "../constants/bookingServices";
 import { CLINIC } from "../constants/clinic";
@@ -8,6 +6,7 @@ import { BOOKING_PREFILL_EVENT, useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
 import { fetchDentistAvailability, submitDentistBooking } from "../lib/medinsonBooking";
 import { formatReadableDate } from "../utils/date";
+import { notify } from "../utils/notify";
 import { formatUzbekPhone, handleUzbekPhoneKeyDown, isValidUzbekPhone } from "../utils/phone";
 import { isHoneypotTriggered, isRateLimited, sanitizeInput } from "../utils/security";
 import { ClockIcon, PhoneIcon, ShieldCheckIcon, TelegramIcon } from "./MedicalIcons";
@@ -92,19 +91,19 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
 
     const cleanName = sanitizeInput(patientName, 80);
     if (cleanName.length < 2) {
-      toast.error(t(BOOKING_UI.errors.name));
+      notify.error(t(BOOKING_UI.errors.name));
       return;
     }
     if (!isValidUzbekPhone(patientPhone)) {
-      toast.error(t(BOOKING_UI.errors.phone));
+      notify.error(t(BOOKING_UI.errors.phone));
       return;
     }
     if (!selectedDate || !selectedTime) {
-      toast.error(t(BOOKING_UI.errors.slot));
+      notify.error(t(BOOKING_UI.errors.slot));
       return;
     }
     if (isRateLimited("booking_submit", 12000)) {
-      toast.warning(t(BOOKING_UI.errors.rateLimit));
+      notify.error(t(BOOKING_UI.errors.rateLimit));
       return;
     }
 
@@ -124,9 +123,10 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
       setResultReceipt(receipt);
       setCopied(false);
       await loadSchedule();
-      toast.success(t(BOOKING_UI.success.title));
+      notify.success(t(BOOKING_UI.success.title));
       try {
-        confetti({
+        const { default: fireConfetti } = await import("canvas-confetti");
+        fireConfetti({
           particleCount: 55,
           spread: 55,
           origin: { y: 0.72 },
@@ -145,7 +145,7 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
     try {
       await navigator.clipboard.writeText(resultReceipt.summaryText);
       setCopied(true);
-      toast.info(t(BOOKING_UI.success.copiedMsg));
+      notify.success(t(BOOKING_UI.success.copiedMsg));
     } catch {
       setCopied(false);
     }
@@ -238,7 +238,7 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
                   <span className="mr-1.5 text-[#478D8B]">03.</span>
                   {t(BOOKING_UI.fields.time)}
                 </p>
-                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
+                <div className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-6">
                   {activeDaySlots.map((slot) => {
                     const active = slot === selectedTime;
                     return (
@@ -246,7 +246,7 @@ export const InlineBookingSection = ({ defaultServiceId = BOOKING_SERVICES[0].id
                         key={slot}
                         type="button"
                         onClick={() => setSelectedTime(slot)}
-                        className={`rounded-xl border py-2.5 text-xs font-bold transition-all ${
+                        className={`min-h-[44px] rounded-xl border py-2.5 text-xs font-bold transition-all ${
                           active
                             ? "border-[#478D8B] bg-[#FFEE91] text-brand-ink shadow-sm ring-2 ring-[#478D8B]/25"
                             : "border-[#478D8B]/15 bg-white text-brand-ink hover:border-[#8BBFBD] hover:bg-[#F1F9F8]"
