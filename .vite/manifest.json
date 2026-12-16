@@ -1,26 +1,38 @@
 {
-  "_vendor-react-C9GUobvY.js": {
-    "file": "assets/vendor-react-C9GUobvY.js",
+  "_vendor-react-CVcGDWJn.js": {
+    "file": "assets/vendor-react-CVcGDWJn.js",
     "name": "vendor-react"
   },
-  "_vendor-ui-1OY_6VqA.js": {
-    "file": "assets/vendor-ui-1OY_6VqA.js",
+  "_vendor-ui-DMOZ4Q4P.css": {
+    "file": "assets/vendor-ui-DMOZ4Q4P.css",
+    "src": "_vendor-ui-DMOZ4Q4P.css"
+  },
+  "_vendor-ui-DgwiP4b6.js": {
+    "file": "assets/vendor-ui-DgwiP4b6.js",
     "name": "vendor-ui",
+    "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-C9GUobvY.js"
+      "_vendor-react-CVcGDWJn.js"
+    ],
+    "css": [
+      "assets/vendor-ui-DMOZ4Q4P.css"
     ]
   },
   "index.html": {
-    "file": "assets/index-vbq7xrS5.js",
+    "file": "assets/index-BvDp3h9D.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_vendor-react-C9GUobvY.js",
-      "_vendor-ui-1OY_6VqA.js"
+      "_vendor-react-CVcGDWJn.js"
+    ],
+    "dynamicImports": [
+      "_vendor-ui-DgwiP4b6.js",
+      "_vendor-ui-DgwiP4b6.js",
+      "src/components/LazyToaster.jsx"
     ],
     "css": [
-      "assets/index-J_uUWd5t.css"
+      "assets/index-BHqXHz4c.css"
     ],
     "assets": [
       "assets/clinic_lobby-B_nX4H4c.webp",
@@ -179,5 +191,15 @@
   "src/assets/treatment_whitening.webp": {
     "file": "assets/treatment_whitening-C3EZNCtm.webp",
     "src": "src/assets/treatment_whitening.webp"
+  },
+  "src/components/LazyToaster.jsx": {
+    "file": "assets/LazyToaster-Cba94rme.js",
+    "name": "LazyToaster",
+    "src": "src/components/LazyToaster.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CVcGDWJn.js",
+      "_vendor-ui-DgwiP4b6.js"
+    ]
   }
 }

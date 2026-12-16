@@ -1,0 +1,1 @@
+import{j as o}from"./vendor-react-CVcGDWJn.js";import{_ as t}from"./vendor-ui-DgwiP4b6.js";const r=()=>o.jsx(t,{position:"top-right",autoClose:4e3,hideProgressBar:!1,theme:"light"});export{r as LazyToaster,r as default};
