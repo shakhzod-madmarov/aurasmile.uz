@@ -40,9 +40,9 @@ export const PAGE_SEO = {
       en: "Dental Services in Jizzakh — Implants, Braces, Therapy & Hygiene | Aura Smile",
     },
     description: {
-      uz: "Aura Smile klinikasining 8 ta asosiy stomatologik yo'nalishi: implantatsiya, WebCeph breketlar, lupa ostida davolash, anatomik restavratsiya, sirkon va metalkeramika, vinirlar, oqartirish va chistka.",
+      uz: "Aura Smile klinikasining 8 ta asosiy stomatologik yo'nalishi: implantatsiya, breket va elaynerlar, tish davolash, plomba, sirkon va metalkeramika tojlar, vinirlar, oqartirish va chistka. Har bir xizmatni kim bajarishini ko'ring.",
       ru: "8 ключевых направлений стоматологии Aura Smile в Джизаке: имплантация, брекеты, лечение под увеличением, реставрация, цирконий и металлокерамика, виниры, отбеливание и AirFlow.",
-      en: "Explore all 8 specialist treatments at Aura Smile Jizzakh: implantology, WebCeph orthodontics, loupe therapy, anatomical restoration, zirconia crowns, veneers, whitening & AirFlow hygiene.",
+      en: "All 8 treatments at Aura Smile Jizzakh: implants, braces and aligners, fillings and root canals, crowns, veneers, whitening and cleaning — and which doctor does each.",
     },
     keywords: {
       uz: "stomatologiya xizmatlari Jizzax, tish davolash narxlari, implantatsiya breket vinirlar Aura Smile",

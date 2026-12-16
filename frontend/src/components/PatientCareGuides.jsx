@@ -65,17 +65,17 @@ const GUIDES = [
     points: {
       uz: [
         "Dastlabki 48 soat rang beruvchi mahsulotlardan (qora choy, qahva, kola, qizil souslar) saqlaning.",
-        "Har 6 oyda AirFlow + Polirovka profilaktikasi emalni doimo toza va yorqin saqlaydi.",
+        "Har 6 oyda chistkaga keling — tishlar uzoq vaqt oq va toza qoladi.",
         "Sezgirlik sezilsa shifokor tavsiya etgan remineralizatsion geldan foydalaning.",
       ],
       ru: [
         "Первые 48 часов соблюдайте «белую диету» без кофе, крепкого чая, ягод и красящих соусов.",
-        "Профгигиена AirFlow + Polirovka раз в 6 месяцев удерживает свежий оттенок.",
+        "Профчистка раз в 6 месяцев сохраняет белизну надолго.",
         "При кратковременной чувствительности используйте назначенный реминерализующий гель.",
       ],
       en: [
         "Follow a light/white diet for 48 hours—skip espresso, black tea, cola, and dark sauces.",
-        "Keep porcelain-smooth enamel stain-resistant with routine 6-month AirFlow + Polirovka cleanings.",
+        "A professional cleaning every 6 months keeps teeth white for longer.",
         "Use the recommended desensitizing mineral gel if mild temperature sensitivity occurs.",
       ],
     },

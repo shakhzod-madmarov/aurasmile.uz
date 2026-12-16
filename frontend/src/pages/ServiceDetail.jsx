@@ -97,7 +97,7 @@ export const ServiceDetail = () => {
                 </div>
                 <div className="rounded-2xl border border-[#478D8B]/20 bg-[#F2FAFA] p-4 text-xs shadow-sm">
                   <dt className="font-bold uppercase tracking-wider text-[#377270]">
-                    {t({ uz: "Kafolat", ru: "Гарантия", en: "Warranty" })}
+                    {t({ uz: "Nazorat", ru: "Контроль", en: "Quality check" })}
                   </dt>
                   <dd className="mt-1 font-display text-sm font-bold text-[#244E4D]">
                     {t(service.warrantyNote)}
@@ -137,9 +137,9 @@ export const ServiceDetail = () => {
             <div className="min-w-0 space-y-5 lg:col-span-7">
               <h2 id={protocolHeadingId} className="font-display text-2xl font-bold text-brand-ink sm:text-3xl">
                 {t({
-                  uz: "Aura Smile klinik davolash bosqichlari",
-                  ru: "Клинический протокол в Aura Smile",
-                  en: "Step-by-Step Clinical Protocol",
+                  uz: "Davolash qanday o'tadi",
+                  ru: "Как проходит лечение",
+                  en: "How the treatment works",
                 })}
               </h2>
               <ol className="space-y-4">
@@ -161,9 +161,9 @@ export const ServiceDetail = () => {
               <div className="rounded-2xl border border-[#8BBFBD]/55 bg-[#EEF9F9]/75 p-6 sm:p-8">
                 <h2 className="font-display text-xl font-bold text-brand-ink">
                   {t({
-                    uz: "Qaysi holatlarda tavsiya etiladi?",
-                    ru: "Показания к процедуре",
-                    en: "Who Benefits Most",
+                    uz: "Sizga kerak bo'lishi mumkin, agar:",
+                    ru: "Вам это подойдёт, если:",
+                    en: "This may be for you if:",
                   })}
                 </h2>
                 <ul className="mt-5 space-y-3">
@@ -182,9 +182,9 @@ export const ServiceDetail = () => {
             <div className="mt-16">
               <h2 className="font-display text-2xl font-bold text-brand-ink">
                 {t({
-                  uz: "Klinik sifat va diagnostika plakatlari",
-                  ru: "Инфографика и стандарты клиники",
-                  en: "Clinical Standards & Visual Guides",
+                  uz: "Klinikamizdan ma'lumot varaqalari",
+                  ru: "Памятки нашей клиники",
+                  en: "Our clinic's info sheets",
                 })}
               </h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
