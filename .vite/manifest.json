@@ -19,7 +19,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-BvDp3h9D.js",
+    "file": "assets/index-ChxSzHsz.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -32,7 +32,7 @@
       "src/components/LazyToaster.jsx"
     ],
     "css": [
-      "assets/index-BHqXHz4c.css"
+      "assets/index-DsY5Z7le.css"
     ],
     "assets": [
       "assets/clinic_lobby-B_nX4H4c.webp",
