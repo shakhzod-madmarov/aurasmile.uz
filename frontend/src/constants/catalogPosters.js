@@ -1,7 +1,7 @@
 import { ASSETS } from "../assets/assets";
 
 /**
- * Official 19-page Aura Smile clinical catalog metadata (shared across Gallery & ServiceDetail).
+ * Titles of the 19 pages of the Aura Smile catalog (shared across Gallery & ServiceDetail).
  */
 export const CATALOG_POSTER_BY_KEY = {
   catalogCover: {
@@ -19,9 +19,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.mission,
     cat: "standards",
     title: {
-      uz: "02. Ustuvor maqsadimiz & 3.5x optika",
-      ru: "02. Приоритет и оптика 3.5x-420",
-      en: "02. Mission & 3.5x-420 Loupes",
+      uz: "02. Bizning maqsadimiz",
+      ru: "02. Наша цель",
+      en: "02. Our goal",
     },
   },
   sterile: {
@@ -29,9 +29,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.sterile,
     cat: "standards",
     title: {
-      uz: "03. Tor mutaxassislar & shaxsiy steril paket",
-      ru: "03. Узкие специалисты и стерильный пакет",
-      en: "03. Specialist Teams & Sterile Packs",
+      uz: "03. Har bir yo'nalishga o'z shifokori va shaxsiy steril paket",
+      ru: "03. Свой врач для каждого направления и личный стерильный пакет",
+      en: "03. A specialist for each field and your own sterile pack",
     },
   },
   qualityLoupes: {
@@ -39,9 +39,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.qualityLoupes,
     cat: "standards",
     title: {
-      uz: "04. Karies indikator & 2.5x / 3.5x binokulyar",
-      ru: "04. Кариес-индикатор и оптика 2.5x / 3.5x",
-      en: "04. Caries Indicator & Loupes",
+      uz: "04. Kariesni to'liq tozalash: bo'yoq va lupa",
+      ru: "04. Кариес убираем полностью: краситель и увеличение",
+      en: "04. Removing all decay: dye and magnification",
     },
   },
   databaseRestoration: {
@@ -49,9 +49,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.databaseRestoration,
     cat: "standards",
     title: {
-      uz: "05. Raqamli foto hisobot & plomba vs restavratsiya",
-      ru: "05. Фотопротокол и анатомия реставрации",
-      en: "05. Digital Photo Record & Restorations",
+      uz: "05. Oddiy plomba va tabiiy shakldagi plomba",
+      ru: "05. Обычная пломба и пломба в форме зуба",
+      en: "05. Ordinary vs natural-shape fillings",
     },
   },
   consultation: {
@@ -59,9 +59,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.consultation,
     cat: "standards",
     title: {
-      uz: "06. Doimiy aloqa va profilaktika nazorati",
-      ru: "06. Постоянная связь со специалистами",
-      en: "06. Continuous Patient Follow-Up",
+      uz: "06. Davolashdan keyin ham aloqadamiz",
+      ru: "06. На связи и после лечения",
+      en: "06. We stay in touch after treatment",
     },
   },
   warrantyContract: {
@@ -69,9 +69,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.warrantyContract,
     cat: "standards",
     title: {
-      uz: "07. Rasmiy shartnoma va yuridik kafolat",
+      uz: "07. Rasmiy shartnoma va kafolat",
       ru: "07. Официальный договор и гарантия",
-      en: "07. Legal Contract & Warranty",
+      en: "07. Official contract and warranty",
     },
   },
   bracesDiagnostics: {
@@ -79,9 +79,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.bracesDiagnostics,
     cat: "ortho-implant",
     title: {
-      uz: "08. Breket: WebCeph, 4.5 mm kalibr va dinamometr",
-      ru: "08. Брекеты: WebCeph, калибр и динамометр",
-      en: "08. Braces: WebCeph & Dynamometer",
+      uz: "08. Breketdan oldin: rentgen va aniq hisob",
+      ru: "08. Перед брекетами: снимки и точный расчёт",
+      en: "08. Before braces: X-rays and careful planning",
     },
   },
   bracesProgress: {
@@ -89,9 +89,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.bracesProgress,
     cat: "ortho-implant",
     title: {
-      uz: "09. Dr. Abrorbek Usarov: 2 va 3 oylik natija",
-      ru: "09. Dr. Abrorbek Usarov: динамика 2–3 мес.",
-      en: "09. Dr. Abrorbek Usarov: 2–3 Mo Progress",
+      uz: "09. Breket natijasi: 2 va 3 oydan keyin",
+      ru: "09. Брекеты: результат через 2 и 3 месяца",
+      en: "09. Braces: results after 2 and 3 months",
     },
   },
   endoKofferdam: {
@@ -99,9 +99,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.endoKofferdam,
     cat: "endo-crowns",
     title: {
-      uz: "10. Kofferdam izolyatsiya va kanal o'lchovi",
-      ru: "10. Коффердам и замер длины каналов",
-      en: "10. Kofferdam Isolation & Root Sizing",
+      uz: "10. Kanal davolash: tish so'lakdan himoyalanadi",
+      ru: "10. Лечение каналов: зуб защищён от слюны",
+      en: "10. Root canals: the tooth is kept dry",
     },
   },
   endoActivator: {
@@ -109,9 +109,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.endoActivator,
     cat: "endo-crowns",
     title: {
-      uz: "11. Aktivator bilan kanal yuvish & rentgen nazorat",
-      ru: "11. Ультразвуковой активатор и рентген",
-      en: "11. Ultrasonic Aktivator & X-Ray Control",
+      uz: "11. Kanallarni chuqur tozalash va rentgen nazorati",
+      ru: "11. Глубокая очистка каналов и контрольный снимок",
+      en: "11. Deep canal cleaning and X-ray check",
     },
   },
   implant3d: {
@@ -119,9 +119,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.implant3d,
     cat: "ortho-implant",
     title: {
-      uz: "12. Implant: raqamli reja, Eighteeth RVG va 6 oylik gigiyena",
-      ru: "12. Имплант: визиограф Eighteeth и гигиена 6 мес.",
-      en: "12. Implant: Digital Plan & Eighteeth RVG",
+      uz: "12. Implant: rentgendagi reja va har 6 oyda ko'rik",
+      ru: "12. Имплант: план по снимку и осмотр раз в 6 месяцев",
+      en: "12. Implants: X-ray plan and 6-monthly check-ups",
     },
   },
   bridgePrep: {
@@ -129,9 +129,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.bridgePrep,
     cat: "endo-crowns",
     title: {
-      uz: "13. Ko'priksimon protez & silikon indeksi",
-      ru: "13. Мостовидный протез и силиконовый индекс",
-      en: "13. Minimal Bridge Prep & Silicone Guide",
+      uz: "13. Ko'prik: tishlar kam charxlanadi",
+      ru: "13. Мост: минимальная обточка зубов",
+      en: "13. Bridges: minimal tooth reduction",
     },
   },
   crownFit: {
@@ -139,9 +139,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.crownFit,
     cat: "endo-crowns",
     title: {
-      uz: "14. Tojning 20 µm chet aniqligi va milk himoyasi",
-      ru: "14. Точность края коронки 20 мкм и защита дёсен",
-      en: "14. 20 µm Crown Fit & Gingival Health",
+      uz: "14. Toj milkka zich o'tiradi, milk sog'lom qoladi",
+      ru: "14. Коронка плотно прилегает, десна остаётся здоровой",
+      en: "14. A snug crown keeps your gums healthy",
     },
   },
   zirconiaMetal: {
@@ -149,9 +149,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.zirconiaMetal,
     cat: "endo-crowns",
     title: {
-      uz: "15. Metalkeramika vs Sirkon & quyma / shisha shtift",
-      ru: "15. Металлокерамика vs Цирконий и штифты",
-      en: "15. PFM vs Zirconia & Core Posts",
+      uz: "15. Metalkeramika va sirkon: farqi nimada",
+      ru: "15. Металлокерамика и цирконий: в чём разница",
+      en: "15. Metal-ceramic vs zirconia: the difference",
     },
   },
   veneers: {
@@ -159,9 +159,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.veneers,
     cat: "hygiene-esthetics",
     title: {
-      uz: "16. Estetik vinirlar — faqat emal charxlash",
-      ru: "16. Эстетические виниры (в пределах эмали)",
-      en: "16. Porcelain Veneers — Enamel Only",
+      uz: "16. Vinirlar: tish juda oz charxlanadi",
+      ru: "16. Виниры: зуб почти не обтачивается",
+      en: "16. Veneers: very little of the tooth is removed",
     },
   },
   hygieneProbing: {
@@ -169,9 +169,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.hygieneProbing,
     cat: "hygiene-esthetics",
     title: {
-      uz: "17. Gigiyena: 6 nuqtali milk o'lchovi & indikator",
-      ru: "17. Гигиена: 6-точечный замер и индикатор",
-      en: "17. Hygiene: 6-Point Probing & Dye",
+      uz: "17. Chistkadan oldin milk tekshiruvi",
+      ru: "17. Проверка дёсен перед чисткой",
+      en: "17. Gum check before cleaning",
     },
   },
   hygieneAirflow: {
@@ -179,9 +179,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.hygieneAirflow,
     cat: "hygiene-esthetics",
     title: {
-      uz: "18. Chistka: AirFlow, nazorat va Polirovka",
-      ru: "18. Чистка AirFlow, контроль и полировка",
-      en: "18. AirFlow, Second Check & Polirovka",
+      uz: "18. AirFlow chistka va silliqlash",
+      ru: "18. Чистка AirFlow и полировка",
+      en: "18. AirFlow cleaning and polishing",
     },
   },
   smileTransformation: {
@@ -189,9 +189,9 @@ export const CATALOG_POSTER_BY_KEY = {
     src: ASSETS.posters.smileTransformation,
     cat: "hygiene-esthetics",
     title: {
-      uz: "19. Sog'lom va ishonchli tabassum sari",
-      ru: "19. Здоровая и уверенная улыбка в Aura Smile",
-      en: "19. Pain-Free Healthy Smile",
+      uz: "19. Sog'lom va ishonchli tabassum",
+      ru: "19. Здоровая и уверенная улыбка",
+      en: "19. A healthy, confident smile",
     },
   },
 };

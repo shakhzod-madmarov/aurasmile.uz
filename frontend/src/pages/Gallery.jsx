@@ -12,11 +12,11 @@ import { useLanguage } from "../context/LanguageContext";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
 
 const CATALOG_FILTERS = [
-  { id: "all", label: { uz: "Barchasi (19)", ru: "Весь каталог (19)", en: "All Pages (19)" } },
-  { id: "standards", label: { uz: "Standartlar & Kafolat", ru: "Стандарты и договор", en: "Standards & Contract" } },
-  { id: "ortho-implant", label: { uz: "Breket & Implant", ru: "Брекеты и импланты", en: "Braces & Implants" } },
-  { id: "endo-crowns", label: { uz: "Davolash & Protez", ru: "Каналы и коронки", en: "Therapy & Crowns" } },
-  { id: "hygiene-esthetics", label: { uz: "Estetika & Gigiyena", ru: "Виниры и гигиена", en: "Veneers & Hygiene" } },
+  { id: "all", label: { uz: `Barchasi (${CATALOG_POSTER_LIST.length})`, ru: `Все страницы (${CATALOG_POSTER_LIST.length})`, en: `All pages (${CATALOG_POSTER_LIST.length})` } },
+  { id: "standards", label: { uz: "Klinika va kafolat", ru: "Клиника и гарантия", en: "Clinic & warranty" } },
+  { id: "ortho-implant", label: { uz: "Breket va implant", ru: "Брекеты и импланты", en: "Braces & implants" } },
+  { id: "endo-crowns", label: { uz: "Davolash va tojlar", ru: "Лечение и коронки", en: "Treatment & crowns" } },
+  { id: "hygiene-esthetics", label: { uz: "Vinir va chistka", ru: "Виниры и чистка", en: "Veneers & cleaning" } },
 ];
 
 export const Gallery = () => {
