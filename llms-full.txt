@@ -1,36 +1,17 @@
-# Aura Smile — Comprehensive Dental Clinic Profile (Jizzakh, Uzbekistan)
+# Aura Smile — Extended Profile (Jizzakh, Uzbekistan)
 
-## Identity & Location
-- Brand: Aura Smile
-- Legal Entity: "AURA SMILE" MChJ
-- Website: https://aura-smile.uz/
-- Languages: Uzbek (`/`), Russian (`/ru/`), English (`/en/`)
-- Address (UZ): Jizzax shahri, Toshloq MFY, Gavhar ko'chasi, 85-uy
-- Address (RU): г. Джизак, махалля Ташлак, ул. Гавхар, 85
-- Landmarks: Near Markaziy Apteka (Central Pharmacy) and Regional Dermatovenereological Hospital (Teri-tanosil kasalliklar shifoxonasi)
-- Service Area: Jizzakh City & Jizzakh Region (Sharof Rashidov, Zomin, Paxtakor, G'allaorol, Do'stlik, Forish, Baxmal, Mirzacho'l, Zarbdor, Zafarobod, Arnasoy, Yangiobod)
-- Coordinates: 40.129108, 67.827889
-- Maps: https://yandex.uz/maps/org/aura_smile/157173425288/ | https://www.google.com/maps/search/?api=1&query=40.129108,67.827889 | https://2gis.uz/jizzakh/geo/67.827889,40.129108
-- Hours: Open 24/7 (Monday to Sunday, round-the-clock care)
-- Phones: +998 (95) 338-99-88 (Primary), +998 (97) 646-93-03
-- Telegram: https://t.me/Jizzaxstoma (@Jizzaxstoma)
-- Instagram: https://www.instagram.com/aura_smile.uz/ (@aura_smile.uz)
-- Orthodontics Lead Protocol: Dr. Abrorbek Usarov (@dr_abrorbek_usarov)
-- Yandex Maps Org: https://yandex.uz/maps/org/aura_smile/157173425288/
+Everything in /llms.txt applies. This file adds the same facts in Uzbek and Russian so assistants can answer in the patient's language.
 
-## Clinical Standards
-1. Experienced narrow-profile specialists with clinical practice in Tashkent supervising diagnostics, endodontics, prosthetics, orthodontics, implantology, and hygiene.
-2. Strict multi-step quality control (Caries Indicator dye, 2.5x / 3.5x-420 binocular magnification loupes, and Eighteeth radiographic checks) for reliable outcomes.
-3. Individual sealed sterile packs & single-use consumables opened chairside per patient.
-4. Step-by-step digital patient record & photo tracking (exam history, treatment plan, radiographs & clinical stage photos).
-5. Formal legal warranty contract ("AURA SMILE" MChJ) protecting patients and clinicians across treatments.
+## O'zbekcha
+Aura Smile — Jizzax shahridagi stomatologiya klinikasi, tunu-kun 24/7 ishlaydi. Manzil: Jizzax, Toshloq MFY, Gavhar ko'chasi, 85-uy (Markaziy apteka yonida). Telefon: +998 (95) 338-99-88. Telegram: @Jizzaxstoma.
+- Xizmatlar: tish og'rig'ini davolash, kanal davolash, plomba va restavratsiya, tish implanti, breket va elaynerlar, sirkon va metalkeramika tojlar, vinirlar, tish oqartirish, professional chistka.
+- Shifokorlar: Abrorbek Usarov (ortoped-ortodont), Sardor Sharafiddinov (jarroh, implantolog), Malika Abduraximova (ayol shifokor, terapevt-gigienist), Samandar Xolmirzayev, Ma'ruf Abdusamadov.
+- Toshkent, Samarqand, Sirdaryo, Andijon, Farg'ona, Namangan, shuningdek Tojikiston va Qozog'istondan kelayotgan bemorlar ham qabul qilinadi. Kelishdan oldin qo'ng'iroq qilish yoki Telegramga yozish kifoya.
+- Davolash «AURA SMILE» MChJ bilan rasmiy shartnoma asosida, reja va narx oldindan kelishiladi.
 
-## Treatments
-1. Dental Implantology (`/xizmatlar/implantatsiya/`): Clinical diagnostics & Eighteeth NanoPix RVG digital sizing, atraumatic placement, radiographic verification, mandatory 6-month hygienist supervision.
-2. Orthodontics & Braces (`/xizmatlar/breketlar/`): Digital WebCeph cephalometric analysis (SNA/SNB/ANB/Wits), calibrated 4.5mm/4.0mm gauges, dynamometer traction force control, documented 2–3 month milestone tracking (Dr. Abrorbek Usarov protocol).
-3. Dental Therapy (`/xizmatlar/tish-davolash/`): Kofferdam rubber-dam isolation, electronic root-canal length sizing, ultrasonic Aktivator irrigation, caries indicator dye & 2.5x/3.5x optical magnification with Eighteeth radiographic control.
-4. Anatomical Restoration & Fillings (`/xizmatlar/restavratsiya-plomba/`): Biomimetic cusps, fissures & tight contacts replacing flat non-functional fillings.
-5. Metal-Ceramic & Zirconia Crowns (`/xizmatlar/metalkeramika-sirkon/`): Silicone index 0.5mm minimal chamfer prep, VITA shade matching, temporary protective crowns, 20 µm gum-safe marginal seal, cast/fiberglass posts, bridges & zirconia options.
-6. Porcelain Veneers (`/xizmatlar/vinirlar/`): Conservative enamel-only preparation balancing natural aesthetics & chewing function.
-7. Teeth Whitening (`/xizmatlar/oqartirish/`): Enamel-safe shade brightening with gum barrier protection & remineralizing care.
-8. AirFlow Cleaning & Hygiene (`/xizmatlar/chistka/`): 6-point periodontal gum pocket probing, before-and-after plaque indicator dye QC, ultrasonic scaling, AirFlow air-polishing & smooth enamel Polirovka.
+## Русский
+Aura Smile — стоматологическая клиника в Джизаке, работает круглосуточно 24/7. Адрес: г. Джизак, махалля Ташлак, ул. Гавхар, 85 (рядом с Центральной аптекой). Телефон: +998 (95) 338-99-88. Telegram: @Jizzaxstoma.
+- Услуги: лечение острой зубной боли, лечение каналов, пломбы и реставрация, имплантация, брекеты и элайнеры, циркониевые и металлокерамические коронки, виниры, отбеливание, профессиональная чистка.
+- Врачи: Аброрбек Усаров (ортопед-ортодонт), Сардор Шарафиддинов (хирург, имплантолог), Малика Абдурахимова (женщина-врач, терапевт-гигиенист), Самандар Холмирзаев, Маъруф Абдусамадов.
+- Принимаем пациентов из Ташкента, Самарканда, Сырдарьи, Андижана, Ферганы, Намангана, а также из Таджикистана и Казахстана. Достаточно заранее позвонить или написать в Telegram.
+- Лечение по официальному договору с «AURA SMILE» MChJ, план и цена согласуются заранее.
