@@ -3,12 +3,13 @@ import { Link, useParams } from "react-router-dom";
 import { ASSETS } from "../assets/assets";
 import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { FaqAccordion } from "../components/FaqAccordion";
+import { DoctorsSection } from "../components/DoctorsSection";
 import { InlineBookingSection } from "../components/InlineBookingSection";
 import { ServiceIcon, ShieldCheckIcon } from "../components/MedicalIcons";
 import { PosterLightboxModal } from "../components/PosterLightboxModal";
 import { Seo } from "../components/Seo";
 import { CATALOG_POSTER_BY_KEY } from "../constants/catalogPosters";
-import { UI_COPY } from "../constants/nav";
+import { navLabel, UI_COPY } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
 import { getServiceBySlug, SERVICES } from "../constants/services";
 import { useBooking } from "../context/BookingContext";
@@ -32,8 +33,8 @@ export const ServiceDetail = () => {
   const pathname = `/xizmatlar/${service.slug}`;
   const meta = getSeoMeta(pathname, lang);
   const breadcrumbs = [
-    { name: t(UI_COPY.nav.links[0].label), path: "/" },
-    { name: t(UI_COPY.nav.links[1].label), path: "/xizmatlar" },
+    { name: t(navLabel("/")), path: "/" },
+    { name: t(navLabel("/xizmatlar")), path: "/xizmatlar" },
     { name: t(service.title), path: pathname },
   ];
 
@@ -228,6 +229,8 @@ export const ServiceDetail = () => {
       />
 
       {service.faqs?.length > 0 && <FaqAccordion items={service.faqs} />}
+      <DoctorsSection serviceSlug={service.slug} className="border-t border-[#478D8B]/15 bg-surface-warm" />
+
       <InlineBookingSection defaultServiceId={service.bookingId} />
 
       <section aria-labelledby={relatedHeadingId} className="border-t border-stone-200/80 bg-white py-14">

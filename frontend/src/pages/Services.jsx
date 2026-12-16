@@ -4,7 +4,7 @@ import { InlineBookingSection } from "../components/InlineBookingSection";
 import { Seo } from "../components/Seo";
 import { ServiceCard } from "../components/ServiceCard";
 import { A11Y_LABELS } from "../constants/a11yLabels";
-import { UI_COPY } from "../constants/nav";
+import { navLabel, UI_COPY } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
 import { SERVICE_CATEGORIES, SERVICES } from "../constants/services";
 import { useLanguage } from "../context/LanguageContext";
@@ -23,8 +23,8 @@ export const Services = () => {
   );
 
   const breadcrumbs = [
-    { name: t(UI_COPY.nav.links[0].label), path: "/" },
-    { name: t(UI_COPY.nav.links[1].label), path: "/xizmatlar" },
+    { name: t(navLabel("/")), path: "/" },
+    { name: t(navLabel("/xizmatlar")), path: "/xizmatlar" },
   ];
 
   const jsonLd = buildDentistSchemaGraph({

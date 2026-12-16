@@ -1,7 +1,7 @@
 export const SITE_URL = "https://aura-smile.uz";
 export const LANGS = ["uz", "ru", "en"];
 export const DEFAULT_LANG = "uz";
-export const SITE_LASTMOD = "2026-12-15";
+export const SITE_LASTMOD = "2026-12-16";
 
 export const SERVICE_SLUGS = [
   "implantatsiya",
@@ -17,6 +17,7 @@ export const SERVICE_SLUGS = [
 export const STATIC_ROUTES = [
   "/",
   "/xizmatlar",
+  "/shifokorlar",
   "/biz-haqimizda",
   "/galereya",
   "/aloqa",

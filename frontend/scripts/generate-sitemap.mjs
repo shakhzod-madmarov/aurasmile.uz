@@ -47,6 +47,22 @@ const CLINIC_IMAGES = [
   { key: "clinic_lobby", title: "Aura Smile Jizzax — Bemorlar kutish hududi" },
 ];
 
+const PUBLIC_CLINIC_PHOTOS = [
+  { path: "/photos/aura-smile-jizzax-qabulxona-1280.webp", title: "Aura Smile Jizzax — Qabulxona va davolash kabineti" },
+  { path: "/photos/aura-smile-jizzax-stomatologik-kreslo-1280.webp", title: "Aura Smile Jizzax — Zamonaviy stomatologik kreslo" },
+  { path: "/photos/aura-smile-jizzax-davolash-kabineti-680.webp", title: "Aura Smile Jizzax — Marmar devorli davolash kabineti" },
+  { path: "/photos/aura-smile-jizzax-klinika-fasadi-681.webp", title: "Aura Smile Jizzax — Klinika kirishi, Gavhar ko'chasi 85" },
+  { path: "/photos/aura-smile-jizzax-shifokorlar-jamoasi-954.webp", title: "Aura Smile Jizzax — Toshkentda ishlagan shifokorlar jamoasi" },
+];
+
+const DOCTOR_PHOTOS = [
+  { slug: "abrorbek-usarov", name: "Abrorbek Usarov, ortoped-ortodont" },
+  { slug: "sardor-sharafiddinov", name: "Sardor Sharafiddinov, jarroh stomatolog" },
+  { slug: "malika-abduraximova", name: "Malika Abduraximova, terapevt-gigienist" },
+  { slug: "samandar-xolmirzayev", name: "Samandar Xolmirzayev, stomatolog" },
+  { slug: "maruf-abdusamadov", name: "Ma'ruf Abdusamadov, terapevt stomatolog" },
+];
+
 const getPriority = (basePath) => {
   if (basePath === "/") return "1.0";
   if (basePath === "/xizmatlar" || basePath === "/qabul") return "0.9";
@@ -61,6 +77,12 @@ const getImagesForRoute = (basePath) => {
       const url = findManifestAsset(img.key);
       if (url) images.push({ url, title: img.title });
     });
+    PUBLIC_CLINIC_PHOTOS.forEach((img) => images.push({ url: `${SITE_URL}${img.path}`, title: img.title }));
+  }
+  if (basePath === "/shifokorlar") {
+    DOCTOR_PHOTOS.forEach((doc) =>
+      images.push({ url: `${SITE_URL}/photos/shifokorlar/${doc.slug}-800.webp`, title: `${doc.name} — Aura Smile Jizzax` }),
+    );
   }
   if (SERVICE_IMAGE_MAP[basePath]) {
     const svcImg = SERVICE_IMAGE_MAP[basePath];

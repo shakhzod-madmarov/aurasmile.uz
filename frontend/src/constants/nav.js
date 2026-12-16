@@ -3,6 +3,7 @@ export const UI_COPY = {
     links: [
       { path: "/", label: { uz: "Bosh sahifa", ru: "Главная", en: "Home" } },
       { path: "/xizmatlar", label: { uz: "Xizmatlar", ru: "Услуги", en: "Services" } },
+      { path: "/shifokorlar", label: { uz: "Shifokorlar", ru: "Врачи", en: "Doctors" } },
       { path: "/biz-haqimizda", label: { uz: "Klinika haqida", ru: "О клинике", en: "About Us" } },
       { path: "/galereya", label: { uz: "Galereya", ru: "Галерея", en: "Gallery" } },
       { path: "/aloqa", label: { uz: "Aloqa", ru: "Контакты", en: "Contact" } },
@@ -12,24 +13,24 @@ export const UI_COPY = {
   },
   hero: {
     pill: {
-      uz: "Jizzaxda 24/7 Stomatologiya • Kafolatli Davolash",
-      ru: "Круглосуточная стоматология 24/7 в Джизаке",
-      en: "24/7 Modern Dental Care in Jizzakh",
+      uz: "Jizzax • 24/7 stomatologiya klinikasi",
+      ru: "Джизак • стоматология 24/7",
+      en: "Jizzakh • 24/7 dental clinic",
     },
     titlePart1: {
-      uz: "Aniq tashxis va",
-      ru: "Точный диагноз и",
-      en: "Precision Diagnosis &",
+      uz: "Har bir ishda",
+      ru: "В каждой работе —",
+      en: "In every case —",
     },
     titleHighlight: {
-      uz: "sifatli tish davolash",
-      ru: "надёжное лечение зубов",
-      en: "Trusted Smile Care",
+      uz: "mas'uliyat va mukammallik",
+      ru: "ответственность и безупречность",
+      en: "responsibility & excellence",
     },
     titlePart2: {
-      uz: "yuridik shartnoma kafolati bilan",
-      ru: "с гарантией по договору",
-      en: "Backed by Formal Warranty",
+      uz: "Jizzaxda Toshkent darajasidagi stomatologiya",
+      ru: "стоматология ташкентского уровня в Джизаке",
+      en: "Tashkent-level dentistry in Jizzakh",
     },
     ctaPrimary: { uz: "24/7 Qabulga yozilish", ru: "Записаться 24/7", en: "Book Appointment 24/7" },
     ctaSecondary: { uz: "Xizmatlar ro'yxati", ru: "Все 8 услуг", en: "Explore Services" },
@@ -43,9 +44,9 @@ export const UI_COPY = {
       en: "Dedicated Specialists for Every Dental Need",
     },
     servicesSubtitle: {
-      uz: "Implantatsiya va breketlardan tortib binokulyar lupa ostida davolash, anatomik restavratsiya, sirkon, vinir va gigiyenagacha.",
-      ru: "От имплантации и брекетов до лечения с бинокулярами, художественной реставрации, циркония, виниров и гигиены AirFlow.",
-      en: "From dental implantology and WebCeph orthodontics to loupe-guided therapy, anatomical fillings, zirconia crowns, veneers, and AirFlow hygiene.",
+      uz: "Tish og'rig'ini davolashdan tortib implant, breket va vinirlargacha. Har bir xizmat sahifasida uni qaysi shifokor bajarishini ko'rasiz.",
+      ru: "От лечения боли до имплантов, брекетов и виниров. На странице каждой услуги видно, какой врач её выполняет.",
+      en: "From treating toothache to implants, braces and veneers. Each service page shows which doctor performs it.",
     },
     detailsBtn: { uz: "Batafsil protokol", ru: "Подробнее", en: "View protocol" },
     bookServiceBtn: { uz: "Shu xizmatga yozilish", ru: "Записаться на услугу", en: "Book this treatment" },
@@ -82,3 +83,6 @@ export const UI_COPY = {
     },
   },
 };
+
+/** Look up a main-nav label by route path (safer than indexing into `links`). */
+export const navLabel = (path) => UI_COPY.nav.links.find((l) => l.path === path)?.label;

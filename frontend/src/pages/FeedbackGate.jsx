@@ -5,7 +5,7 @@ import { MapPinIcon, PhoneIcon, TelegramIcon } from "../components/MedicalIcons"
 import { Seo } from "../components/Seo";
 import { A11Y_LABELS } from "../constants/a11yLabels";
 import { CLINIC } from "../constants/clinic";
-import { UI_COPY } from "../constants/nav";
+import { navLabel, UI_COPY } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
 import { useLanguage } from "../context/LanguageContext";
 import { notify } from "../utils/notify";
@@ -22,7 +22,7 @@ export const FeedbackGate = () => {
 
   const meta = getSeoMeta("/baho", lang);
   const breadcrumbs = [
-    { name: t(UI_COPY.nav.links[0].label), path: "/" },
+    { name: t(navLabel("/")), path: "/" },
     { name: t(UI_COPY.footer.leaveReview), path: "/baho" },
   ];
 
