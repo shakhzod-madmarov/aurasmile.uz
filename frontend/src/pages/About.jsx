@@ -54,15 +54,15 @@ export const About = () => {
               <span className="aura-pill-teal">{t(CLINIC.hours.badge)}</span>
               <h1 id={heroHeadingId} className="font-display text-3xl font-extrabold text-brand-ink sm:text-5xl">
                 {t({
-                  uz: "Ustuvor maqsadimiz:",
-                  ru: "Наш главный приоритет:",
-                  en: "Our Commitment:",
+                  uz: "Bizning maqsadimiz —",
+                  ru: "Наша цель —",
+                  en: "Our goal:",
                 })}{" "}
                 <span className="font-highlight">
                   {t({
-                    uz: "aniq tashxis va asoratsiz davolash",
-                    ru: "точный диагноз и забота",
-                    en: "accuracy and complication-free care",
+                    uz: "sababini topib, uzoqqa davolash",
+                    ru: "найти причину и вылечить надолго",
+                    en: "find the cause and fix it for good",
                   })}
                 </span>
               </h1>
@@ -101,7 +101,7 @@ export const About = () => {
 
       <WhyAuraSmileSection />
 
-      <DoctorsSection showAllLink />
+      <DoctorsSection showAllLink compact />
 
       <section aria-labelledby={stackHeadingId} className="border-t border-[#478D8B]/15 bg-surface-warm py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

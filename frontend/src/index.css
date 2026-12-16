@@ -9,7 +9,7 @@
   }
 
   body {
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, sans-serif;
     background-color: #fffcf4;
     color: #231a12;
     line-height: 1.65;
@@ -21,8 +21,13 @@
   h2,
   h3,
   h4 {
-    font-family: "Outfit", system-ui, sans-serif;
+    font-family: "Outfit", "Manrope", system-ui, sans-serif;
     letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {

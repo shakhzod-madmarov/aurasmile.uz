@@ -8,12 +8,6 @@ import { PhotoSealSticker } from "./DentalSticker";
 import { Interactive3DTilt } from "./Interactive3DTilt";
 import { ServiceIcon } from "./MedicalIcons";
 
-const PROTOCOL_TAG = {
-  uz: "PROTOKOL",
-  ru: "ПРОТОКОЛ",
-  en: "PROTOCOL",
-};
-
 /**
  * Reusable 3D-tilted treatment summary card shared by Home and Services pages.
  */
@@ -41,7 +35,7 @@ export const ServiceCard = ({ service, index, variant = "compact", bookingSource
           <div className="pointer-events-none absolute left-3 top-3 z-10">
             <PhotoSealSticker
               title={service.stickerLabel || t(service.badge)}
-              sub={`0${index + 1} • ${PROTOCOL_TAG[lang] || PROTOCOL_TAG.uz}`}
+              sub={t(service.duration)}
               tone={index % 2 === 0 ? "teal" : "gold"}
             />
           </div>
@@ -97,14 +91,14 @@ export const ServiceCard = ({ service, index, variant = "compact", bookingSource
             <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#478D8B]/10 pt-4">
               <Link
                 to={detailPath}
-                className="text-xs font-bold text-[#377270] transition-colors hover:text-brand-orangeDark"
+                className="whitespace-nowrap text-xs font-bold text-[#377270] transition-colors hover:text-brand-orangeDark"
               >
                 {t(UI_COPY.sections.detailsBtn)} →
               </Link>
               <button
                 type="button"
                 onClick={() => openBooking({ serviceId: service.bookingId, source: bookingSource })}
-                className="rounded-full border border-brand-orange/25 bg-brand-cream/40 px-3.5 py-1 text-xs font-semibold text-brand-ink transition-colors hover:border-brand-orangeDark hover:bg-brand-orangeDark hover:text-white"
+                className="shrink-0 whitespace-nowrap rounded-full border border-brand-orange/25 bg-brand-cream/40 px-3.5 py-1.5 text-xs font-semibold text-brand-ink transition-colors hover:border-brand-orangeDark hover:bg-brand-orangeDark hover:text-white"
               >
                 {t(UI_COPY.nav.bookBtn)}
               </button>

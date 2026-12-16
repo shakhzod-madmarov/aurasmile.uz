@@ -333,7 +333,7 @@ export const Home = () => {
         </div>
       </section>
 
-      <DoctorsSection showAllLink className="bg-white" />
+      <DoctorsSection showAllLink compact className="bg-white" />
 
       <div className="aura-cv-section">
         <ClinicTourShowcase />

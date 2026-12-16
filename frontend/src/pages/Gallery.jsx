@@ -76,15 +76,15 @@ export const Gallery = () => {
           <span className="aura-pill-teal">{t(navLabel("/galereya"))}</span>
           <h1 id={heroHeadingId} className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-5xl">
             {t({
-              uz: "Klinika interyeri va",
-              ru: "Интерьер клиники и",
-              en: "Clinic Suites &",
+              uz: "Klinika xonalari va",
+              ru: "Кабинеты клиники и",
+              en: "Clinic rooms and",
             })}{" "}
             <span className="font-highlight-teal">
               {t({
-                uz: "klinik katalog (19 sahifa)",
-                ru: "клинический каталог (19 стр.)",
-                en: "19-page visual catalog",
+                uz: `ma'lumot varaqalari (${CATALOG_POSTER_LIST.length})`,
+                ru: `памятки (${CATALOG_POSTER_LIST.length})`,
+                en: `info sheets (${CATALOG_POSTER_LIST.length})`,
               })}
             </span>
           </h1>

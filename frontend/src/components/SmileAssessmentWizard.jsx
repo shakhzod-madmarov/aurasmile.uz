@@ -9,8 +9,8 @@ const SYMPTOMS = [
     id: "missing-tooth",
     slug: "implantatsiya",
     label: {
-      uz: "Tish yo'qolgan yoki bo'sh o'rin bor",
-      ru: "Отсутствует зуб / есть пустое место",
+      uz: "Tish yo'q, o'rni bo'sh",
+      ru: "Нет зуба, пустое место",
       en: "Missing one or more teeth",
     },
   },
@@ -19,15 +19,15 @@ const SYMPTOMS = [
     slug: "breketlar",
     label: {
       uz: "Tishlar qiyshiq yoki prikus noto'g'ri",
-      ru: "Неровный зубной ряд или прикус",
-      en: "Crowded teeth or bite alignment issue",
+      ru: "Кривые зубы или неправильный прикус",
+      en: "Crooked teeth or a bad bite",
     },
   },
   {
     id: "toothache",
     slug: "tish-davolash",
     label: {
-      uz: "Tish og'riyapti yoki eski plomba osti chirigan",
+      uz: "Tish og'riyapti yoki eski plomba ostida chirigan",
       ru: "Болит зуб или кариес под старой пломбой",
       en: "Toothache or decay under old filling",
     },
@@ -36,45 +36,45 @@ const SYMPTOMS = [
     id: "flat-filling",
     slug: "restavratsiya-plomba",
     label: {
-      uz: "Plomba tekis / tish orasiga ovqat tiqiladi",
-      ru: "Плоская пломба / застревает пища",
-      en: "Food trapping or worn flat filling",
+      uz: "Tish orasiga ovqat tiqiladi yoki plomba tushib ketdi",
+      ru: "Застревает еда или выпала пломба",
+      en: "Food gets stuck, or a filling fell out",
     },
   },
   {
     id: "broken-crown",
     slug: "metalkeramika-sirkon",
     label: {
-      uz: "Tish ko'p yemirilgan — qoplama (toj) kerak",
-      ru: "Зуб сильно разрушен — нужна коронка",
-      en: "Severely damaged tooth needing crown/bridge",
+      uz: "Tish ko'p yemirilgan yoki singan",
+      ru: "Зуб сильно разрушен или сломан",
+      en: "A badly damaged or broken tooth",
     },
   },
   {
     id: "aesthetic-smile",
     slug: "vinirlar",
     label: {
-      uz: "Oldingi tishlar shaklini va rangini mukammal qilish",
-      ru: "Изменить форму и белизну передних зубов",
-      en: "Refine shape & symmetry of front teeth",
+      uz: "Old tishlarning shakli yoki rangi yoqmaydi",
+      ru: "Не нравится форма или цвет передних зубов",
+      en: "I don't like the shape or colour of my front teeth",
     },
   },
   {
     id: "whitening",
     slug: "oqartirish",
     label: {
-      uz: "Tishlarni tabiiy oqartirib yorqinlashtirish",
-      ru: "Осветлить эмаль на несколько тонов",
-      en: "Brighten natural enamel shade safely",
+      uz: "Tishlar sarg'aygan, oqroq bo'lishini istayman",
+      ru: "Зубы пожелтели, хочу белее",
+      en: "My teeth are yellow, I want them whiter",
     },
   },
   {
     id: "hygiene",
     slug: "chistka",
     label: {
-      uz: "Milk qonashi, tosh va karashni tozalash (6 oy)",
-      ru: "Кровоточивость дёсен, камень, налёт (гигиена)",
-      en: "Plaque, stains, gum bleeding or 6-mo checkup",
+      uz: "Milk qonaydi, tishda tosh yoki dog' bor",
+      ru: "Кровоточат дёсны, камень или налёт",
+      en: "Bleeding gums, tartar or stains",
     },
   },
 ];
@@ -100,7 +100,7 @@ export const SmileAssessmentWizard = () => {
               <div className="flex items-center gap-3">
                 <DentalSticker icon="crest" variant="crestLight" size={48} />
                 <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFEE91]">
-                  {t({ uz: "Tezkor yo'riqnoma", ru: "Подбор услуги", en: "Quick Treatment Match" })}
+                  {t({ uz: "Xizmatni tanlash", ru: "Подбор услуги", en: "Find the right treatment" })}
                 </span>
               </div>
 
@@ -111,7 +111,7 @@ export const SmileAssessmentWizard = () => {
                 {t({
                   uz: "Sizni ayni damda nima bezovta qilmoqda?",
                   ru: "Что беспокоит вас прямо сейчас?",
-                  en: "What smile concern would you like solved first?",
+                  en: "What's bothering you right now?",
                 })}
               </h2>
 
@@ -144,7 +144,7 @@ export const SmileAssessmentWizard = () => {
 
             <div className="min-w-0 rounded-2xl border border-[#8BBFBD]/25 bg-white/10 p-6 backdrop-blur-sm lg:col-span-5">
               <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#ABE0F0]">
-                {t({ uz: "Tavsiya etilgan yo'nalish", ru: "Рекомендованное направление", en: "Recommended Care" })}
+                {t({ uz: "Sizga mos xizmat", ru: "Вам подойдёт", en: "This may help" })}
               </div>
               <h3 className="mt-1 font-display text-2xl font-bold text-[#FFEE91]">
                 {t(recommendedService.title)}
@@ -173,7 +173,7 @@ export const SmileAssessmentWizard = () => {
                 }
                 className="btn-aura-primary mt-6 w-full justify-center"
               >
-                {t({ uz: "Ushbu xizmatga qabul olish", ru: "Записаться на консультацию", en: "Book This Recommendation" })}
+                {t({ uz: "Shu xizmatga yozilish", ru: "Записаться на эту услугу", en: "Book this treatment" })}
               </button>
             </div>
           </div>

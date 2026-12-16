@@ -4,27 +4,27 @@ import { useLanguage } from "../context/LanguageContext";
 const GUIDES = [
   {
     id: "implant-crown",
-    tab: { uz: "Implant & Toj", ru: "Имплант и коронка", en: "Implants & Crowns" },
+    tab: { uz: "Implant va toj", ru: "Имплант и коронка", en: "Implants & crowns" },
     title: {
-      uz: "Implant va sirkon tojdan keyingi parvarish",
+      uz: "Implant va tojdan keyin",
       ru: "Уход за имплантами и коронками",
-      en: "Care After Implants & Zirconia Crowns",
+      en: "After an implant or crown",
     },
     points: {
       uz: [
-        "Irrigator va tish ipidan (floss / superfloss) har kechqurun foydalaning.",
-        "Har 6 oyda gigiyenist ko'rigiga keling — karash va mikroblar implant atrofiga tushmasligi kafolat uchun shart.",
-        "Qattiq yong'oq po'stlog'i yoki shisha qopqog'ini tish bilan ochmang.",
+        "Har kechqurun tish ipi yoki irrigator bilan toj va implant atrofini tozalang.",
+        "Har 6 oyda ko'rik va chistkaga keling — implant atrofidagi milk sog'lom qoladi, kafolat ham saqlanadi.",
+        "Yong'oq chaqmang, muz va shisha qopqog'ini tish bilan ochmang.",
       ],
       ru: [
         "Используйте ирригатор и суперфлосс каждый вечер для очистки зоны у десны.",
         "Посещайте гигиениста каждые 6 месяцев — профилактика сохраняет гарантию на имплант и коронку.",
-        "Избегайте раскусывания скорлупы орехов и твёрдых предметов.",
+        "Не раскусывайте орехи, лёд и не открывайте бутылки зубами.",
       ],
       en: [
-        "Clean along crown margins daily using a water flosser and superfloss.",
-        "Visit our hygienist every 6 months to prevent peri-implant plaque and preserve contract warranty.",
-        "Avoid biting hard nut shells, ice, or packaging with ceramic restorations.",
+        "Every evening, clean around crowns and implants with floss or a water flosser.",
+        "Come in for a check-up and cleaning every 6 months. It keeps the gum around the implant healthy and your warranty valid.",
+        "Don't crack nuts, chew ice or open bottles with your teeth.",
       ],
     },
   },
@@ -32,41 +32,41 @@ const GUIDES = [
     id: "braces",
     tab: { uz: "Breketlar", ru: "Брекеты", en: "Braces" },
     title: {
-      uz: "Breket tizimida ovqatlanish va tozalash qoidalari",
+      uz: "Breket bilan ovqatlanish va tozalash",
       ru: "Гигиена и питание при ношении брекетов",
       en: "Living Comfortably With Braces",
     },
     points: {
       uz: [
-        "Har taomdan keyin ortodontik cho'tka va yorshiklar bilan breket atrofini tozalang.",
-        "Olma, sabzi va go'shtni tishlamasdan kichik bo'laklarga bo'lib yeng.",
-        "Rejalashtirilgan aktivatsiyaga o'z vaqtida keling — dinamometr kuch nazorati natijani tezlashtiradi.",
+        "Har ovqatdan keyin breket atrofini maxsus cho'tka va yorshik bilan tozalang.",
+        "Olma, sabzi va go'shtni tishlab uzmang — mayda bo'laklarga kesib yeng.",
+        "Oylik ko'riklarni o'tkazib yubormang — shunda davolash vaqtida tugaydi.",
       ],
       ru: [
         "Очищайте замки после каждого приёма пищи ортодонтической щёткой и ёршиками.",
         "Твёрдые овощи и фрукты нарезайте небольшими кусочками.",
-        "Не пропускайте плановые активации — точный контроль тяги ускоряет выравнивание.",
+        "Не пропускайте ежемесячные визиты — так лечение закончится вовремя.",
       ],
       en: [
-        "Brush around brackets after meals with V-trim ortho brushes and interdental picks.",
-        "Cut crisp apples, carrots, and meats into bite-size pieces rather than tearing frontally.",
-        "Keep every scheduled activation so calibrated archwire force stays right on track.",
+        "After every meal, brush around the brackets with an orthodontic brush and interdental brushes.",
+        "Don't bite into apples, carrots or meat — cut them into small pieces.",
+        "Don't skip your monthly check-ups, so treatment finishes on time.",
       ],
     },
   },
   {
     id: "whitening-hygiene",
-    tab: { uz: "Oqartirish & Chistka", ru: "Отбеливание и AirFlow", en: "Whitening & Hygiene" },
+    tab: { uz: "Oqartirish va chistka", ru: "Отбеливание и чистка", en: "Whitening & cleaning" },
     title: {
-      uz: "Oqartirish va AirFlow chistkadan keyingi 48 soat",
+      uz: "Oqartirish va chistkadan keyingi 48 soat",
       ru: "Первые 48 часов после отбеливания и чистки",
-      en: "First 48 Hours After Whitening or AirFlow",
+      en: "The first 48 hours after whitening or cleaning",
     },
     points: {
       uz: [
-        "Dastlabki 48 soat rang beruvchi mahsulotlardan (qora choy, qahva, kola, qizil souslar) saqlaning.",
+        "48 soat davomida rang beruvchi narsalarni — qahva, qora choy, kola, ketchupni iste'mol qilmang.",
         "Har 6 oyda chistkaga keling — tishlar uzoq vaqt oq va toza qoladi.",
-        "Sezgirlik sezilsa shifokor tavsiya etgan remineralizatsion geldan foydalaning.",
+        "Tishlar sovuq-issiqqa sezgir bo'lsa, shifokor bergan gelni surting.",
       ],
       ru: [
         "Первые 48 часов соблюдайте «белую диету» без кофе, крепкого чая, ягод и красящих соусов.",
@@ -74,9 +74,9 @@ const GUIDES = [
         "При кратковременной чувствительности используйте назначенный реминерализующий гель.",
       ],
       en: [
-        "Follow a light/white diet for 48 hours—skip espresso, black tea, cola, and dark sauces.",
+        "For 48 hours, avoid anything that stains: coffee, black tea, cola and dark sauces.",
         "A professional cleaning every 6 months keeps teeth white for longer.",
-        "Use the recommended desensitizing mineral gel if mild temperature sensitivity occurs.",
+        "If your teeth feel sensitive to hot or cold, use the gel the doctor gave you.",
       ],
     },
   },
@@ -94,13 +94,13 @@ export const PatientCareGuides = () => {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="aura-pill-teal">
-            {t({ uz: "Doimiy aloqa va parvarish", ru: "Памятка пациента", en: "Post-Visit Patient Care" })}
+            {t({ uz: "Maslahatlar", ru: "Памятка пациента", en: "Aftercare tips" })}
           </span>
           <h2 id={headingId} className="mt-4 font-display text-3xl font-bold text-brand-ink">
             {t({
               uz: "Davolashdan keyin tishlarni asrash",
               ru: "Рекомендации для долгосрочного результата",
-              en: "Protect Your Smile After Treatment",
+              en: "Looking after your teeth after treatment",
             })}
           </h2>
         </div>

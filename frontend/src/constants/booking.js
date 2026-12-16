@@ -31,13 +31,13 @@ export const BOOKING_UI = {
     notes: {
       uz: "Qaysi tishingiz bezovta qilmoqda yoki qaysi vaqt qulay...",
       ru: "Опишите жалобу или удобное время звонка...",
-      en: "Any pain details or preferred contact time...",
+      en: "Which tooth hurts, or when it's best to call you...",
     },
   },
   submit: {
-    uz: "Qabulni tasdiqlash",
-    ru: "Подтвердить запись",
-    en: "Confirm Appointment",
+    uz: "So'rovni yuborish",
+    ru: "Отправить заявку",
+    en: "Send request",
   },
   submitting: {
     uz: "Yuborilmoqda...",
@@ -45,9 +45,9 @@ export const BOOKING_UI = {
     en: "Submitting...",
   },
   nightBanner: {
-    uz: "Tungi navbatchi shifokor 24/7 xizmatda — tezkor qo'ng'iroq orqali zudlik bilan qabulga kiring.",
-    ru: "Ночной дежурный стоматолог работает 24/7 — позвоните прямо сейчас для экстренного приёма.",
-    en: "Night duty dentist is available 24/7 — call immediately for urgent midnight toothache care.",
+    uz: "Tish qattiq og'riyaptimi? Kechasi ham navbatchi shifokor bor — kutmasdan qo'ng'iroq qiling.",
+    ru: "Сильно болит зуб? Дежурный врач есть и ночью — звоните, не дожидаясь записи.",
+    en: "Bad toothache? A dentist is on duty at night too. Call us instead of waiting.",
   },
   success: {
     title: {
@@ -86,9 +86,9 @@ export const BOOKING_UI = {
       en: "Open @Jizzaxstoma",
     },
     newBooking: {
-      uz: "Yana qabul yozish",
-      ru: "Новая запись",
-      en: "Book another slot",
+      uz: "Yana bir qabulga yozilish",
+      ru: "Записаться ещё раз",
+      en: "Book another visit",
     },
   },
   errors: {

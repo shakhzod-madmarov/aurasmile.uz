@@ -99,9 +99,9 @@ export const CLINIC_ROOMS = [
       en: "Bright Glass-Partitioned Clinical Suite",
     },
     desc: {
-      uz: "2.5x / 3.5x binokulyar lupa va raqamli fotoprotokol nazoratida badiiy restavratsiya va endodontiya.",
-      ru: "Художественная реставрация и эндодонтия под бинокулярами 2.5x / 3.5x с цифровым фотоконтролем.",
-      en: "Anatomical restorations and root canal care under 2.5x/3.5x loupes with clinical photo logging.",
+      uz: "Shu yerda plomba qo'yiladi va tish kanallari davolanadi. Shifokor lupa ostida ishlaydi, har bir bosqich suratga olinadi.",
+      ru: "Здесь ставят пломбы и лечат каналы. Врач работает под увеличением, каждый этап фотографируется.",
+      en: "This is where fillings and root canals are done. The doctor works under magnification and photographs every step.",
     },
   },
   {

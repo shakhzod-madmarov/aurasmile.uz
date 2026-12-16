@@ -18,6 +18,7 @@ export const SERVICES = [
     iconName: "implant",
     badge: { uz: "Rentgen bilan rejalashtirish", ru: "Планирование по снимку", en: "X-ray planned" },
     stickerLabel: "Implant",
+    shortTitle: { uz: "Implant", ru: "Имплантация", en: "Implants" },
     title: {
       uz: "Tish implantatsiyasi",
       ru: "Имплантация зубов",
@@ -97,6 +98,7 @@ export const SERVICES = [
     iconName: "braces",
     badge: { uz: "Raqamli reja", ru: "Цифровой план", en: "Digital plan" },
     stickerLabel: "Breket",
+    shortTitle: { uz: "Breket", ru: "Брекеты", en: "Braces" },
     title: {
       uz: "Breketlar — tish qatori va jag'ni to'g'irlash",
       ru: "Брекеты — исправление прикуса",
@@ -176,6 +178,7 @@ export const SERVICES = [
     iconName: "therapy",
     badge: { uz: "Og'riqsiz davolash", ru: "Лечение без боли", en: "Painless treatment" },
     stickerLabel: "Davolash",
+    shortTitle: { uz: "Davolash", ru: "Лечение", en: "Treatment" },
     title: {
       uz: "Tish davolash va endodontiya",
       ru: "Лечение зубов и каналов",
@@ -255,6 +258,7 @@ export const SERVICES = [
     iconName: "restoration",
     badge: { uz: "Tabiiy shakl", ru: "Естественная форма", en: "Natural shape" },
     stickerLabel: "Plomba",
+    shortTitle: { uz: "Plomba", ru: "Пломбы", en: "Fillings" },
     title: {
       uz: "Tish restavratsiyasi va badiiy plomba",
       ru: "Художественная реставрация зубов",
@@ -326,6 +330,7 @@ export const SERVICES = [
     iconName: "crowns",
     badge: { uz: "Sirkon va metalkeramika", ru: "Цирконий и металлокерамика", en: "Zirconia & metal-ceramic" },
     stickerLabel: "Toj",
+    shortTitle: { uz: "Toj va ko'prik", ru: "Коронки", en: "Crowns" },
     title: {
       uz: "Metalkeramika va sirkon tishlar",
       ru: "Металлокерамика и циркониевые коронки",
@@ -405,6 +410,7 @@ export const SERVICES = [
     iconName: "veneers",
     badge: { uz: "Minimal charxlash", ru: "Минимальная обточка", en: "Minimal prep" },
     stickerLabel: "Vinir",
+    shortTitle: { uz: "Vinir", ru: "Виниры", en: "Veneers" },
     title: {
       uz: "Estetik vinirlar",
       ru: "Керамические виниры",
@@ -476,6 +482,7 @@ export const SERVICES = [
     iconName: "whitening",
     badge: { uz: "Emalni asrab", ru: "Бережно к эмали", en: "Enamel-safe" },
     stickerLabel: "Oqartirish",
+    shortTitle: { uz: "Oqartirish", ru: "Отбеливание", en: "Whitening" },
     title: {
       uz: "Tish oqartirish",
       ru: "Отбеливание зубов",
@@ -555,6 +562,7 @@ export const SERVICES = [
     iconName: "hygiene",
     badge: { uz: "AirFlow chistka", ru: "Чистка AirFlow", en: "AirFlow cleaning" },
     stickerLabel: "Chistka",
+    shortTitle: { uz: "Chistka", ru: "Чистка", en: "Cleaning" },
     title: {
       uz: "Professional chistka va AirFlow gigiyena",
       ru: "Профессиональная чистка AirFlow",

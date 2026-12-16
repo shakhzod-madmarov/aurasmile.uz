@@ -16,9 +16,9 @@ const PILLARS = [
     id: "responsibility",
     sticker: { icon: "crest", variant: "crest" },
     title: {
-      uz: "Har bir ishda mas'uliyat va mukammallik",
-      ru: "Ответственность и безупречность в каждой работе",
-      en: "Responsibility and excellence in every case",
+      uz: "Ishni oxirigacha yetkazamiz",
+      ru: "Доводим работу до конца",
+      en: "We finish every job properly",
     },
     desc: {
       uz: "Kichik plombadan implantgacha — har bir ish oxirigacha, sabr bilan va «o'zimga qilgandek» bajariladi. Shoshilmaymiz, chala qoldirmaymiz.",
@@ -44,12 +44,12 @@ const PILLARS = [
     id: "reliable",
     sticker: { icon: "shield", variant: "sky" },
     title: {
-      uz: "Ishonchli xizmatlar — shartnoma bilan",
-      ru: "Надёжные услуги — по договору",
-      en: "Reliable services — in writing",
+      uz: "Narx oldindan, shartnoma bilan",
+      ru: "Цена заранее, по договору",
+      en: "Price agreed upfront, in writing",
     },
     desc: {
-      uz: "Narx va davolash rejasi oldindan tushuntiriladi, «AURA SMILE» MChJ rasmiy shartnomasi va kafolati bilan mustahkamlanadi. Kutilmagan to'lovlar yo'q.",
+      uz: "Davolashni boshlashdan oldin reja va narxni tushuntiramiz, so'ng ular «AURA SMILE» MChJ shartnomasiga yoziladi. Keyin kutilmagan to'lovlar chiqmaydi.",
       ru: "Цена и план лечения объясняются заранее и закрепляются официальным договором и гарантией «AURA SMILE» MChJ. Без скрытых доплат.",
       en: "Price and treatment plan are explained upfront and fixed in an official «AURA SMILE» MChJ contract with warranty. No surprise charges.",
     },
@@ -58,14 +58,14 @@ const PILLARS = [
     id: "quality",
     sticker: { icon: "camera", variant: "gold" },
     title: {
-      uz: "Sifat nazorati orqali natija",
-      ru: "Результат через контроль качества",
-      en: "Results secured by quality control",
+      uz: "Har bir bosqich tekshiriladi",
+      ru: "Каждый этап проверяется",
+      en: "Every step is checked",
     },
     desc: {
-      uz: "Karies indikator, 2.5x / 3.5x binokulyar lupa, rentgen va bosqichma-bosqich fotohisobot — har bir bosqich tekshiriladi va kartangizda saqlanadi.",
-      ru: "Кариес-индикатор, бинокуляры 2.5x / 3.5x, рентген и поэтапный фотоотчёт — каждый этап проверяется и сохраняется в вашей карте.",
-      en: "Caries-indicator dye, 2.5x / 3.5x loupes, X-rays and stage-by-stage photos — every step is checked and saved in your chart.",
+      uz: "Shifokor ishni lupa ostida bajaradi, natijani rentgen va suratda tekshiradi. Suratlar va snimkalar elektron kartangizda saqlanadi — nima qilinganini o'zingiz ham ko'rasiz.",
+      ru: "Врач работает под увеличением и проверяет результат на снимке и фото. Всё сохраняется в вашей электронной карте — вы сами видите, что было сделано.",
+      en: "The doctor works under magnification and checks the result on X-ray and in photos. Everything is saved in your electronic chart, so you can see exactly what was done.",
     },
   },
 ];
@@ -91,20 +91,20 @@ export const WhyAuraSmileSection = () => {
             {t({ uz: "Nega Aura Smile?", ru: "Почему Aura Smile?", en: "Why Aura Smile?" })}
           </span>
           <h2 id={headingId} className="mt-4 font-display text-3xl font-extrabold leading-tight text-brand-ink sm:text-4xl">
-            {t({ uz: "Har bir ishda", ru: "В каждой работе —", en: "In every case:" })}{" "}
+            {t({ uz: "To'rtta qoida —", ru: "Четыре правила —", en: "Four rules," })}{" "}
             <span className="font-editorial text-[#2E6A68]">
               {t({
-                uz: "mas'uliyat va mukammallik",
-                ru: "ответственность и безупречность",
-                en: "responsibility and excellence",
+                uz: "har bir bemor uchun",
+                ru: "для каждого пациента",
+                en: "for every patient",
               })}
             </span>
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-muted">
             {t({
-              uz: "Biz uchun stomatologiya — bu to'rtta oddiy qoida. Ular har bir bemorga, har bir tishga taalluqli.",
-              ru: "Для нас стоматология — это четыре простых правила. Они касаются каждого пациента и каждого зуба.",
-              en: "For us, dentistry comes down to four simple rules. They apply to every patient and every tooth.",
+              uz: "Kichik plombami yoki implantmi — farqi yo'q. Biz quyidagilarga har doim amal qilamiz.",
+              ru: "Небольшая пломба или имплант — неважно. Этим правилам мы следуем всегда.",
+              en: "A small filling or an implant, it makes no difference. We always stick to these.",
             })}
           </p>
 

@@ -140,6 +140,7 @@ export const DOCTOR_UI = {
     en: `${years}+ years' experience`,
   }),
   bookWith: { uz: "Shu shifokorga yozilish", ru: "Записаться к врачу", en: "Book with this doctor" },
+  bookShort: { uz: "Yozilish", ru: "Записаться", en: "Book" },
   services: { uz: "Xizmatlari", ru: "Услуги", en: "Services" },
   anyDoctor: {
     uz: "Farqi yo'q — klinika tanlab beradi",

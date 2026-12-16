@@ -59,9 +59,9 @@ export const Contact = () => {
           </h1>
           <p className="mt-3 max-w-2xl text-base text-ink-muted">
             {t({
-              uz: "Favqulodda tungi tish og'rig'i yoki rejalashtirilgan ko'rik uchun telefon qiling, Telegram kanalimizga yozing yoki onlayn navbat oling.",
-              ru: "Позвоните по любому из круглосуточных номеров, напишите в Telegram или забронируйте слот онлайн.",
-              en: "Call our 24/7 reception lines, connect via Telegram/Instagram, or schedule a visit online.",
+              uz: "Tish og'risa yoki ko'rikka yozilmoqchi bo'lsangiz — qo'ng'iroq qiling, Telegramda yozing yoki saytdan qabulga yoziling. Kechasi ham javob beramiz.",
+              ru: "Болит зуб или хотите на осмотр — позвоните, напишите в Telegram или запишитесь на сайте. Отвечаем и ночью.",
+              en: "Toothache, or just due a check-up? Call, message us on Telegram or book on this site. We answer at night too.",
             })}
           </p>
 

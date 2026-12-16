@@ -9,7 +9,12 @@ import { DoctorCard } from "./DoctorCard";
  * Doctors grid. With `serviceSlug`, shows only the doctors who perform that
  * service (used on service pages); otherwise the whole team.
  */
-export const DoctorsSection = ({ serviceSlug = null, showAllLink = false, className = "bg-surface-warm" }) => {
+export const DoctorsSection = ({
+  serviceSlug = null,
+  showAllLink = false,
+  compact = false,
+  className = "bg-surface-warm",
+}) => {
   const { lang, t } = useLanguage();
   const headingId = useId();
   const doctors = serviceSlug ? getDoctorsForService(serviceSlug) : DOCTORS;
@@ -17,6 +22,10 @@ export const DoctorsSection = ({ serviceSlug = null, showAllLink = false, classN
 
   // Keep card size constant so a service with 1–2 doctors doesn't get oversized portraits.
   const gridCols = doctors.length === 1 ? "max-w-sm" : "sm:grid-cols-2 lg:grid-cols-3";
+  // Compact: a swipeable row on phones, five across on desktop.
+  const listClass = compact
+    ? "-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5"
+    : `grid gap-6 ${gridCols}`;
 
   return (
     <section aria-labelledby={headingId} className={`py-16 sm:py-20 ${className}`}>
@@ -50,11 +59,13 @@ export const DoctorsSection = ({ serviceSlug = null, showAllLink = false, classN
           ) : null}
         </header>
 
-        <div className={`grid gap-6 ${gridCols}`}>
+        <ul className={listClass}>
           {doctors.map((doc) => (
-            <DoctorCard key={doc.id} doctor={doc} highlightService={serviceSlug} />
+            <li key={doc.id} className={compact ? "flex w-[68%] shrink-0 snap-start sm:w-auto" : "flex"}>
+              <DoctorCard doctor={doc} highlightService={serviceSlug} compact={compact} />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
