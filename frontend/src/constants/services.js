@@ -1,10 +1,10 @@
 export const SERVICE_CATEGORIES = [
-  { id: "all", label: { uz: "Barcha xizmatlar", ru: "Все услуги", en: "All Services" } },
-  { id: "therapy", label: { uz: "Davolash va restavratsiya", ru: "Лечение и реставрация", en: "Therapy & Restoration" } },
-  { id: "surgery", label: { uz: "Implantatsiya", ru: "Имплантация", en: "Implantology" } },
-  { id: "ortho", label: { uz: "Breketlar", ru: "Брекеты", en: "Orthodontics" } },
-  { id: "prosthetics", label: { uz: "Protezlash", ru: "Протезирование", en: "Crowns & Bridges" } },
-  { id: "aesthetics", label: { uz: "Estetika va gigiyena", ru: "Эстетика и гигиена", en: "Veneers & Hygiene" } },
+  { id: "all", label: { uz: "Barcha xizmatlar", ru: "Все услуги", en: "All treatments" } },
+  { id: "therapy", label: { uz: "Davolash va plomba", ru: "Лечение и пломбы", en: "Fillings and root canals" } },
+  { id: "surgery", label: { uz: "Implantatsiya", ru: "Имплантация", en: "Implants" } },
+  { id: "ortho", label: { uz: "Breketlar", ru: "Брекеты", en: "Braces" } },
+  { id: "prosthetics", label: { uz: "Toj va ko'priklar", ru: "Коронки и мосты", en: "Crowns and bridges" } },
+  { id: "aesthetics", label: { uz: "Vinir, oqartirish, chistka", ru: "Виниры, отбеливание, чистка", en: "Veneers, whitening, cleaning" } },
 ];
 
 export const SERVICES = [
@@ -14,15 +14,11 @@ export const SERVICES = [
     category: "surgery",
     schemaProcedureType: "SurgicalProcedure",
     imageKey: "implant",
-    posterKeys: ["implant3d", "warrantyContract"],
-    iconName: "implant",
-    badge: { uz: "Rentgen bilan rejalashtirish", ru: "Планирование по снимку", en: "X-ray planned" },
-    stickerLabel: "Implant",
     shortTitle: { uz: "Implant", ru: "Имплантация", en: "Implants" },
     title: {
       uz: "Tish implantatsiyasi",
       ru: "Имплантация зубов",
-      en: "Dental Implantology",
+      en: "Dental implants",
     },
     shortDesc: {
       uz: "Yo'qolgan tish o'rniga implant: avval rentgenda joy va o'lcham aniqlanadi, so'ng o'rnatiladi va natija snimkada tekshiriladi.",
@@ -35,11 +31,11 @@ export const SERVICES = [
       en: "An implant is a titanium screw that replaces the root of a lost tooth, with a crown fitted on top. Neighbouring teeth aren't ground down, and you chew as with your own tooth. We check the bone on a digital X-ray before placing it and show you the result on a control X-ray afterwards.",
     },
     duration: { uz: "45–90 daq (1-bosqich)", ru: "45–90 мин (1 этап)", en: "45–90 min (Stage 1)" },
-    anesthesia: { uz: "Og'riqsiz mahalliy anesteziya", ru: "Безболезненная анестезия", en: "Painless local anesthesia" },
+    anesthesia: { uz: "Mahalliy anesteziya", ru: "Местная анестезия", en: "Local anaesthetic" },
     warrantyNote: { uz: "Shartnoma bo'yicha kafolat", ru: "Гарантия по договору", en: "Warranty in your contract" },
     protocols: [
       {
-        title: { uz: "1. Ko'rik va rentgen", ru: "1. Осмотр и снимок", en: "1. Exam and X-ray" },
+        title: { uz: "Ko'rik va rentgen", ru: "Осмотр и снимок", en: "Exam and X-ray" },
         desc: {
           uz: "Shifokor og'izni ko'radi, raqamli rentgen oladi va suyak implant uchun yetarlimi-yo'qligini aytadi. Shu yerda reja, muddat va narx kelishiladi.",
           ru: "Врач осматривает, делает цифровой снимок и говорит, достаточно ли кости для импланта. Здесь же согласуем план, сроки и цену.",
@@ -47,7 +43,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "2. Implantni o'rnatish", ru: "2. Установка импланта", en: "2. Placing the implant" },
+        title: { uz: "Implantni o'rnatish", ru: "Установка импланта", en: "Placing the implant" },
         desc: {
           uz: "Mahalliy og'riqsizlantirish ostida, steril sharoitda implant qo'yiladi. Keyin darhol nazorat snimkasi olinadi.",
           ru: "Имплант ставится под местной анестезией в стерильных условиях. Сразу после этого делаем контрольный снимок.",
@@ -55,7 +51,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "3. Toj qo'yish va kuzatuv", ru: "3. Коронка и наблюдение", en: "3. Crown and follow-up" },
+        title: { uz: "Toj qo'yish va kuzatuv", ru: "Коронка и наблюдение", en: "Crown and follow-up" },
         desc: {
           uz: "Implant suyakka bitgach (odatda 3–6 oy), ustiga doimiy toj qo'yiladi. Keyin har 6 oyda chistka va ko'rik tavsiya etiladi.",
           ru: "Когда имплант приживётся (обычно 3–6 месяцев), ставится постоянная коронка. Дальше — чистка и осмотр раз в 6 месяцев.",
@@ -94,15 +90,11 @@ export const SERVICES = [
     category: "ortho",
     schemaProcedureType: "TherapeuticProcedure",
     imageKey: "braces",
-    posterKeys: ["bracesDiagnostics", "bracesProgress", "warrantyContract"],
-    iconName: "braces",
-    badge: { uz: "Raqamli reja", ru: "Цифровой план", en: "Digital plan" },
-    stickerLabel: "Breket",
     shortTitle: { uz: "Breket", ru: "Брекеты", en: "Braces" },
     title: {
-      uz: "Breketlar — tish qatori va jag'ni to'g'irlash",
-      ru: "Брекеты — исправление прикуса",
-      en: "Braces & Orthodontics",
+      uz: "Breket va elaynerlar",
+      ru: "Брекеты и элайнеры",
+      en: "Braces and aligners",
     },
     shortDesc: {
       uz: "Qiyshiq tishlar va noto'g'ri prikusni breket yoki elaynerlar bilan to'g'irlash. Davolash muddati va natija oldindan raqamli tahlilda ko'rsatiladi.",
@@ -115,11 +107,11 @@ export const SERVICES = [
       en: "Braces and aligners gradually straighten teeth and correct the bite. Before starting, orthodontist Abrorbek Usarov takes X-rays and does a digital analysis, so the timeline and expected result are explained upfront. During treatment you come in monthly and progress is photographed.",
     },
     duration: { uz: "45–60 daq (o'rnatish)", ru: "45–60 мин (фиксация)", en: "45–60 min (bonding)" },
-    anesthesia: { uz: "Og'riqsiz (anesteziya talab qilmaydi)", ru: "Без боли и анестезии", en: "No anesthesia needed" },
+    anesthesia: { uz: "Kerak emas, muolaja og'riqsiz", ru: "Не требуется, это безболезненно", en: "Not needed, it's painless" },
     warrantyNote: { uz: "Natija oldindan rejalashtiriladi", ru: "Результат планируется заранее", en: "Result planned in advance" },
     protocols: [
       {
-        title: { uz: "1. Rentgen va raqamli tahlil", ru: "1. Снимки и цифровой расчёт", en: "1. X-rays and digital analysis" },
+        title: { uz: "Rentgen va raqamli tahlil", ru: "Снимки и цифровой расчёт", en: "X-rays and digital analysis" },
         desc: {
           uz: "Jag' va tishlar rentgenda o'lchanadi. Siz bilan breket yoki elayner, muddat va narx kelishiladi.",
           ru: "По снимкам измеряем челюсти и зубы. Вместе выбираем брекеты или элайнеры, обсуждаем сроки и цену.",
@@ -127,7 +119,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "2. Breketlarni qo'yish", ru: "2. Установка брекетов", en: "2. Fitting the braces" },
+        title: { uz: "Breketlarni qo'yish", ru: "Установка брекетов", en: "Fitting the braces" },
         desc: {
           uz: "Breketlar har bir tishga aniq bir xil balandlikda yopishtiriladi. Muolaja og'riqsiz, taxminan bir soat davom etadi.",
           ru: "Брекеты приклеиваются на каждый зуб на точно выверенной высоте. Это безболезненно и занимает около часа.",
@@ -135,7 +127,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "3. Oylik ko'riklar", ru: "3. Ежемесячные визиты", en: "3. Monthly check-ups" },
+        title: { uz: "Oylik ko'riklar", ru: "Ежемесячные визиты", en: "Monthly check-ups" },
         desc: {
           uz: "Har oy simlar tekshirilib, kuch ehtiyotkorlik bilan sozlanadi — tishlar ildizga zarar yetkazmasdan siljiydi.",
           ru: "Каждый месяц проверяем дугу и аккуратно регулируем силу, чтобы зубы двигались без вреда для корней.",
@@ -174,32 +166,28 @@ export const SERVICES = [
     category: "therapy",
     schemaProcedureType: "TherapeuticProcedure",
     imageKey: "therapy",
-    posterKeys: ["endoKofferdam", "endoActivator", "qualityLoupes"],
-    iconName: "therapy",
-    badge: { uz: "Og'riqsiz davolash", ru: "Лечение без боли", en: "Painless treatment" },
-    stickerLabel: "Davolash",
     shortTitle: { uz: "Davolash", ru: "Лечение", en: "Treatment" },
     title: {
-      uz: "Tish davolash va endodontiya",
+      uz: "Tish va kanal davolash",
       ru: "Лечение зубов и каналов",
-      en: "Cavity & Root Canal Therapy",
+      en: "Fillings and root canal treatment",
     },
     shortDesc: {
-      uz: "Karies va tish nervini (kanal) og'riqsiz davolash. Tish so'lakdan ajratiladi, kanallar to'liq tozalanadi — tish qayta og'rimaydi.",
-      ru: "Безболезненное лечение кариеса и каналов. Зуб изолируется от слюны, каналы очищаются полностью — зуб не заболит снова.",
-      en: "Painless treatment of decay and root canals. The tooth is isolated from saliva and canals are fully cleaned so it won't hurt again.",
+      uz: "Karies va tish kanallarini anesteziya ostida davolash. Kanallar to'liq tozalanadi va natija rentgenda tekshiriladi.",
+      ru: "Лечение кариеса и каналов под анестезией. Каналы полностью очищаются, результат проверяется на снимке.",
+      en: "Treatment of decay and root canals under anaesthetic. The canals are fully cleaned and the result is checked on an X-ray.",
     },
     overview: {
-      uz: "Tish og'riyotgan bo'lsa, sababi ko'pincha karies yoki tish nervining yallig'lanishi. Biz og'riqsizlantirib, chirigan joyni to'liq tozalaymiz; kerak bo'lsa tish kanallarini davolaymiz. Davolash paytida tish rezina to'siq bilan so'lakdan ajratiladi, kanallar to'liq to'ldirilgani esa rentgenda tekshiriladi — shuning uchun tish keyin qayta og'rimaydi.",
-      ru: "Если зуб болит, причина чаще всего — кариес или воспаление нерва. Мы обезболиваем, полностью убираем кариес и при необходимости лечим каналы. Во время лечения зуб изолирован от слюны резиновым платком, а качество пломбировки каналов проверяем на снимке — поэтому зуб потом не болит снова.",
-      en: "When a tooth hurts, the cause is usually decay or an inflamed nerve. We numb the area, remove all the decay and treat the root canals if needed. The tooth is kept away from saliva with a rubber dam, and an X-ray confirms the canals are fully filled, so the tooth doesn't hurt again.",
+      uz: "Tish og'riyotgan bo'lsa, sababi ko'pincha karies yoki tish nervining yallig'lanishi. Biz og'riqsizlantirib, chirigan joyni to'liq tozalaymiz; kerak bo'lsa tish kanallarini davolaymiz. Davolash paytida tish rezina to'siq bilan so'lakdan ajratiladi, kanallar to'liq to'ldirilgani esa rentgenda tekshiriladi. Shunda tishning yana og'rib qolish ehtimoli ancha kamayadi.",
+      ru: "Если зуб болит, причина чаще всего — кариес или воспаление нерва. Мы обезболиваем, полностью убираем кариес и при необходимости лечим каналы. Во время лечения зуб изолирован от слюны резиновым платком, а качество пломбировки каналов проверяем на снимке. Так риск, что зуб заболит снова, намного меньше.",
+      en: "When a tooth hurts, the cause is usually decay or an inflamed nerve. We numb the area, remove all the decay and treat the root canals if needed. The tooth is kept away from saliva with a rubber dam, and an X-ray confirms the canals are fully filled. This makes it much less likely that the tooth will hurt again.",
     },
     duration: { uz: "45–75 daq", ru: "45–75 мин", en: "45–75 min" },
-    anesthesia: { uz: "Komfort mahalliy anesteziya", ru: "Комфортная анестезия", en: "Painless local numbing" },
+    anesthesia: { uz: "Mahalliy anesteziya", ru: "Местная анестезия", en: "Local anaesthetic" },
     warrantyNote: { uz: "Natija rentgenda tekshiriladi", ru: "Результат проверяется на снимке", en: "Result checked on X-ray" },
     protocols: [
       {
-        title: { uz: "1. Og'riqsizlantirish va tishni ajratish", ru: "1. Обезболивание и изоляция", en: "1. Numbing and isolation" },
+        title: { uz: "Og'riqsizlantirish va tishni ajratish", ru: "Обезболивание и изоляция", en: "Numbing and isolation" },
         desc: {
           uz: "Avval og'riqsizlantiriladi. Keyin tishga rezina to'siq (kofferdam) qo'yiladi: so'lak va mikroblar tishga tushmaydi.",
           ru: "Сначала обезболиваем. Затем ставим резиновый платок (коффердам), чтобы в зуб не попали слюна и микробы.",
@@ -207,7 +195,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "2. Kariesni to'liq tozalash", ru: "2. Полное удаление кариеса", en: "2. Removing all the decay" },
+        title: { uz: "Kariesni to'liq tozalash", ru: "Полное удаление кариеса", en: "Removing all the decay" },
         desc: {
           uz: "Maxsus bo'yoq ko'zga ko'rinmaydigan chirigan joyni ko'rsatadi, lupa yordamida u to'liq tozalanadi. Kanal kerak bo'lsa, u tozalanib, dezinfeksiya qilinadi.",
           ru: "Специальный краситель показывает невидимый кариес, и под увеличением мы удаляем его полностью. Если нужно, каналы очищаются и дезинфицируются.",
@@ -215,7 +203,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "3. Plomba va rentgen nazorati", ru: "3. Пломба и контрольный снимок", en: "3. Filling and X-ray check" },
+        title: { uz: "Plomba va rentgen nazorati", ru: "Пломба и контрольный снимок", en: "Filling and X-ray check" },
         desc: {
           uz: "Kanallar zich to'ldiriladi va rentgenda tekshiriladi, so'ng tish plomba bilan tiklanadi.",
           ru: "Каналы плотно пломбируются и проверяются на снимке, затем зуб восстанавливается пломбой.",
@@ -241,9 +229,9 @@ export const SERVICES = [
       {
         question: { uz: "Nega maxsus bo'yoq va lupa ishlatiladi?", ru: "Зачем краситель и увеличение?", en: "Why use dye and magnification?" },
         answer: {
-          uz: "Chirigan joy ko'pincha sog'lom tishdek ko'rinadi. Bo'yoq uni ko'rsatadi, lupa esa to'liq tozalashga yordam beradi — shunda plomba ostida karies qaytmaydi.",
-          ru: "Кариес часто выглядит как здоровый зуб. Краситель его показывает, а увеличение помогает убрать полностью — и под пломбой он не возвращается.",
-          en: "Decay often looks like healthy tooth. The dye reveals it and magnification helps remove all of it, so it doesn't come back under the filling.",
+          uz: "Chirigan joy ko'pincha sog'lom tishdek ko'rinadi. Bo'yoq uni ko'rsatadi, lupa esa to'liq tozalashga yordam beradi. Shunda plomba ostida karies qaytish xavfi kamayadi.",
+          ru: "Кариес часто выглядит как здоровый зуб. Краситель его показывает, а увеличение помогает убрать его полностью. Так меньше риск, что он вернётся под пломбой.",
+          en: "Decay often looks like healthy tooth. The dye reveals it and magnification helps remove all of it. That lowers the risk of it coming back under the filling.",
         },
       },
     ],
@@ -254,15 +242,11 @@ export const SERVICES = [
     category: "therapy",
     schemaProcedureType: "TherapeuticProcedure",
     imageKey: "restoration",
-    posterKeys: ["databaseRestoration", "qualityLoupes"],
-    iconName: "restoration",
-    badge: { uz: "Tabiiy shakl", ru: "Естественная форма", en: "Natural shape" },
-    stickerLabel: "Plomba",
     shortTitle: { uz: "Plomba", ru: "Пломбы", en: "Fillings" },
     title: {
-      uz: "Tish restavratsiyasi va badiiy plomba",
-      ru: "Художественная реставрация зубов",
-      en: "Anatomical Restoration & Fillings",
+      uz: "Plomba va restavratsiya",
+      ru: "Пломбы и реставрация",
+      en: "Tooth restoration",
     },
     shortDesc: {
       uz: "Plomba tishning tabiiy shakli va rangida qo'yiladi: ovqat tiqilmaydi, chaynash qulay, plomba ko'rinmaydi.",
@@ -275,11 +259,11 @@ export const SERVICES = [
       en: "A flat, ordinary filling doesn't restore the tooth's shape: food gets stuck, chewing is uncomfortable and the tooth decays again. We rebuild the tooth layer by layer in its natural shape and colour, and check that it touches the neighbouring tooth properly. The result is photographed and kept in your chart.",
     },
     duration: { uz: "50–75 daq", ru: "50–75 мин", en: "50–75 min" },
-    anesthesia: { uz: "Og'riqsiz mahalliy anesteziya", ru: "Безболезненная анестезия", en: "Local comfort numbing" },
+    anesthesia: { uz: "Mahalliy anesteziya", ru: "Местная анестезия", en: "Local anaesthetic" },
     warrantyNote: { uz: "Natija suratga olinadi", ru: "Результат фиксируется на фото", en: "Result recorded in photos" },
     protocols: [
       {
-        title: { uz: "1. Tozalash va tishni quruq saqlash", ru: "1. Очистка и сухое поле", en: "1. Cleaning and keeping it dry" },
+        title: { uz: "Tozalash va tishni quruq saqlash", ru: "Очистка и сухое поле", en: "Cleaning and keeping it dry" },
         desc: {
           uz: "Karies to'liq olib tashlanadi, tish so'lakdan ajratiladi — plomba shunda mustahkam yopishadi.",
           ru: "Кариес удаляется полностью, зуб изолируется от слюны — так пломба держится надёжно.",
@@ -287,7 +271,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "2. Tabiiy shaklni tiklash", ru: "2. Восстановление формы", en: "2. Rebuilding the shape" },
+        title: { uz: "Tabiiy shaklni tiklash", ru: "Восстановление формы", en: "Rebuilding the shape" },
         desc: {
           uz: "Plomba qavatma-qavat qo'yilib, chaynash yuzasidagi do'mboqchalar va tishlar orasidagi zich tegish qayta quriladi.",
           ru: "Пломба ставится слоями: восстанавливаем жевательные бугорки и плотный контакт между зубами.",
@@ -295,7 +279,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "3. Tishlashni tekshirish va silliqlash", ru: "3. Проверка прикуса и полировка", en: "3. Bite check and polishing" },
+        title: { uz: "Tishlashni tekshirish va silliqlash", ru: "Проверка прикуса и полировка", en: "Bite check and polishing" },
         desc: {
           uz: "Plomba tishlashga xalaqit bermasligi tekshiriladi va silliqlanadi — shunda u ko'zga ko'rinmaydi va dog' tushmaydi.",
           ru: "Проверяем, что пломба не мешает прикусу, и полируем — так её не видно и она не темнеет.",
@@ -326,15 +310,11 @@ export const SERVICES = [
     category: "prosthetics",
     schemaProcedureType: "TherapeuticProcedure",
     imageKey: "crowns",
-    posterKeys: ["crownFit", "zirconiaMetal", "bridgePrep"],
-    iconName: "crowns",
-    badge: { uz: "Sirkon va metalkeramika", ru: "Цирконий и металлокерамика", en: "Zirconia & metal-ceramic" },
-    stickerLabel: "Toj",
     shortTitle: { uz: "Toj va ko'prik", ru: "Коронки", en: "Crowns" },
     title: {
-      uz: "Metalkeramika va sirkon tishlar",
-      ru: "Металлокерамика и циркониевые коронки",
-      en: "Metal-Ceramic & Zirconia Crowns",
+      uz: "Metalkeramika va sirkon tojlar",
+      ru: "Коронки из металлокерамики и циркония",
+      en: "Metal-ceramic and zirconia crowns",
     },
     shortDesc: {
       uz: "Ko'p yemirilgan yoki yo'q tishlarni toj va ko'priklar bilan tiklash. Tish minimal charxlanadi, toj milkka zich o'tiradi.",
@@ -347,11 +327,11 @@ export const SERVICES = [
       en: "A crown protects a badly damaged tooth from breaking, and a bridge fills the gap of a missing tooth. The tooth is reduced as little as possible, and you wear a temporary crown while the permanent one is made. The crown fits snugly without pressing on the gum, so the gum doesn't darken or get inflamed. We choose metal-ceramic or zirconia together after the exam.",
     },
     duration: { uz: "2–3 tashrif (vaqtinchalik toj bilan)", ru: "2–3 визита (с временной коронкой)", en: "2–3 visits (with temporaries)" },
-    anesthesia: { uz: "Komfort anesteziya", ru: "Местная анестезия", en: "Local comfort numbing" },
+    anesthesia: { uz: "Mahalliy anesteziya", ru: "Местная анестезия", en: "Local anaesthetic" },
     warrantyNote: { uz: "Vaqtinchalik toj bilan himoya", ru: "Временная коронка на период работы", en: "Temporary crown in the meantime" },
     protocols: [
       {
-        title: { uz: "1. Tishni mustahkamlash", ru: "1. Укрепление зуба", en: "1. Strengthening the tooth" },
+        title: { uz: "Tishni mustahkamlash", ru: "Укрепление зуба", en: "Strengthening the tooth" },
         desc: {
           uz: "Tish juda yemirilgan bo'lsa, avval ichiga shtift qo'yilib, toj uchun mustahkam asos tiklanadi.",
           ru: "Если зуб сильно разрушен, сначала ставим штифт и восстанавливаем прочную основу под коронку.",
@@ -359,7 +339,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "2. Charxlash va vaqtinchalik toj", ru: "2. Обточка и временная коронка", en: "2. Preparation and temporary crown" },
+        title: { uz: "Charxlash va vaqtinchalik toj", ru: "Обточка и временная коронка", en: "Preparation and temporary crown" },
         desc: {
           uz: "Tish faqat kerakli darajada charxlanadi va o'lcham olinadi. Doimiy toj tayyor bo'lguncha vaqtinchalik toj qo'yiladi — tabassumingiz ochiq qolmaydi.",
           ru: "Зуб обтачивается ровно настолько, насколько нужно, и снимаются слепки. Пока делается постоянная коронка, ставим временную — улыбка не остаётся с пробелом.",
@@ -367,7 +347,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "3. Doimiy tojni o'rnatish", ru: "3. Постоянная коронка", en: "3. Fitting the permanent crown" },
+        title: { uz: "Doimiy tojni o'rnatish", ru: "Постоянная коронка", en: "Fitting the permanent crown" },
         desc: {
           uz: "Toj rang va tishlash bo'yicha tekshirilib, milkka zich o'tqaziladi — toj ostiga ovqat va mikrob kirmaydi.",
           ru: "Коронку проверяем по цвету и прикусу и плотно фиксируем у десны — под неё не попадают еда и микробы.",
@@ -406,15 +386,11 @@ export const SERVICES = [
     category: "aesthetics",
     schemaProcedureType: "NoninvasiveProcedure",
     imageKey: "veneers",
-    posterKeys: ["veneers", "smileTransformation", "warrantyContract"],
-    iconName: "veneers",
-    badge: { uz: "Minimal charxlash", ru: "Минимальная обточка", en: "Minimal prep" },
-    stickerLabel: "Vinir",
     shortTitle: { uz: "Vinir", ru: "Виниры", en: "Veneers" },
     title: {
-      uz: "Estetik vinirlar",
-      ru: "Керамические виниры",
-      en: "Porcelain Veneers",
+      uz: "Vinirlar",
+      ru: "Виниры",
+      en: "Veneers",
     },
     shortDesc: {
       uz: "Old tishlarning shakli va rangini yupqa vinirlar bilan chiroyli qilish. Faqat emalning yuza qismi minimal charxlanadi.",
@@ -427,11 +403,11 @@ export const SERVICES = [
       en: "A veneer is a thin ceramic shell bonded to the front of a tooth. It fixes the colour, shape and gaps of front teeth. Only a very thin outer layer is removed, and the healthy part of the tooth is kept. We choose the shape and shade together in advance to suit your face.",
     },
     duration: { uz: "2–3 tashrif", ru: "2–3 визита", en: "2–3 visits" },
-    anesthesia: { uz: "Yengil mahalliy anesteziya", ru: "Лёгкая анестезия", en: "Gentle numbing" },
+    anesthesia: { uz: "Yengil mahalliy anesteziya", ru: "Лёгкая местная анестезия", en: "Light local anaesthetic" },
     warrantyNote: { uz: "Tish minimal charxlanadi", ru: "Минимальная обточка", en: "Minimal tooth reduction" },
     protocols: [
       {
-        title: { uz: "1. Tabassumni rejalashtirish", ru: "1. Планирование улыбки", en: "1. Planning your smile" },
+        title: { uz: "Tabassumni rejalashtirish", ru: "Планирование улыбки", en: "Planning your smile" },
         desc: {
           uz: "Rasm va o'lchamlar asosida yuzingiz va lab chizig'ingizga mos shakl hamda rang tanlanadi.",
           ru: "По фото и замерам подбираем форму и цвет под черты лица и линию губ.",
@@ -439,7 +415,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "2. Tishni tayyorlash", ru: "2. Подготовка зубов", en: "2. Preparing the teeth" },
+        title: { uz: "Tishni tayyorlash", ru: "Подготовка зубов", en: "Preparing the teeth" },
         desc: {
           uz: "Tishning faqat yuza qatlami juda oz charxlanadi. Vinirlar tayyor bo'lguncha vaqtinchalik qoplama qo'yiladi.",
           ru: "Обтачивается только тонкий поверхностный слой. Пока изготавливаются виниры, ставим временные накладки.",
@@ -447,7 +423,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "3. Vinirlarni yopishtirish", ru: "3. Фиксация виниров", en: "3. Bonding the veneers" },
+        title: { uz: "Vinirlarni yopishtirish", ru: "Фиксация виниров", en: "Bonding the veneers" },
         desc: {
           uz: "Vinirlar mustahkam yopishtiriladi, so'ng tishlash va ko'rinish birga tekshiriladi.",
           ru: "Виниры надёжно фиксируются, затем вместе проверяем прикус и внешний вид.",
@@ -478,15 +454,11 @@ export const SERVICES = [
     category: "aesthetics",
     schemaProcedureType: "NoninvasiveProcedure",
     imageKey: "whitening",
-    posterKeys: ["hygieneAirflow", "sterile"],
-    iconName: "whitening",
-    badge: { uz: "Emalni asrab", ru: "Бережно к эмали", en: "Enamel-safe" },
-    stickerLabel: "Oqartirish",
     shortTitle: { uz: "Oqartirish", ru: "Отбеливание", en: "Whitening" },
     title: {
       uz: "Tish oqartirish",
       ru: "Отбеливание зубов",
-      en: "Teeth Whitening",
+      en: "Teeth whitening",
     },
     shortDesc: {
       uz: "Tishlarni bir necha tonga oqartirish. Avval chistka qilinadi, milk himoyalanadi, keyin emal mustahkamlanadi.",
@@ -499,11 +471,11 @@ export const SERVICES = [
       en: "Before whitening, the doctor checks your teeth and gums: whitening isn't done over untreated decay or inflamed gums. First a cleaning, then the gums are protected with a special gel and the clinical whitening gel is applied. Finally, a strengthening coat goes on the enamel to reduce sensitivity.",
     },
     duration: { uz: "45–60 daq", ru: "45–60 мин", en: "45–60 min" },
-    anesthesia: { uz: "Talab etilmaydi (milk himoyasi bilan)", ru: "Не требуется", en: "None required" },
+    anesthesia: { uz: "Kerak emas, milk gel bilan himoyalanadi", ru: "Не требуется, дёсны защищает гель", en: "Not needed, the gums are protected with gel" },
     warrantyNote: { uz: "Rang oldin va keyin taqqoslanadi", ru: "Цвет сравниваем до и после", en: "Shade compared before and after" },
     protocols: [
       {
-        title: { uz: "1. Ko'rik va chistka", ru: "1. Осмотр и чистка", en: "1. Exam and cleaning" },
+        title: { uz: "Ko'rik va chistka", ru: "Осмотр и чистка", en: "Exam and cleaning" },
         desc: {
           uz: "Tosh va qahva-choy dog'lari olinadi, tishlarning boshlang'ich rangi rang shkalasida qayd etiladi.",
           ru: "Убираем камень и налёт от кофе и чая, фиксируем исходный цвет зубов по шкале.",
@@ -511,7 +483,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "2. Milkni himoyalash va oqartirish", ru: "2. Защита дёсен и отбеливание", en: "2. Gum protection and whitening" },
+        title: { uz: "Milkni himoyalash va oqartirish", ru: "Защита дёсен и отбеливание", en: "Gum protection and whitening" },
         desc: {
           uz: "Milk himoya qatlami bilan yopiladi, keyin oqartiruvchi gel shifokor nazoratida qo'llaniladi.",
           ru: "Дёсны закрываются защитным слоем, затем под контролем врача наносится отбеливающий гель.",
@@ -519,7 +491,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "3. Emalni mustahkamlash va maslahat", ru: "3. Укрепление эмали и рекомендации", en: "3. Enamel care and advice" },
+        title: { uz: "Emalni mustahkamlash va maslahat", ru: "Укрепление эмали и рекомендации", en: "Enamel care and advice" },
         desc: {
           uz: "Sezuvchanlikni kamaytiruvchi vosita surtiladi. Keyingi 48 soat nimani yemaslik kerakligi aytiladi.",
           ru: "Наносим средство от чувствительности и рассказываем, чего не есть ближайшие 48 часов.",
@@ -558,15 +530,11 @@ export const SERVICES = [
     category: "aesthetics",
     schemaProcedureType: "NoninvasiveProcedure",
     imageKey: "cleaning",
-    posterKeys: ["hygieneProbing", "hygieneAirflow", "consultation"],
-    iconName: "hygiene",
-    badge: { uz: "AirFlow chistka", ru: "Чистка AirFlow", en: "AirFlow cleaning" },
-    stickerLabel: "Chistka",
     shortTitle: { uz: "Chistka", ru: "Чистка", en: "Cleaning" },
     title: {
-      uz: "Professional chistka va AirFlow gigiyena",
-      ru: "Профессиональная чистка AirFlow",
-      en: "Professional Hygiene & AirFlow",
+      uz: "Professional chistka (AirFlow)",
+      ru: "Профессиональная чистка (AirFlow)",
+      en: "Professional cleaning (AirFlow)",
     },
     shortDesc: {
       uz: "Tish toshi va karashni olib tashlash, AirFlow va silliqlash. Milk qonashi kamayadi, nafas toza bo'ladi. Har 6 oyda tavsiya etiladi.",
@@ -574,16 +542,16 @@ export const SERVICES = [
       en: "Removing tartar and stains, AirFlow and polishing. Less gum bleeding, fresher breath. Recommended every 6 months.",
     },
     overview: {
-      uz: "Professional chistka tish cho'tkasi yetib bormaydigan tosh va karashni olib tashlaydi. Avval milk holati tekshiriladi, keyin tosh ultratovush bilan, dog'lar AirFlow bilan olinadi va tishlar silliqlanadi. Oxirida maxsus bo'yoq bilan tishlar toza qolganini ko'rsatib beramiz. Milk qonashi kamayadi, og'izdan hid yo'qoladi.",
-      ru: "Профессиональная чистка убирает камень и налёт там, куда не достаёт щётка. Сначала проверяем дёсны, затем снимаем камень ультразвуком, налёт — аппаратом AirFlow, и полируем зубы. В конце показываем индикатором, что зубы чистые. Дёсны меньше кровоточат, неприятный запах уходит.",
-      en: "A professional cleaning removes tartar and plaque where your toothbrush can't reach. First we check your gums, then remove tartar with ultrasound and stains with AirFlow, and polish the teeth. At the end, a plaque dye shows you the teeth are clean. Gums bleed less and bad breath goes away.",
+      uz: "Professional chistka tish cho'tkasi yetib bormaydigan tosh va karashni olib tashlaydi. Avval milk holati tekshiriladi, keyin tosh ultratovush bilan, dog'lar AirFlow bilan olinadi va tishlar silliqlanadi. Oxirida maxsus bo'yoq bilan tishlar toza qolganini ko'rsatib beramiz. Milk qonashi va og'iz hidi kamayadi.",
+      ru: "Профессиональная чистка убирает камень и налёт там, куда не достаёт щётка. Сначала проверяем дёсны, затем снимаем камень ультразвуком, налёт — аппаратом AirFlow, и полируем зубы. В конце показываем индикатором, что зубы чистые. Дёсны меньше кровоточат, неприятный запах ослабевает.",
+      en: "A professional cleaning removes tartar and plaque where your toothbrush can't reach. First we check your gums, then remove tartar with ultrasound and stains with AirFlow, and polish the teeth. At the end, a plaque dye shows you the teeth are clean. Gums bleed less and breath gets fresher.",
     },
     duration: { uz: "40–50 daq", ru: "40–50 мин", en: "40–50 min" },
-    anesthesia: { uz: "Yumshoq / og'riqsiz (zaruratda applikatsion gel)", ru: "Безболезненно (при чувствительности — гель)", en: "Comfort-first (numbing gel if needed)" },
+    anesthesia: { uz: "Tishlar sezgir bo'lsa, og'riqsizlantiruvchi gel", ru: "Обезболивающий гель, если зубы чувствительные", en: "Numbing gel if your teeth are sensitive" },
     warrantyNote: { uz: "Natijani bo'yoq bilan ko'rsatamiz", ru: "Результат показываем индикатором", en: "Result shown with plaque dye" },
     protocols: [
       {
-        title: { uz: "1. Milkni tekshirish", ru: "1. Проверка дёсен", en: "1. Gum check" },
+        title: { uz: "Milkni tekshirish", ru: "Проверка дёсен", en: "Gum check" },
         desc: {
           uz: "Har bir tish atrofida milk tekshiriladi, karash maxsus bo'yoq bilan ko'rsatiladi — qayerni yaxshiroq tozalash kerakligini ko'rasiz.",
           ru: "Проверяем десну вокруг каждого зуба и окрашиваем налёт — вы видите, где чистить тщательнее.",
@@ -591,7 +559,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "2. Tosh va dog'larni olib tashlash", ru: "2. Удаление камня и налёта", en: "2. Removing tartar and stains" },
+        title: { uz: "Tosh va dog'larni olib tashlash", ru: "Удаление камня и налёта", en: "Removing tartar and stains" },
         desc: {
           uz: "Ultratovush toshni olib tashlaydi, AirFlow esa qahva, choy va tamaki dog'larini emalni tirnamasdan yuvadi.",
           ru: "Ультразвук снимает камень, а AirFlow смывает налёт от кофе, чая и табака, не царапая эмаль.",
@@ -599,7 +567,7 @@ export const SERVICES = [
         },
       },
       {
-        title: { uz: "3. Tekshirish va silliqlash", ru: "3. Проверка и полировка", en: "3. Check and polish" },
+        title: { uz: "Tekshirish va silliqlash", ru: "Проверка и полировка", en: "Check and polish" },
         desc: {
           uz: "Tishlar yana bo'yoq bilan tekshiriladi va silliqlanadi — silliq yuzaga yangi karash qiyin yopishadi.",
           ru: "Ещё раз проверяем индикатором и полируем — к гладкой поверхности новый налёт прилипает хуже.",

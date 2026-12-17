@@ -17,9 +17,9 @@ export const CLINIC = {
     en: "Accurate diagnosis — half the cure",
   },
   subTagline: {
-    uz: "Toshkentda o'qigan va ishlagan shifokorlar, jamoada ayol shifokor ham bor. Rasmiy shartnoma va har bosqichda nazorat. Implant, breket, vinir, davolash va chistka — tunu-kun 24/7.",
-    ru: "Врачи, учившиеся и работавшие в Ташкенте, в команде есть и женщина-врач. Официальный договор и контроль на каждом этапе. Импланты, брекеты, виниры, лечение и чистка — 24/7.",
-    en: "Doctors trained and experienced in Tashkent, including a female dentist. An official contract and checks at every step. Implants, braces, veneers, fillings and cleaning, open 24/7.",
+    uz: "Jizzaxdagi tunu-kun ishlaydigan stomatologiya klinikasi. Implant, breket, vinir, tish davolash va chistka. Narx davolashdan oldin shartnomaga yoziladi, jamoada ayol shifokor ham bor.",
+    ru: "Круглосуточная стоматология в Джизаке. Импланты, брекеты, виниры, лечение зубов и чистка. Цену записываем в договор до начала лечения, в команде есть женщина-врач.",
+    en: "A 24-hour dental clinic in Jizzakh. Implants, braces, veneers, dental treatment and cleaning. The price goes into a contract before treatment starts, and the team includes a female dentist.",
   },
   phones: [
     {
@@ -63,9 +63,9 @@ export const CLINIC = {
     en: "85 Gavhar Street, Tashlak MFY, Jizzakh, Uzbekistan",
   },
   landmarks: {
-    uz: "Mo'ljal: Markaziy apteka va Teri-tanosil kasalliklar shifoxonasi yonida (Toshloq MFY, Gavhar ko'chasi, 85-uy).",
-    ru: "Ориентир: рядом с Центральной аптекой и кожно-венерологическим диспансером (махалля Ташлак, ул. Гавхар, 85).",
-    en: "Landmarks: Next to the Central Pharmacy (Markaziy Apteka) and Dermatovenereological Hospital (85 Gavhar St, Tashlak MFY).",
+    uz: "Markaziy apteka va Teri-tanosil kasalliklari shifoxonasi yonida",
+    ru: "Рядом с Центральной аптекой и кожно-венерологическим диспансером",
+    en: "Next to the Central Pharmacy and the dermatology hospital",
   },
   areaServed: [
     "Jizzax shahri",
@@ -83,7 +83,7 @@ export const CLINIC = {
     "Arnasoy tumani",
     "Yangiobod tumani",
   ],
-  /** Where patients travel from: shown on the site and emitted as schema.org areaServed. */
+  /** Where patients travel from: emitted as schema.org areaServed, not shown on the pages. */
   regionsServed: [
     { uz: "Toshkent", ru: "Ташкент", en: "Tashkent", type: "City" },
     { uz: "Samarqand", ru: "Самарканд", en: "Samarkand", type: "City" },
@@ -104,12 +104,8 @@ export const CLINIC = {
     en: "Jizzakh",
   },
   hours: {
-    badge: { uz: "24/7 Tunu-kun ochiq", ru: "Открыто 24/7", en: "Open 24/7" },
-    schedule: {
-      uz: "Dushanba – Yakshanba: 24 soat (tunu-kun qabul)",
-      ru: "Понедельник – Воскресенье: Круглосуточно (24/7)",
-      en: "Monday – Sunday: Open 24 Hours (24/7)",
-    },
+    badge: { uz: "Tunu-kun ochiq", ru: "Открыто круглосуточно", en: "Open 24 hours" },
+    schedule: { uz: "Har kuni, 24 soat", ru: "Ежедневно, круглосуточно", en: "Every day, 24 hours" },
   },
   geo: {
     lat: 40.129108,
@@ -150,7 +146,6 @@ export const CLINIC = {
   },
   technologies: [
     {
-      badge: "Raqamli rentgen",
       name: {
         uz: "Raqamli rentgen (vizograf)",
         ru: "Цифровой рентген (визиограф)",
@@ -163,7 +158,6 @@ export const CLINIC = {
       },
     },
     {
-      badge: "Ortodontiya",
       name: {
         uz: "Breketdan oldin raqamli tahlil",
         ru: "Цифровой расчёт перед брекетами",
@@ -176,7 +170,6 @@ export const CLINIC = {
       },
     },
     {
-      badge: "Kanal davolash",
       name: {
         uz: "Kofferdam bilan kanal davolash",
         ru: "Лечение каналов под коффердамом",
@@ -189,7 +182,6 @@ export const CLINIC = {
       },
     },
     {
-      badge: "2.5x / 3.5x",
       name: {
         uz: "Lupa va karies indikatori",
         ru: "Бинокуляры и кариес-индикатор",
@@ -202,7 +194,6 @@ export const CLINIC = {
       },
     },
     {
-      badge: "Gigiyena",
       name: {
         uz: "Milk tekshiruvi va AirFlow chistka",
         ru: "Проверка дёсен и чистка AirFlow",
@@ -215,7 +206,6 @@ export const CLINIC = {
       },
     },
     {
-      badge: "Shartnoma",
       name: {
         uz: "Elektron karta va shartnoma",
         ru: "Электронная карта и договор",

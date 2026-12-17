@@ -29,20 +29,10 @@ export const A11Y_LABELS = {
     ru: "Выбор языка",
     en: "Language selector",
   },
-  scrollTop: {
-    uz: "Yuqoriga qaytish",
-    ru: "Наверх",
-    en: "Back to top",
-  },
   breadcrumb: {
     uz: "Sahifa yo'li",
     ru: "Навигационная цепочка",
     en: "Breadcrumb navigation",
-  },
-  trustHighlights: {
-    uz: "Klinika kafolatlari va standartlari",
-    ru: "Стандарты и гарантии клиники",
-    en: "Clinical standards and patient guarantees",
   },
   footerQuickNav: {
     uz: "Foydali bo'limlar",
@@ -63,15 +53,5 @@ export const A11Y_LABELS = {
     uz: "Galereya bo'limlari",
     ru: "Разделы галереи",
     en: "Gallery views",
-  },
-  feedbackRatingGroup: {
-    uz: "Qabulni baholash yulduzlari",
-    ru: "Оценка приёма от 1 до 5 звёзд",
-    en: "Visit rating from 1 to 5 stars",
-  },
-  feedbackInput: {
-    uz: "Klinika haqida fikringiz yoki taklifingiz",
-    ru: "Ваш отзыв или пожелание клинике",
-    en: "Your clinic feedback or suggestion",
   },
 };

@@ -21,36 +21,36 @@ export const BOOKING_SERVICES = [
     id: "breketlar",
     durationMin: 60,
     title: {
-      uz: "Breketlar va elaynerlar",
+      uz: "Breket va elaynerlar",
       ru: "Брекеты и элайнеры",
-      en: "Braces & aligners",
+      en: "Braces and aligners",
     },
   },
   {
     id: "tish-davolash",
     durationMin: 60,
     title: {
-      uz: "Tish davolash (karies, kanal)",
+      uz: "Tish va kanal davolash",
       ru: "Лечение зубов (кариес, каналы)",
-      en: "Fillings & root canals",
+      en: "Fillings and root canal treatment",
     },
   },
   {
     id: "restavratsiya-plomba",
     durationMin: 60,
     title: {
-      uz: "Restavratsiya va estetik plomba",
-      ru: "Реставрация и эстетическая пломба",
-      en: "Restorations & aesthetic fillings",
+      uz: "Plomba va restavratsiya",
+      ru: "Пломбы и реставрация",
+      en: "Tooth restoration",
     },
   },
   {
     id: "metalkeramika-sirkon",
     durationMin: 45,
     title: {
-      uz: "Sirkon va metalkeramika tojlar",
-      ru: "Циркониевые и металлокерамические коронки",
-      en: "Zirconia & metal-ceramic crowns",
+      uz: "Metalkeramika va sirkon tojlar",
+      ru: "Коронки из металлокерамики и циркония",
+      en: "Metal-ceramic and zirconia crowns",
     },
   },
   {

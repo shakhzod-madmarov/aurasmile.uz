@@ -11,12 +11,10 @@
     "verify:seo": "node scripts/validate-jsonld.mjs"
   },
   "dependencies": {
-    "canvas-confetti": "^1.9.3",
     "qrcode": "^1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-router-dom": "^7.5.0",
-    "react-toastify": "^11.0.5"
+    "react-router-dom": "^7.5.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",

@@ -1,58 +1,42 @@
 import { useEffect, useState } from "react";
 import { CLINIC } from "../constants/clinic";
+import { UI_COPY } from "../constants/nav";
 import { useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
-import { PhoneIcon, TelegramIcon } from "./MedicalIcons";
+import { PhoneIcon } from "./MedicalIcons";
 
+/** Call and book buttons that stay at the bottom of the screen on phones. */
 export const FloatingActionHub = () => {
   const { t } = useLanguage();
   const { openBooking } = useBooking();
   const [visible, setVisible] = useState(false);
 
+  // Out of the way at the top of the page and while the booking form is on screen.
   useEffect(() => {
-    const onScroll = () => {
-      setVisible(window.scrollY > 320);
+    const update = () => {
+      const form = document.getElementById("uchrashuv-vaqti")?.getBoundingClientRect();
+      const formOnScreen = Boolean(form) && form.top < window.innerHeight && form.bottom > 0;
+      setVisible(window.scrollY > 320 && !formOnScreen);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   return (
     <div
       role="region"
-      aria-label={t({ uz: "Tezkor aloqa", ru: "Быстрая связь", en: "Quick actions" })}
-      className={`fixed bottom-4 right-4 z-30 flex items-center gap-1.5 rounded-full border border-[#478D8B]/25 bg-white/95 p-1.5 shadow-card backdrop-blur-md transition-all duration-300 sm:bottom-5 sm:right-5 ${
-        visible
-          ? "translate-y-0 opacity-100"
-          : "pointer-events-none translate-y-4 opacity-0"
+      aria-label={t({ uz: "Tezkor aloqa", ru: "Быстрая связь", en: "Quick contact" })}
+      className={`fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-brand-teal/20 bg-white px-4 py-2.5 transition-transform sm:hidden ${
+        visible ? "" : "invisible translate-y-full"
       }`}
     >
-      <a
-        href={CLINIC.phones[0].href}
-        aria-label={CLINIC.phones[0].display}
-        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F1F9F8] px-3 text-xs font-semibold text-[#244E4D] transition-colors hover:bg-[#DDF0EF]"
-      >
-        <PhoneIcon className="h-3.5 w-3.5 text-[#478D8B]" />
-        <span className="hidden sm:inline">24/7</span>
+      <a href={CLINIC.phones[0].href} className="btn-aura-secondary !px-3">
+        <PhoneIcon className="h-4 w-4" />
+        <span>{t({ uz: "Qo'ng'iroq", ru: "Позвонить", en: "Call" })}</span>
       </a>
-
-      <a
-        href={CLINIC.social.telegram}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Telegram @Jizzaxstoma"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-skySoft text-brand-ink transition-colors hover:bg-brand-sky"
-      >
-        <TelegramIcon className="h-4 w-4" />
-      </a>
-
-      <button
-        type="button"
-        onClick={() => openBooking({ source: "floating" })}
-        className="btn-aura-primary h-9 px-4 py-0 text-xs shadow-sm"
-      >
-        {t({ uz: "Qabul", ru: "Запись", en: "Book" })}
+      <button type="button" onClick={() => openBooking({ source: "floating" })} className="btn-aura-primary !px-3">
+        {t(UI_COPY.nav.bookBtn)}
       </button>
     </div>
   );

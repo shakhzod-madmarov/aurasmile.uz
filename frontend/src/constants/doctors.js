@@ -182,20 +182,10 @@ export const DOCTOR_BY_ID = Object.fromEntries(DOCTORS.map((d) => [d.id, d]));
 export const getDoctorsForService = (slug) => DOCTORS.filter((d) => d.services.includes(slug));
 
 export const DOCTOR_UI = {
-  experience: (years) => ({
-    uz: `${years}+ yil tajriba`,
-    ru: `Опыт ${years}+ лет`,
-    en: `${years}+ years' experience`,
-  }),
-  bookWith: { uz: "Shu shifokorga yozilish", ru: "Записаться к врачу", en: "Book with this doctor" },
-  bookShort: { uz: "Yozilish", ru: "Записаться", en: "Book" },
+  experienceLabel: { uz: "Tajribasi", ru: "Опыт", en: "Experience" },
+  experience: (years) => ({ uz: `${years} yildan ortiq`, ru: `Более ${years} лет`, en: `Over ${years} years` }),
+  educationLabel: { uz: "Ta'limi", ru: "Образование", en: "Education" },
+  services: { uz: "Xizmatlari", ru: "Услуги", en: "Treatments" },
+  book: { uz: "Qabuliga yozilish", ru: "Записаться к врачу", en: "Book a visit" },
   femaleBadge: { uz: "Ayol shifokor", ru: "Женщина-врач", en: "Female dentist" },
-  certificates: (n) => ({ uz: `${n} ta sertifikat`, ru: `Сертификаты: ${n}`, en: `${n} certificates` }),
-  services: { uz: "Xizmatlari", ru: "Услуги", en: "Services" },
-  anyDoctor: {
-    uz: "Farqi yo'q — klinika tanlab beradi",
-    ru: "Любой врач — подберёт клиника",
-    en: "No preference — the clinic will choose",
-  },
-  doctorField: { uz: "Shifokor (ixtiyoriy)", ru: "Врач (необязательно)", en: "Doctor (optional)" },
 };

@@ -1,14 +1,11 @@
 import { useId } from "react";
-import { ASSETS } from "../assets/assets";
-import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { ClinicTourShowcase } from "../components/ClinicTourShowcase";
 import { DoctorsSection } from "../components/DoctorsSection";
 import { InlineBookingSection } from "../components/InlineBookingSection";
-import { ShieldCheckIcon } from "../components/MedicalIcons";
+import { PageHeader } from "../components/PageHeader";
 import { Seo } from "../components/Seo";
-import { WhyAuraSmileSection } from "../components/WhyAuraSmileSection";
-import { CATALOG_POSTER_BY_KEY } from "../constants/catalogPosters";
 import { CLINIC } from "../constants/clinic";
+import { CLINIC_PHOTOS } from "../constants/clinicPhotos";
 import { navLabel } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
 import { useLanguage } from "../context/LanguageContext";
@@ -17,8 +14,9 @@ import { buildDentistSchemaGraph } from "../utils/structuredData";
 export const About = () => {
   const { lang, t } = useLanguage();
   const meta = getSeoMeta("/biz-haqimizda", lang);
-  const heroHeadingId = useId();
-  const stackHeadingId = useId();
+  const standardsHeadingId = useId();
+  const equipmentHeadingId = useId();
+  const team = CLINIC_PHOTOS.team;
 
   const breadcrumbs = [
     { name: t(navLabel("/")), path: "/" },
@@ -33,8 +31,6 @@ export const About = () => {
     breadcrumbs,
   });
 
-  const missionPosterTitle = t(CATALOG_POSTER_BY_KEY.mission.title);
-
   return (
     <>
       <Seo
@@ -46,106 +42,66 @@ export const About = () => {
         jsonLd={jsonLd}
       />
 
-      <section aria-labelledby={heroHeadingId} className="aura-mesh-bg border-b border-[#478D8B]/15 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <BreadcrumbNav items={breadcrumbs} />
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="min-w-0 space-y-6 lg:col-span-7">
-              <span className="aura-pill-teal">{t(CLINIC.hours.badge)}</span>
-              <h1 id={heroHeadingId} className="font-display text-3xl font-extrabold text-brand-ink sm:text-5xl">
-                {t({
-                  uz: "Bizning maqsadimiz —",
-                  ru: "Наша цель —",
-                  en: "Our goal:",
-                })}{" "}
-                <span className="font-highlight">
-                  {t({
-                    uz: "sababini topib, uzoqqa davolash",
-                    ru: "найти причину и вылечить надолго",
-                    en: "find the cause and fix it for good",
-                  })}
-                </span>
-              </h1>
-              <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
-                {t({
-                  uz: "Aura Smile — Jizzax shahri, Gavhar ko'chasi 85-uydagi stomatologiya klinikasi. Biz og'riqni vaqtincha bosish emas, uning sababini topib, uzoq muddatga davolashni maqsad qilganmiz. Shuning uchun avval rentgen va ko'rik, keyin aniq reja va narx, so'ng shartnoma asosida davolash.",
-                  ru: "Aura Smile — стоматология в Джизаке на улице Гавхар, 85. Наша цель — не заглушить боль, а найти её причину и вылечить надолго. Поэтому сначала снимок и осмотр, затем понятный план и цена, и только потом лечение по договору.",
-                  en: "Aura Smile is a dental clinic at 85 Gavhar Street, Jizzakh. Our goal is not to mask pain but to find its cause and fix it for the long term. So first an X-ray and exam, then a clear plan and price, and only then treatment under a contract.",
-                })}
-              </p>
+      <PageHeader
+        breadcrumbs={breadcrumbs}
+        title={t({ uz: "Aura Smile klinikasi haqida", ru: "О клинике Aura Smile", en: "About Aura Smile" })}
+        lead={t({
+          uz: "Jizzax shahri, Gavhar ko'chasi 85-uydagi stomatologiya klinikasi. Og'riqni vaqtincha bosmaymiz, uning sababini topib davolaymiz.",
+          ru: "Стоматологическая клиника в Джизаке, улица Гавхар, 85. Мы не заглушаем боль на время, а находим причину и лечим её.",
+          en: "A dental clinic at 85 Gavhar Street, Jizzakh. We don't just numb the pain. We find the cause and treat it.",
+        })}
+      />
 
-              <ul className="space-y-3 pt-2">
-                {(CLINIC.features[lang] || CLINIC.features.uz).map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm font-semibold text-brand-ink">
-                    <ShieldCheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#478D8B]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="min-w-0 lg:col-span-5">
-              <figure className="aura-photo-frame m-0 bg-white">
-                <img
-                  src={ASSETS.posters.mission}
-                  alt={missionPosterTitle}
-                  decoding="async"
-                  className="mx-auto max-h-[520px] max-w-full w-auto rounded-xl object-contain"
-                />
-                <figcaption className="sr-only">{missionPosterTitle}</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <WhyAuraSmileSection />
-
-      <DoctorsSection showAllLink compact />
-
-      <section aria-labelledby={stackHeadingId} className="border-t border-[#478D8B]/15 bg-surface-warm py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="aura-pill-teal">
-              {t({ uz: "Uskunalar", ru: "Оборудование", en: "Equipment" })}
-            </span>
-            <h2 id={stackHeadingId} className="mt-4 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
-              {t({
-                uz: "Bu uskunalar",
-                ru: "Что это оборудование",
-                en: "What this equipment",
-              })}{" "}
-              <span className="font-highlight-teal">
-                {t({
-                  uz: "siz uchun nimani anglatadi",
-                  ru: "даёт лично вам",
-                  en: "means for you",
-                })}
-              </span>
+      <section aria-labelledby={standardsHeadingId} className="bg-white py-14 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <img
+            src={team.src}
+            srcSet={team.srcSet}
+            sizes="(min-width: 1024px) 580px, 100vw"
+            width={team.width}
+            height={team.height}
+            alt={t({
+              uz: "Aura Smile Jizzax stomatologiya klinikasi shifokorlari",
+              ru: "Врачи стоматологии Aura Smile в Джизаке",
+              en: "The Aura Smile dental team in Jizzakh",
+            })}
+            decoding="async"
+            className="w-full rounded-2xl object-cover"
+          />
+          <div>
+            <h2 id={standardsHeadingId} className="section-title">
+              {t({ uz: "Biz qanday ishlaymiz", ru: "Как мы работаем", en: "How we work" })}
             </h2>
+            <ul className="mt-5 list-disc space-y-3 pl-5 text-base leading-relaxed text-brand-ink marker:text-brand-teal">
+              {(CLINIC.features[lang] || CLINIC.features.uz).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CLINIC.technologies.map((tech) => (
-              <article
-                key={tech.badge}
-                className="aura-card flex flex-col justify-between bg-white p-6"
-              >
-                <div>
-                  <span className="aura-pill-teal">{tech.badge}</span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-brand-ink">
-                    {t(tech.name)}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{t(tech.detail)}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
         </div>
       </section>
 
-      <ClinicTourShowcase />
+      <DoctorsSection compact />
+
+      <section aria-labelledby={equipmentHeadingId} className="bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id={equipmentHeadingId} className="section-title">
+            {t({ uz: "Uskunalar va usullar", ru: "Оборудование и методы", en: "Equipment and methods" })}
+          </h2>
+          <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {CLINIC.technologies.map((tech) => (
+              <div key={tech.name.en}>
+                <dt className="font-display text-lg font-bold text-brand-ink">{t(tech.name)}</dt>
+                <dd className="mt-1.5 text-base leading-relaxed text-ink-muted">{t(tech.detail)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <div className="border-t border-brand-teal/15">
+        <ClinicTourShowcase />
+      </div>
       <InlineBookingSection />
     </>
   );

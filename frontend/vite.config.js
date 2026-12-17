@@ -25,9 +25,6 @@ export default defineConfig(({ isSsrBuild }) => ({
                   ) {
                     return "vendor-react";
                   }
-                  if (id.includes("react-toastify") || id.includes("canvas-confetti")) {
-                    return "vendor-ui";
-                  }
                 }
                 return undefined;
               },

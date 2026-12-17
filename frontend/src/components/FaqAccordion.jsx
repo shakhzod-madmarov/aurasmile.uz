@@ -10,27 +10,19 @@ export const FaqAccordion = ({ items = CLINIC_FAQS, title }) => {
   const headingId = `${baseId}-heading`;
 
   return (
-    <section aria-labelledby={headingId} className="border-t border-[#478D8B]/15 bg-white py-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 text-center">
-          <span className="aura-pill-teal">FAQ</span>
-          <h2 id={headingId} className="mt-4 font-display text-3xl font-bold text-brand-ink sm:text-4xl">
-            {title ||
-              t({
-                uz: "Ko'p beriladigan savollar",
-                ru: "Частые вопросы пациентов",
-                en: "Frequently Asked Questions",
-              })}
-          </h2>
-        </div>
+    <section aria-labelledby={headingId} className="bg-surface-mist py-14 sm:py-20">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 id={headingId} className="section-title">
+          {title || t({ uz: "Ko'p beriladigan savollar", ru: "Частые вопросы", en: "Frequently asked questions" })}
+        </h2>
 
-        <div className="divide-y divide-[#478D8B]/15 border-y border-[#478D8B]/15">
+        <div className="aura-card mt-6 divide-y divide-brand-teal/15 px-5 sm:px-6">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `${baseId}-panel-${idx}`;
             const buttonId = `${baseId}-btn-${idx}`;
             return (
-              <div key={item.id || idx} className="transition-colors hover:bg-[#F9FDFD]">
+              <div key={item.id || idx}>
                 <h3 className="m-0">
                   <button
                     id={buttonId}
@@ -38,28 +30,17 @@ export const FaqAccordion = ({ items = CLINIC_FAQS, title }) => {
                     aria-controls={panelId}
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                    className="flex w-full items-center justify-between gap-4 py-4 text-left hover:text-brand-tealDark"
                   >
-                    <span className="font-display text-sm font-bold text-brand-ink sm:text-base">
-                      {t(item.question)}
-                    </span>
+                    <span className="font-display text-base font-bold">{t(item.question)}</span>
                     <ChevronDownIcon
-                      className={`h-5 w-5 shrink-0 text-[#478D8B] transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-5 w-5 shrink-0 text-brand-teal transition-transform ${isOpen ? "rotate-180" : ""}`}
                     />
                   </button>
                 </h3>
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="pb-5 text-sm leading-relaxed text-ink-muted"
-                  >
-                    {t(item.answer)}
-                  </div>
-                )}
+                <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen}>
+                  <p className="pb-5 text-base leading-relaxed text-ink-muted">{t(item.answer)}</p>
+                </div>
               </div>
             );
           })}

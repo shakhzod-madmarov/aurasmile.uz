@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { FloatingActionHub } from "./components/FloatingActionHub";
 import { Footer } from "./components/Footer";
@@ -17,8 +17,6 @@ import { NotFound } from "./pages/NotFound";
 import { ServiceDetail } from "./pages/ServiceDetail";
 import { Services } from "./pages/Services";
 import { DEFAULT_LANG, LANGS } from "./utils/language";
-
-const LazyToaster = lazy(() => import("./components/LazyToaster"));
 
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
@@ -63,24 +61,12 @@ const renderLocalizedRoutes = () =>
 
 export function App() {
   const { t } = useLanguage();
-  const [toasterReady, setToasterReady] = useState(false);
-
-  // Defer toast container bundle cleanly until after initial browser idle frame.
-  useEffect(() => {
-    if (typeof window === "undefined") return undefined;
-    if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(() => setToasterReady(true), { timeout: 1500 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const timer = window.setTimeout(() => setToasterReady(true), 600);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   return (
     <BookingProvider>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-orangeDark focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-orangeAction focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
       >
         {t(A11Y_LABELS.skipToContent)}
       </a>
@@ -100,11 +86,6 @@ export function App() {
       </div>
 
       <FloatingActionHub />
-      {toasterReady && (
-        <Suspense fallback={null}>
-          <LazyToaster />
-        </Suspense>
-      )}
     </BookingProvider>
   );
 }

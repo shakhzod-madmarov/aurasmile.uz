@@ -14,6 +14,8 @@ export default [
         ...globals.node,
         fetch: "readonly",
         AbortController: "readonly",
+        AbortSignal: "readonly",
+        IntersectionObserver: "readonly",
         CustomEvent: "readonly",
         TextEncoder: "readonly",
         atob: "readonly",
@@ -36,7 +38,7 @@ export default [
         "warn",
         { allowConstantExport: true, allowExportNames: ["useBooking", "useLanguage"] },
       ],
-      "no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^[A-Z_]" }],
+      "no-unused-vars": ["warn", { argsIgnorePattern: "^[A-Z_]", varsIgnorePattern: "^[A-Z_]" }],
     },
   },
 ];

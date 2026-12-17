@@ -10,7 +10,7 @@
 
   body {
     font-family: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, sans-serif;
-    background-color: #fffcf4;
+    background-color: #ffffff;
     color: #231a12;
     line-height: 1.65;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -37,72 +37,34 @@
 }
 
 @layer components {
-  .font-highlight {
-    color: #c56816;
+  .page-title {
+    @apply font-display text-3xl font-bold leading-tight text-brand-ink sm:text-4xl lg:text-5xl;
   }
 
-  .font-editorial {
-    font-family: "Playfair Display", Georgia, serif;
-    font-style: italic;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+  .section-title {
+    @apply font-display text-2xl font-bold leading-tight text-brand-ink sm:text-3xl;
   }
 
-  .font-highlight-teal {
-    color: #377270;
+  .section-lead {
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-ink-muted;
   }
 
-  /* Primary warm terracotta CTA matching #E2852E (darkened cleanly for WCAG AA white text contrast) */
   .btn-aura-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C56816] to-[#E2852E] px-7 py-3.5 text-sm font-semibold text-white shadow-warm-glow transition-all duration-200 hover:from-[#A8540D] hover:to-[#C56816] hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-orangeAction px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-orangeDeep;
   }
 
-  /* Crisp secondary CTA providing clean figure-ground separation */
-  .btn-aura-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-orange/35 bg-white px-6 py-3.5 text-sm font-semibold text-brand-ink shadow-sm transition-all duration-200 hover:border-brand-gold hover:bg-surface-amber hover:-translate-y-0.5;
+  .btn-aura-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-brand-teal/40 bg-white px-6 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-tealDark hover:text-brand-tealDark;
   }
 
-  /* Fresh sterile sky/aqua CTA matching #ABE0F0 & clinic teal */
-  .btn-aura-sky {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#8BBFBD]/60 bg-[#EEF9F9] px-5 py-3 text-sm font-semibold text-[#244E4D] shadow-sm transition-all duration-200 hover:bg-[#DDF3F3];
+  /* A text-only action: no button shape, but still a full-size tap target. */
+  .link-action {
+    @apply inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-tealDark underline-offset-4 hover:underline;
   }
 
   .aura-card {
-    @apply rounded-2xl border border-[#478D8B]/15 bg-white shadow-card transition-all duration-300 hover:border-[#478D8B]/40 hover:shadow-card-hover;
+    @apply rounded-2xl border border-brand-teal/20 bg-white;
   }
-
-  .aura-photo-frame {
-    @apply overflow-hidden rounded-[1.5rem] border border-[#8BBFBD]/40 bg-gradient-to-br from-[#EEF9F9] via-white to-[#FFF8D8]/60 p-2 shadow-card;
-  }
-
-  .aura-photo-img {
-    @apply brightness-[1.015] contrast-[1.015] saturate-[1.02];
-  }
-
-  .aura-pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-brand-orange/30 bg-white/95 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orangeDeep shadow-sm;
-  }
-
-  .aura-pill-teal {
-    @apply inline-flex items-center gap-2 rounded-full border border-[#478D8B]/25 bg-[#F1F9F9] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#377270] shadow-sm;
-  }
-
-  .aura-pill-sky {
-    @apply inline-flex items-center gap-2 rounded-full border border-[#8BBFBD]/55 bg-brand-skySoft px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-ink;
-  }
-
-  .aura-swatch-bar {
-    background: linear-gradient(90deg, #478d8b 0%, #abe0f0 28%, #ffee91 54%, #f5c857 78%, #e2852e 100%);
-  }
-}
-
-.aura-mesh-bg {
-  background-color: #fffcf4;
-  background-image:
-    radial-gradient(at 90% 10%, rgba(139, 191, 189, 0.28) 0px, transparent 52%),
-    radial-gradient(at 68% 18%, rgba(171, 224, 240, 0.28) 0px, transparent 48%),
-    radial-gradient(at 10% 18%, rgba(255, 238, 145, 0.34) 0px, transparent 52%),
-    radial-gradient(at 72% 88%, rgba(245, 200, 87, 0.14) 0px, transparent 50%);
 }
 
 .no-scrollbar::-webkit-scrollbar {

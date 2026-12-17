@@ -31,10 +31,9 @@ export const NotFound = () => {
         noindex
       />
 
-      <section aria-labelledby={headingId} className="aura-mesh-bg py-28 text-center">
+      <section aria-labelledby={headingId} className="bg-surface-mist py-28 text-center">
         <div className="mx-auto max-w-xl px-4">
-          <span className="font-display text-5xl font-extrabold text-[#478D8B]">404</span>
-          <h1 id={headingId} className="mt-3 font-display text-4xl font-bold text-brand-ink sm:text-5xl">
+          <h1 id={headingId} className="page-title">
             {t({
               uz: "Bu sahifa topilmadi",
               ru: "Страница не найдена",
@@ -43,16 +42,16 @@ export const NotFound = () => {
           </h1>
           <p className="mt-3 text-base text-ink-muted">
             {t({
-              uz: "Siz qidirgan manzil o'zgargan bo'lishi mumkin. Bosh sahifa yoki onlayn qabul bo'limiga o'ting.",
-              ru: "Возможно, ссылка устарела. Перейдите на главную страницу или к онлайн-записи.",
-              en: "The address may have moved. Head back home or open our 24/7 appointment page.",
+              uz: "Havola eskirgan bo'lishi mumkin. Bosh sahifaga qayting yoki qabulga yoziling.",
+              ru: "Возможно, ссылка устарела. Вернитесь на главную или запишитесь на приём.",
+              en: "The link may be out of date. Go back to the home page or book a visit.",
             })}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to={localizePath("/", lang)} className="btn-aura-primary">
               {t(navLabel("/"))}
             </Link>
-            <Link to={localizePath("/qabul", lang)} className="btn-aura-gold">
+            <Link to={localizePath("/qabul", lang)} className="btn-aura-secondary">
               {t(UI_COPY.nav.bookBtn)}
             </Link>
           </div>
