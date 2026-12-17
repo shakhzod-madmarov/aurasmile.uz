@@ -59,9 +59,9 @@ export const CLINIC_FAQS = [
       en: "Is there a female dentist?",
     },
     answer: {
-      uz: "Ha. Malika Abduraximova — terapevt-gigienist stomatolog, Toshkent Davlat Stomatologiya Institutini tamomlagan. U tish davolash va professional tozalash (chistka) bilan shug'ullanadi. Qabulga yozilayotganda uni tanlashingiz mumkin.",
-      ru: "Да. Малика Абдурахимова — стоматолог-терапевт и гигиенист, окончила Ташкентский стоматологический институт. Лечит зубы и проводит профессиональную чистку. При записи её можно выбрать.",
-      en: "Yes. Malika Abduraximova is a dentist and hygienist who graduated from the Tashkent State Dental Institute. She treats teeth and does professional cleaning, and you can choose her when you book.",
+      uz: "Ha. Malika Abduraximova — terapevt-gigienist stomatolog, Toshkent Davlat Stomatologiya Institutini tamomlagan. U ko'rik, tish davolash, plomba va professional tozalash (chistka) qiladi. Saytda qabulga yozilayotganda uni tanlang yoki qo'ng'iroq qilib «ayol shifokorga» deb ayting.",
+      ru: "Да. Малика Абдурахимова — стоматолог-терапевт и гигиенист, окончила Ташкентский стоматологический институт. Проводит осмотр, лечение зубов, пломбирование и профессиональную чистку. Выберите её при записи на сайте или скажите по телефону, что хотите к женщине-врачу.",
+      en: "Yes. Malika Abduraximova is a dentist and hygienist who graduated from the Tashkent State Dental Institute. She does check-ups, treatment, fillings and professional cleaning. Choose her when you book online, or ask for the female dentist when you call.",
     },
   },
   {
@@ -75,6 +75,58 @@ export const CLINIC_FAQS = [
       uz: "Albatta. Jizzax Toshkent–Samarqand yo'li ustida, Andijon, Farg'ona, Namangan, Sirdaryo, Tojikiston va Qozog'istondan kelish ham qulay. Kelishdan oldin qo'ng'iroq qiling yoki Telegramda yozing — kelish kuningizga qabulni belgilaymiz. Klinika 24/7 ochiq, kech yetib kelsangiz ham qabul qilamiz.",
       ru: "Конечно. Джизак стоит на трассе Ташкент–Самарканд, сюда удобно добираться из Андижана, Ферганы, Намангана, Сырдарьи, Таджикистана и Казахстана. Позвоните или напишите в Telegram до поездки — запишем на день приезда. Клиника работает 24/7, примем и поздно вечером.",
       en: "Of course. Jizzakh is on the Tashkent–Samarkand road and easy to reach from Andijan, Fergana, Namangan, Syrdarya, Tajikistan and Kazakhstan. Call or message us on Telegram before you travel and we'll book you in for your arrival day. We're open 24/7, so arriving late is fine.",
+    },
+  },
+  {
+    id: "which-specialist",
+    question: {
+      uz: "Jizzaxda implant, breket yoki vinir uchun qaysi shifokorga boriladi?",
+      ru: "К какому врачу в Джизаке идти на имплант, брекеты или виниры?",
+      en: "Which dentist in Jizzakh do I see for implants, braces or veneers?",
+    },
+    answer: {
+      uz: "Aura Smile'da har bir yo'nalishning o'z shifokori bor. Implant va tish sug'urish — Sardor Sharafiddinov (jarroh-implantolog). Breket, prikusni to'g'rilash, vinir va tojlar — Abrorbek Usarov (ortoped-ortodont). Tish davolash, kanal va plomba — Samandar Xolmirzayev va Ma'ruf Abdusamadov. Chistka va davolash — ayol shifokor Malika Abduraximova.",
+      ru: "В Aura Smile у каждого направления свой врач. Импланты и удаление зубов — Сардор Шарафиддинов (хирург-имплантолог). Брекеты, исправление прикуса, виниры и коронки — Аброрбек Усаров (ортопед-ортодонт). Лечение зубов, каналов и пломбы — Самандар Холмирзаев и Маъруф Абдусамадов. Чистка и лечение — женщина-врач Малика Абдурахимова.",
+      en: "At Aura Smile each area has its own dentist. Implants and extractions: Sardor Sharafiddinov (oral surgeon and implantologist). Braces, bite correction, veneers and crowns: Abrorbek Usarov (prosthodontist and orthodontist). Fillings and root canals: Samandar Xolmirzayev and Ma'ruf Abdusamadov. Cleaning and treatment: our female dentist, Malika Abduraximova.",
+    },
+  },
+  {
+    id: "night-toothache",
+    question: {
+      uz: "Kechasi tish qattiq og'risa nima qilay?",
+      ru: "Что делать, если ночью сильно болит зуб?",
+      en: "What should I do if I have bad toothache at night?",
+    },
+    answer: {
+      uz: "Aura Smile tunu-kun ochiq, shuning uchun ertalabgacha kutish shart emas. +998 (95) 338-99-88 raqamiga qo'ng'iroq qiling va keling. Shifokor og'riq sababini topib, o'sha tashrifda og'riqni to'xtatadi. Og'riyotgan tishga aspirin yoki issiq narsa qo'ymang.",
+      ru: "Aura Smile работает круглосуточно, поэтому ждать утра не нужно. Позвоните по номеру +998 (95) 338-99-88 и приезжайте. Врач найдёт причину боли и снимет её в тот же визит. Не кладите на зуб аспирин и не грейте щёку.",
+      en: "Aura Smile is open around the clock, so there's no need to wait until morning. Call +998 (95) 338-99-88 and come in. The dentist finds what's causing the pain and stops it at that visit. Don't put aspirin on the tooth or apply heat.",
+    },
+  },
+  {
+    id: "first-visit",
+    question: {
+      uz: "Birinchi ko'rikda nima bo'ladi?",
+      ru: "Что будет на первом приёме?",
+      en: "What happens at the first visit?",
+    },
+    answer: {
+      uz: "Shifokor tishlaringizni ko'radi, kerak bo'lsa raqamli rentgen oladi va nima qilish kerakligini oddiy tilda tushuntiradi. Davolash rejasi va narx shu yerda aytiladi. Rozi bo'lsangiz, davolash shartnoma asosida boshlanadi.",
+      ru: "Врач осмотрит зубы, при необходимости сделает цифровой снимок и простыми словами объяснит, что нужно делать. План лечения и цену вы узнаете сразу. Если вы согласны, лечение начинается по договору.",
+      en: "The dentist examines your teeth, takes a digital X-ray if needed and explains in plain words what has to be done. You get the treatment plan and price there and then. If you agree, treatment starts under a written contract.",
+    },
+  },
+  {
+    id: "pregnancy",
+    question: {
+      uz: "Homiladorlikda tish davolatsa bo'ladimi?",
+      ru: "Можно ли лечить зубы во время беременности?",
+      en: "Can I have dental treatment while pregnant?",
+    },
+    answer: {
+      uz: "Ko'p hollarda ha, lekin homiladorligingiz va muddatini shifokorga oldindan ayting. Shifokor davolash vaqtini, og'riqsizlantirish dorisini va rentgen kerakmi-yo'qligini shunga qarab tanlaydi. Xohlasangiz, ayol shifokorimiz Malika Abduraximova qabuliga yozilishingiz mumkin.",
+      ru: "Во многих случаях да, но заранее скажите врачу о беременности и сроке. Врач подберёт время лечения, анестетик и решит, нужен ли снимок. При желании можно записаться к нашей женщине-врачу Малике Абдурахимовой.",
+      en: "In many cases yes, but tell the dentist beforehand that you're pregnant and how far along you are. They'll choose the timing, the anaesthetic and whether an X-ray is needed accordingly. If you prefer, you can book with our female dentist, Malika Abduraximova.",
     },
   },
   {
@@ -111,9 +163,9 @@ export const CLINIC_FAQS = [
       en: "Where is Aura Smile located in Jizzakh?",
     },
     answer: {
-      uz: "Klinikamiz Jizzax shahri, Toshloq MFY, Gavhar ko'chasi, 85-uyda, Markaziy apteka va teri-tanosil kasalliklari shifoxonasi yonida joylashgan. Saytdagi Yandex yoki Google xarita havolasi orqali yo'lni topasiz.",
-      ru: "Клиника находится по адресу: г. Джизак, махалля Ташлак, ул. Гавхар, 85 (рядом с Центральной аптекой и кожно-венерологическим диспансером). Маршрут можно построить по ссылкам на Яндекс или Google Карты на сайте.",
-      en: "We're at 85 Gavhar Street, Toshloq MFY, Jizzakh, next to the Central Pharmacy and the skin and venereal diseases hospital. Use the map links on this site to get directions in Yandex or Google Maps.",
+      uz: "Klinikamiz Jizzax shahri, Toshloq MFY, Gavhar ko'chasi, 85-uyda, Markaziy apteka va teri-tanosil kasalliklari shifoxonasi yonida joylashgan. Yandex Xaritada «Aura Smile» deb qidirsangiz, yo'lni ko'rsatadi.",
+      ru: "Клиника находится по адресу: г. Джизак, махалля Ташлак, ул. Гавхар, 85 (рядом с Центральной аптекой и кожно-венерологическим диспансером). Найдите «Aura Smile» в Яндекс Картах — маршрут построится сам.",
+      en: "We're at 85 Gavhar Street, Toshloq MFY, Jizzakh, next to the Central Pharmacy and the skin and venereal diseases hospital. Search for Aura Smile in Yandex Maps to get directions.",
     },
   },
 ];

@@ -62,9 +62,9 @@ export const PAGE_SEO = {
       en: "Meet Aura Smile's dentists: Abrorbek Usarov (orthodontist), Sardor Sharafiddinov (implantologist), female dentist Malika Abduraximova and more. Training and certificates.",
     },
     keywords: {
-      uz: "Aura Smile shifokorlari, Abrorbek Usarov ortodont, Sardor Sharafiddinov implantolog, Malika Abduraximova ayol stomatolog, Jizzax ortodont, Jizzax stomatolog sertifikat",
-      ru: "врачи Aura Smile, Аброрбек Усаров ортодонт, Сардор Шарафиддинов имплантолог, Малика Абдурахимова женщина стоматолог, ортодонт Джизак",
-      en: "Aura Smile dentists, Abrorbek Usarov orthodontist, Sardor Sharafiddinov implantologist, Malika Abduraximova female dentist, orthodontist Jizzakh",
+      uz: "Aura Smile shifokorlari, Abrorbek Usarov ortodont, Sardor Sharafiddinov implantolog, Malika Abduraximova ayol stomatolog, ayol tish shifokori Jizzax, Jizzax ortodont, Jizzax implantolog, jarroh stomatolog Jizzax, ortoped stomatolog, terapevt stomatolog, gigienist, Jizzax stomatolog sertifikat",
+      ru: "врачи Aura Smile, Аброрбек Усаров ортодонт, Сардор Шарафиддинов имплантолог, Малика Абдурахимова женщина стоматолог, женщина-врач стоматолог Джизак, ортодонт Джизак, имплантолог Джизак, хирург-стоматолог Джизак, ортопед, терапевт, гигиенист",
+      en: "Aura Smile dentists, Abrorbek Usarov orthodontist, Sardor Sharafiddinov implantologist, Malika Abduraximova female dentist, female dentist Jizzakh, woman dentist Uzbekistan, orthodontist Jizzakh, implantologist Jizzakh, oral surgeon Jizzakh, dental hygienist",
     },
   },
   "/biz-haqimizda": {
@@ -154,6 +154,49 @@ export const PAGE_SEO = {
   },
 };
 
+const SERVICE_KEYWORDS = {
+  "implantatsiya": {
+    uz: "tish implanti Jizzax, implant qo'yish Jizzax, implantatsiya narxi Jizzax, yo'q tish o'rniga implant, titan implant, implantolog Jizzax, Sardor Sharafiddinov",
+    ru: "имплантация зубов Джизак, имплант зуба Джизак, цена импланта Джизак, имплантолог Джизак, вставить зуб Джизак",
+    en: "dental implants Jizzakh, tooth implant Uzbekistan, implantologist Jizzakh, missing tooth replacement",
+  },
+  "breketlar": {
+    uz: "breket Jizzax, breket qo'yish narxi Jizzax, ortodont Jizzax, qiyshiq tishlarni to'g'rilash, prikus to'g'rilash, elaynerlar, kapa, Abrorbek Usarov",
+    ru: "брекеты Джизак, ортодонт Джизак, исправление прикуса Джизак, кривые зубы, элайнеры, капы",
+    en: "braces Jizzakh, orthodontist Jizzakh, crooked teeth, bite correction, aligners Uzbekistan",
+  },
+  "tish-davolash": {
+    uz: "tish davolash Jizzax, tish og'rig'i, tish og'riyapti, kanal davolash, pulpit davolash, nerv olish, karies davolash, tunda tish og'rig'i, shoshilinch stomatolog Jizzax",
+    ru: "лечение зубов Джизак, болит зуб, лечение каналов, пульпит, удаление нерва, лечение кариеса, срочный стоматолог Джизак, зубная боль ночью",
+    en: "toothache Jizzakh, root canal treatment, pulpitis, caries treatment, emergency dentist Jizzakh 24/7",
+  },
+  "restavratsiya-plomba": {
+    uz: "plomba Jizzax, plomba qo'yish, plomba tushdi, singan tish tiklash, old tish restavratsiya, kompozit plomba, karies",
+    ru: "пломба Джизак, поставить пломбу, выпала пломба, скол зуба, реставрация передних зубов, композитная пломба",
+    en: "dental filling Jizzakh, lost filling, chipped tooth repair, front tooth restoration, composite filling",
+  },
+  "metalkeramika-sirkon": {
+    uz: "sirkon toj Jizzax, metallokeramika Jizzax, tish toji, koronka, tish ko'prigi, protez Jizzax, ortoped stomatolog",
+    ru: "циркониевые коронки Джизак, металлокерамика Джизак, коронка на зуб, мостовидный протез, протезирование зубов Джизак",
+    en: "zirconia crowns Jizzakh, metal-ceramic crowns, dental bridge, dental prosthetics Uzbekistan",
+  },
+  "vinirlar": {
+    uz: "vinir Jizzax, vinir narxi Jizzax, keramik vinir, kompozit vinir, chiroyli tabassum, old tishlar shakli, Hollywood smile",
+    ru: "виниры Джизак, цена виниров Джизак, керамические виниры, композитные виниры, голливудская улыбка",
+    en: "veneers Jizzakh, porcelain veneers Uzbekistan, composite veneers, smile makeover",
+  },
+  "oqartirish": {
+    uz: "tish oqartirish Jizzax, sarg'aygan tishlar, tishlarni oqartirish narxi, professional oqartirish",
+    ru: "отбеливание зубов Джизак, жёлтые зубы, цена отбеливания, профессиональное отбеливание",
+    en: "teeth whitening Jizzakh, yellow teeth, professional whitening Uzbekistan",
+  },
+  "chistka": {
+    uz: "tish chistka Jizzax, tish toshi olish, professional tozalash, AirFlow, milk qonaydi, og'izdan hid, gigienist, ayol stomatolog Jizzax, Malika Abduraximova",
+    ru: "чистка зубов Джизак, снятие зубного камня, профгигиена, AirFlow, кровоточат дёсны, запах изо рта, гигиенист, женщина стоматолог Джизак",
+    en: "teeth cleaning Jizzakh, tartar removal, AirFlow, bleeding gums, bad breath, dental hygienist, female dentist Jizzakh",
+  },
+};
+
 export const getSeoMeta = (cleanPathname = "/", lang = "uz") => {
   if (cleanPathname.startsWith("/xizmatlar/") || cleanPathname.startsWith("/services/")) {
     const slug = cleanPathname.split("/").filter(Boolean)[1];
@@ -162,7 +205,12 @@ export const getSeoMeta = (cleanPathname = "/", lang = "uz") => {
       return {
         title: `${svc.title[lang] || svc.title.uz} — Aura Smile (${CLINIC.city[lang] || CLINIC.city.uz})`,
         description: svc.shortDesc[lang] || svc.shortDesc.uz,
-        keywords: `${svc.title[lang] || svc.title.uz}, Aura Smile, ${CLINIC.city[lang] || "Jizzax"}`,
+        keywords: [
+          SERVICE_KEYWORDS[svc.slug]?.[lang] || SERVICE_KEYWORDS[svc.slug]?.uz,
+          `${svc.title[lang] || svc.title.uz}, Aura Smile, ${CLINIC.city[lang] || "Jizzax"}`,
+        ]
+          .filter(Boolean)
+          .join(", "),
         canonicalPath: localizePath(`/xizmatlar/${svc.slug}`, lang),
         service: svc,
       };
