@@ -11,15 +11,31 @@ export const UI_COPY = {
     bookBtn: { uz: "Qabulga yozilish", ru: "Записаться", en: "Book a visit" },
   },
   hero: {
-    title: {
-      uz: "Jizzaxda tunu-kun ochiq stomatologiya",
-      ru: "Круглосуточная стоматология в Джизаке",
-      en: "A dental clinic in Jizzakh, open day and night",
+    pill: {
+      uz: "Jizzax • 24/7 stomatologiya klinikasi",
+      ru: "Джизак • стоматология 24/7",
+      en: "Jizzakh • 24/7 dental clinic",
     },
+    titlePart1: {
+      uz: "Har bir ishda",
+      ru: "В каждой работе —",
+      en: "In every case —",
+    },
+    titleHighlight: {
+      uz: "mas'uliyat va mukammallik",
+      ru: "ответственность и безупречность",
+      en: "responsibility & excellence",
+    },
+    titlePart2: {
+      uz: "Jizzaxda Toshkent darajasidagi stomatologiya",
+      ru: "стоматология ташкентского уровня в Джизаке",
+      en: "Tashkent-level dentistry in Jizzakh",
+    },
+    ctaPrimary: { uz: "24/7 Qabulga yozilish", ru: "Записаться 24/7", en: "Book Appointment 24/7" },
     lead: {
-      uz: "Tish og'rig'i, plomba, implant, breket, vinir va chistka. Avval ko'rik va aniq narx, keyin shartnoma asosida davolash.",
-      ru: "Зубная боль, пломбы, импланты, брекеты, виниры и чистка. Сначала осмотр и точная цена, затем лечение по договору.",
-      en: "Toothache, fillings, implants, braces, veneers and cleaning. First an exam and an exact price, then treatment under a contract.",
+      uz: "Toshkentda o'qigan va ishlagan shifokorlar, jamoada ayol shifokor ham bor. Rasmiy shartnoma va har bosqichda nazorat. Implant, breket, vinir, davolash va chistka — tunu-kun 24/7.",
+      ru: "Врачи, учившиеся и работавшие в Ташкенте, в команде есть и женщина-врач. Официальный договор и контроль на каждом этапе. Импланты, брекеты, виниры, лечение и чистка — 24/7.",
+      en: "Doctors trained and experienced in Tashkent, including a female dentist. An official contract and checks at every step. Implants, braces, veneers, fillings and cleaning, open 24/7.",
     },
   },
   sections: {
@@ -49,7 +65,6 @@ export const UI_COPY = {
     leaveReview: { uz: "Fikr qoldirish", ru: "Оставить отзыв", en: "Leave feedback" },
     yandexDirections: { uz: "Yo'lni ko'rsatish", ru: "Построить маршрут", en: "Get directions" },
     fullMapBtn: { uz: "To'liq xarita", ru: "Полная карта", en: "Full map" },
-    openRouteBtn: { uz: "Yandex Xaritada marshrut", ru: "Проложить маршрут", en: "Open route" },
     mapFrameTitle: {
       uz: "Aura Smile Jizzax — Toshloq MFY, Gavhar ko'chasi, 85 xaritasi",
       ru: "Карта стоматологии Aura Smile в Джизаке, ул. Гавхар, 85",

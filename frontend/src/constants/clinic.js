@@ -119,7 +119,7 @@ export const CLINIC = {
     yandexReviewsUrl: "https://yandex.uz/maps/org/aura_smile/157173425288/reviews/",
     yandexRouteUrl: "https://yandex.uz/maps/?rtext=~40.129108,67.827889&rtt=auto",
     yandexWidgetSrc:
-      "https://yandex.uz/map-widget/v1/org/aura_smile/157173425288/?ll=67.827889%2C40.129108&z=16",
+      "https://yandex.uz/map-widget/v1/?ll=67.827889%2C40.129108&mode=search&oid=157173425288&ol=biz&z=16.63",
   },
   features: {
     uz: [

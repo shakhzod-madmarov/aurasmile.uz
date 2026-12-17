@@ -94,21 +94,26 @@ export const Gallery = () => {
             </div>
           ) : null}
 
-          <div
-            className={`mt-8 grid gap-5 ${tab === "clinic" ? "sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 lg:grid-cols-4"}`}
-          >
-            {items.map((item) => (
-              <button key={item.key} type="button" onClick={() => setSelected(item)} className="text-left">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {items.map((item, index) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setSelected(item)}
+                className={`text-left ${tab === "clinic" && index === 0 ? "col-span-2 lg:row-span-2" : ""}`}
+              >
                 <img
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
                   decoding="async"
                   className={`w-full rounded-2xl bg-surface-mist ${
-                    tab === "clinic" ? "aspect-[4/3] object-cover" : "aspect-[3/4] object-contain"
+                    tab === "clinic" ? "block aspect-[4/3] h-full object-cover" : "aspect-[3/4] object-contain"
                   }`}
                 />
-                <span className="mt-2 block text-sm font-semibold leading-snug text-brand-ink">{item.title}</span>
+                {tab === "posters" ? (
+                  <span className="mt-2 block text-sm font-semibold leading-snug text-brand-ink">{item.title}</span>
+                ) : null}
               </button>
             ))}
           </div>

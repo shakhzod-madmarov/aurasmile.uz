@@ -10,9 +10,9 @@ export const Logo = ({ variant = "light" }) => {
   const uid = isDark ? "Dark" : "Light";
 
   const subLabel = {
-    uz: "Jizzax stomatologiyasi",
-    ru: "Стоматология в Джизаке",
-    en: "Dental clinic in Jizzakh",
+    uz: "Stomatologiya Klinikasi • Jizzax",
+    ru: "Стоматология • Джизак",
+    en: "Dental Clinic • Jizzakh",
   }[lang];
 
   return (

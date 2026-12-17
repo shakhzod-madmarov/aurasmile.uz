@@ -138,41 +138,29 @@ export const Footer = () => {
               </a>
             </address>
 
-            {!isContactPage ? (
-              <div className="overflow-hidden rounded-2xl border border-[#8BBFBD]/25 bg-white/5">
-                <div className="h-48 w-full">
-                  <LazyYandexMap compact />
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E2020]/60 px-4 py-3 text-sm">
-                  <a
-                    href={CLINIC.maps.yandexRouteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-white hover:underline"
-                  >
-                    {t(UI_COPY.footer.yandexDirections)}
-                  </a>
+            <div className="overflow-hidden rounded-2xl border border-[#8BBFBD]/25 bg-white/5">
+              <div className="h-56 w-full">
+                <LazyYandexMap compact />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E2020]/60 px-4 py-3 text-sm">
+                <a
+                  href={CLINIC.maps.yandexRouteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-white hover:underline"
+                >
+                  {t(UI_COPY.footer.yandexDirections)}
+                </a>
+                {isContactPage ? null : (
                   <Link
                     to={localizePath("/aloqa", lang)}
                     className="font-semibold text-white hover:underline"
                   >
                     {t(UI_COPY.footer.fullMapBtn)}
                   </Link>
-                </div>
+                )}
               </div>
-            ) : (
-              <div className="flex flex-wrap gap-2">
-                <a
-                  href={CLINIC.maps.yandexRouteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#8BBFBD]/40 bg-[#8BBFBD]/15 px-4 py-2 text-xs font-semibold text-[#ABE0F0] transition-colors hover:bg-[#ABE0F0] hover:text-[#132929]"
-                >
-                  <MapPinIcon className="h-3.5 w-3.5" />
-                  <span>{t(UI_COPY.footer.openRouteBtn)}</span>
-                </a>
-              </div>
-            )}
+            </div>
           </div>
         </div>
 

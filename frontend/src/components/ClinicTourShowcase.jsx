@@ -19,7 +19,6 @@ const RoomPhoto = ({ room, sizes, className, imageClassName }) => {
         decoding="async"
         className={`w-full rounded-2xl object-cover ${imageClassName}`}
       />
-      <figcaption className="mt-2 text-sm font-semibold text-brand-ink">{t(room.title)}</figcaption>
     </figure>
   );
 };
