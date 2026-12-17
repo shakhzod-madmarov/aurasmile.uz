@@ -27,9 +27,9 @@ const REASONS = [
     id: "specialists",
     title: { uz: "Har bir ishni o'z shifokori qiladi", ru: "Каждым делом занимается свой врач", en: "The right doctor for each treatment" },
     desc: {
-      uz: "Breketni ortodont, implantni jarroh qo'yadi. Abrorbek Usarov va Sardor Sharafiddinov 8 yildan beri ishlaydi, ilgari Toshkentda ham qabul qilgan.",
-      ru: "Брекеты ставит ортодонт, импланты хирург. Аброрбек Усаров и Сардор Шарафиддинов работают 8 лет, раньше принимали и в Ташкенте.",
-      en: "An orthodontist fits braces and a surgeon places implants. Abrorbek Usarov and Sardor Sharafiddinov have 8 years of experience and have also practised in Tashkent.",
+      uz: "Har bir shifokor o'z yo'nalishida ishlaydi. Abrorbek Usarov va Sardor Sharafiddinov 8 yildan beri ishlaydi, ilgari Toshkentda ham qabul qilgan.",
+      ru: "Каждый врач работает в своём направлении. Аброрбек Усаров и Сардор Шарафиддинов работают 8 лет, раньше принимали и в Ташкенте.",
+      en: "Each doctor works in their own field. Abrorbek Usarov and Sardor Sharafiddinov have 8 years of experience and have also practised in Tashkent.",
     },
   },
   {
