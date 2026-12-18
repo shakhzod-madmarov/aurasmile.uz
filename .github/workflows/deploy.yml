@@ -42,3 +42,19 @@ jobs:
           folder: frontend/dist
           branch: gh-pages
           clean: true
+
+      # Tells Yandex and Bing (IndexNow) which pages to crawl again. A failure here
+      # never fails the deploy: they still find changes through the sitemap.
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        run: |
+          KEY=$(grep -oE 'INDEXNOW_KEY = "[0-9a-f]+"' frontend/src/constants/siteConfig.js | grep -oE '[0-9a-f]{32}')
+          for i in $(seq 1 30); do
+            [ "$(curl -s "https://aura-smile.uz/$KEY.txt?v=$i")" = "$KEY" ] && break
+            sleep 10
+          done
+          URLS=$(grep -oE '<loc>[^<]+</loc>' frontend/dist/sitemap.xml | sed -E 's#</?loc>##g' | jq -R . | jq -s -c .)
+          BODY=$(jq -n -c --arg key "$KEY" --argjson urls "$URLS" '{host:"aura-smile.uz",key:$key,keyLocation:("https://aura-smile.uz/"+$key+".txt"),urlList:$urls}')
+          for EP in https://yandex.com/indexnow https://api.indexnow.org/indexnow; do
+            echo "$EP: $(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json; charset=utf-8' --data "$BODY" "$EP")"
+          done

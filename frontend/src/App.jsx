@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { FloatingActionHub } from "./components/FloatingActionHub";
 import { Footer } from "./components/Footer";
@@ -17,6 +17,24 @@ import { NotFound } from "./pages/NotFound";
 import { ServiceDetail } from "./pages/ServiceDetail";
 import { Services } from "./pages/Services";
 import { DEFAULT_LANG, LANGS } from "./utils/language";
+
+// The statistics counters count the first page on load; later pages change without a reload.
+const PageViewReporter = () => {
+  const { pathname } = useLocation();
+  const firstView = useRef(true);
+
+  useEffect(() => {
+    if (firstView.current) {
+      firstView.current = false;
+      return;
+    }
+    if (typeof window.ym === "function" && window.__ymId) {
+      window.ym(window.__ymId, "hit", window.location.href, { title: document.title, referer: document.referrer });
+    }
+  }, [pathname]);
+
+  return null;
+};
 
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
@@ -72,6 +90,7 @@ export function App() {
       </a>
 
       <ScrollManager />
+      <PageViewReporter />
 
       <div className="flex min-h-screen flex-col">
         <Nav />

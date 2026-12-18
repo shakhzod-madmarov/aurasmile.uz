@@ -1,7 +1,28 @@
 export const SITE_URL = "https://aura-smile.uz";
 export const LANGS = ["uz", "ru", "en"];
 export const DEFAULT_LANG = "uz";
-export const SITE_LASTMOD = "2026-12-16";
+export const SITE_LASTMOD = "2026-12-18";
+
+/**
+ * Search engine ownership codes and visit statistics. Each value is the code
+ * the service shows when you add the site (only the code, not the whole tag).
+ * An empty value adds nothing to the pages. None of these are secret.
+ */
+export const SEARCH_ENGINES = {
+  // Google Search Console → HTML tag → content="..."
+  googleVerification: "",
+  // Yandex Webmaster → Meta tag → content="..."
+  yandexVerification: "",
+  // Bing Webmaster Tools → HTML Meta Tag → content="..."
+  bingVerification: "",
+  // Yandex Metrika counter number, for example 98765432
+  yandexMetrikaId: "",
+  // Google Analytics 4 measurement ID, for example G-XXXXXXXXXX
+  googleAnalyticsId: "",
+};
+
+/** IndexNow key: lets Yandex and Bing hear about changed pages right after a deploy. */
+export const INDEXNOW_KEY = "ad1f1998bb9c9bffabf0a93966836d68";
 
 export const SERVICE_SLUGS = [
   "implantatsiya",

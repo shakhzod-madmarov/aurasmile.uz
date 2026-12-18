@@ -1,9 +1,20 @@
 import fs from "node:fs";
 import path from "node:path";
+import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { BASE_ROUTES, LANGS, SITE_LASTMOD, SITE_URL, toCanonicalHref } from "./site-config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// The date of the last commit, so search engines see when the site really changed.
+const LASTMOD = (() => {
+  try {
+    const date = execSync("git log -1 --format=%cs", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : SITE_LASTMOD;
+  } catch {
+    return SITE_LASTMOD;
+  }
+})();
 const DIST_DIR = path.resolve(__dirname, "../dist");
 const MANIFEST_PATH = path.join(DIST_DIR, ".vite", "manifest.json");
 
@@ -132,7 +143,7 @@ const urls = BASE_ROUTES.flatMap((basePath) => {
     return [
       "  <url>",
       `    <loc>${loc}</loc>`,
-      `    <lastmod>${SITE_LASTMOD}</lastmod>`,
+      `    <lastmod>${LASTMOD}</lastmod>`,
       `    <changefreq>weekly</changefreq>`,
       `    <priority>${getPriority(basePath)}</priority>`,
       ...alternates,

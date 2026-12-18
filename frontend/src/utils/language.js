@@ -19,7 +19,21 @@ export const langFromPath = (pathname = "/") => {
   return DEFAULT_LANG;
 };
 
-export const localizePath = localizeRoutePath;
+/**
+ * Internal link for a page, ending in "/" like its canonical URL. GitHub Pages
+ * answers "/qabul" with a 301 to "/qabul/", so links without the slash cost
+ * search crawlers and visitors an extra redirect.
+ */
+export const localizePath = (path = "/", lang = DEFAULT_LANG) => {
+  const localized = localizeRoutePath(path, lang);
+  if (!localized || !localized.startsWith("/")) return localized;
+  const [rest, hash] = localized.split("#");
+  const [pathname, query] = rest.split("?");
+  const lastSegment = pathname.split("/").pop();
+  const needsSlash = !pathname.endsWith("/") && !lastSegment.includes(".");
+  const fixed = needsSlash ? `${pathname}/` : pathname;
+  return `${fixed}${query !== undefined ? `?${query}` : ""}${hash !== undefined ? `#${hash}` : ""}`;
+};
 
 /**
  * Formats an internal path with trailing slash for canonical / sitemap parity with GitHub Pages.
