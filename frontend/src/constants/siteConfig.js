@@ -10,7 +10,7 @@ export const SITE_LASTMOD = "2026-12-18";
  */
 export const SEARCH_ENGINES = {
   // Google Search Console → HTML tag → content="..."
-  googleVerification: "",
+  googleVerification: "gi1M81h4Q57ow2llGTv_FvQfyzsn16nML3hiDCPoZ2U",
   // Yandex Webmaster → Meta tag → content="..."
   yandexVerification: "a1f2df54b4519aae",
   // Bing Webmaster Tools → HTML Meta Tag → content="..."
