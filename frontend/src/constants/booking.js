@@ -1,9 +1,9 @@
 export const BOOKING_UI = {
   title: { uz: "Qabulga yozilish", ru: "Запись на приём", en: "Book a visit" },
   subtitle: {
-    uz: "Xizmat, kun va vaqtni tanlang. Administrator qo'ng'iroq qilib, qabulni tasdiqlaydi.",
-    ru: "Выберите услугу, день и время. Администратор перезвонит и подтвердит запись.",
-    en: "Choose a treatment, day and time. Our administrator will call to confirm.",
+    uz: "Xizmat, kun va vaqtni tanlang. Administrator qo'ng'iroq qilib, qabulni tasdiqlaydi va sizga mos shifokorni belgilaydi.",
+    ru: "Выберите услугу, день и время. Администратор перезвонит, подтвердит запись и подберёт вам врача.",
+    en: "Choose a treatment, day and time. Our administrator will call to confirm and match you with the right doctor.",
   },
   fields: {
     service: { uz: "Xizmat", ru: "Услуга", en: "Treatment" },
@@ -13,7 +13,6 @@ export const BOOKING_UI = {
     name: { uz: "Ism va familiya", ru: "Имя и фамилия", en: "Full name" },
     phone: { uz: "Telefon raqami", ru: "Номер телефона", en: "Phone number" },
     dob: { uz: "Tug'ilgan sana", ru: "Дата рождения", en: "Date of birth" },
-    doctor: { uz: "Shifokor (ixtiyoriy)", ru: "Врач (необязательно)", en: "Doctor (optional)" },
     note: {
       uz: "Shikoyat yoki izoh (ixtiyoriy)",
       ru: "Жалоба или комментарий (необязательно)",
@@ -28,7 +27,6 @@ export const BOOKING_UI = {
       en: "For example: lower right tooth hurts with cold drinks",
     },
   },
-  anyDoctor: { uz: "Farqi yo'q", ru: "Любой врач", en: "No preference" },
   moreDays: { uz: "Keyingi kunlarni ko'rsatish", ru: "Показать ещё дни", en: "Show more days" },
   loading: { uz: "Bo'sh vaqtlar yuklanmoqda", ru: "Загружаем свободное время", en: "Loading free times" },
   chosen: { uz: "Tanlangan vaqt", ru: "Выбранное время", en: "Your time" },

@@ -98,7 +98,6 @@ export const DoctorCard = ({ doctor, highlightService = null, compact = false })
             onClick={() =>
               openBooking({
                 source: "doctor",
-                doctorId: doctor.id,
                 serviceId: highlightService || doctor.services[0],
               })
             }

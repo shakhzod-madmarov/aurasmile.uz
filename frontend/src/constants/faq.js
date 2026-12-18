@@ -33,9 +33,9 @@ export const CLINIC_FAQS = [
       en: "Can I choose my doctor?",
     },
     answer: {
-      uz: "Ha. «Shifokorlar» sahifasida har bir shifokor qaysi xizmatlarni bajarishini ko'rasiz va kerakli shifokorga to'g'ridan-to'g'ri yozilasiz. Tanlamasangiz, muammoingizga mos mutaxassisni klinikaning o'zi belgilaydi.",
-      ru: "Да. На странице «Врачи» видно, какие услуги выполняет каждый врач, и можно записаться сразу к нужному. Если не выберете, клиника сама подберёт подходящего специалиста.",
-      en: "Yes. The «Doctors» page shows which treatments each doctor provides, and you can book with the one you want. If you don't choose, the clinic will match you with the right specialist.",
+      uz: "Ha. «Shifokorlar» sahifasida har bir shifokor qaysi xizmatlarni bajarishini ko'rasiz. Istagan shifokoringizni yozilishdagi izohda yoki qo'ng'iroqda ayting. Aytmasangiz, muammoingizga mos mutaxassisni klinikaning o'zi belgilaydi.",
+      ru: "Да. На странице «Врачи» видно, какие услуги выполняет каждый врач. Нужного врача укажите в комментарии к записи или по телефону. Если не укажете, клиника сама подберёт подходящего специалиста.",
+      en: "Yes. The «Doctors» page shows which treatments each doctor provides. Mention the doctor you'd like in the booking comment or when you call. Otherwise the clinic will match you with the right specialist.",
     },
   },
   {
@@ -111,9 +111,9 @@ export const CLINIC_FAQS = [
       en: "Can I have dental treatment while pregnant?",
     },
     answer: {
-      uz: "Ko'p hollarda ha, lekin homiladorligingiz va muddatini shifokorga oldindan ayting. Shifokor davolash vaqtini, og'riqsizlantirish dorisini va rentgen kerakmi-yo'qligini shunga qarab tanlaydi. Xohlasangiz, ayol shifokorimiz Malika Abduraximova qabuliga yozilishingiz mumkin.",
-      ru: "Во многих случаях да, но заранее скажите врачу о беременности и сроке. Врач подберёт время лечения, анестетик и решит, нужен ли снимок. При желании можно записаться к нашей женщине-врачу Малике Абдурахимовой.",
-      en: "In many cases yes, but tell the dentist beforehand that you're pregnant and how far along you are. They'll choose the timing, the anaesthetic and whether an X-ray is needed accordingly. If you prefer, you can book with our female dentist, Malika Abduraximova.",
+      uz: "Ko'p hollarda ha, lekin homiladorligingiz va muddatini shifokorga oldindan ayting. Shifokor davolash vaqtini, og'riqsizlantirish dorisini va rentgen kerakmi-yo'qligini shunga qarab tanlaydi. Xohlasangiz, ayol shifokorimiz Malika Abduraximova qabulini so'rashingiz mumkin.",
+      ru: "Во многих случаях да, но заранее скажите врачу о беременности и сроке. Врач подберёт время лечения, анестетик и решит, нужен ли снимок. При желании можно попросить приём у нашей женщины-врача Малики Абдурахимовой.",
+      en: "In many cases yes, but tell the dentist beforehand that you're pregnant and how far along you are. They'll choose the timing, the anaesthetic and whether an X-ray is needed accordingly. If you prefer, you can ask to see our female dentist, Malika Abduraximova.",
     },
   },
   {

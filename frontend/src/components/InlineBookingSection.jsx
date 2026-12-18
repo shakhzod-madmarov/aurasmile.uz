@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { BOOKING_UI } from "../constants/booking";
 import { BOOKING_SERVICES } from "../constants/bookingServices";
 import { CLINIC } from "../constants/clinic";
-import { DOCTOR_BY_ID, DOCTORS, getDoctorsForService } from "../constants/doctors";
 import { BOOKING_PREFILL_EVENT, useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
 import { fetchAvailability, submitBooking } from "../lib/medinsonBooking";
@@ -10,11 +9,11 @@ import { DMY_PLACEHOLDER, dmyToIso, formatDmyInput, getBirthDateError } from "..
 import { formatReadableDate, getLocalizedWeekday } from "../utils/date";
 import { formatUzbekPhone, handleUzbekPhoneKeyDown, isValidUzbekPhone } from "../utils/phone";
 import { isHoneypotTriggered, sanitizeInput } from "../utils/security";
-import { CheckIcon, ChevronDownIcon, PhoneIcon, TelegramIcon } from "./MedicalIcons";
+import { CheckIcon, PhoneIcon, TelegramIcon } from "./MedicalIcons";
 
 const DAYS_SHOWN = 14;
 const PHONE = CLINIC.phones[0];
-const EMPTY_PATIENT = { name: "", phone: "+998 ", dob: "", doctorId: "", note: "" };
+const EMPTY_PATIENT = { name: "", phone: "+998 ", dob: "", note: "" };
 
 const groupTitle = "font-display text-base font-bold text-brand-ink";
 const inputClass =
@@ -93,7 +92,6 @@ export const InlineBookingSection = ({
       if (BOOKING_SERVICES.some((s) => s.id === detail.serviceId)) setServiceId(detail.serviceId);
       setPatient((prev) => ({
         ...prev,
-        doctorId: DOCTOR_BY_ID[detail.doctorId] ? detail.doctorId : prev.doctorId,
         note: detail.notes || prev.note,
       }));
       setReceipt(null);
@@ -109,11 +107,6 @@ export const InlineBookingSection = ({
   }, [receipt]);
 
   const service = BOOKING_SERVICES.find((s) => s.id === serviceId) || BOOKING_SERVICES[0];
-  const serviceDoctors = useMemo(() => {
-    const list = getDoctorsForService(serviceId);
-    return list.length > 0 ? list : DOCTORS;
-  }, [serviceId]);
-  const doctor = serviceDoctors.find((d) => d.id === patient.doctorId) || null;
 
   const days = availability?.days || [];
   const visibleDays = showAllDays ? days : days.slice(0, DAYS_SHOWN);
@@ -166,7 +159,6 @@ export const InlineBookingSection = ({
       note: patient.note,
       // The clinic's staff read this in Futib, so it is always sent in Uzbek.
       service: service.title.uz,
-      doctor: doctor?.name || "",
       date,
       time: chosenTime,
       publicKey: availability.publicKey,
@@ -311,8 +303,8 @@ export const InlineBookingSection = ({
         aria-hidden="true"
         className="hidden"
       />
-      <div className="mt-3 grid gap-4 sm:grid-cols-2">
-        <Field id={`${uid}-name`} label={t(BOOKING_UI.fields.name)} error={errors.name}>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <Field id={`${uid}-name`} label={t(BOOKING_UI.fields.name)} error={errors.name} className="sm:col-span-2 md:col-span-1">
           <input
             {...fieldProps("name")}
             type="text"
@@ -348,25 +340,7 @@ export const InlineBookingSection = ({
             placeholder={DMY_PLACEHOLDER[lang]}
           />
         </Field>
-        <Field id={`${uid}-doctorId`} label={t(BOOKING_UI.fields.doctor)}>
-          <div className="relative">
-            <select
-              {...fieldProps("doctorId")}
-              className={`${inputClass} cursor-pointer appearance-none border-brand-teal/30 pr-11`}
-              value={doctor?.id || ""}
-              onChange={(e) => updatePatient("doctorId", e.target.value)}
-            >
-              <option value="">{t(BOOKING_UI.anyDoctor)}</option>
-              {serviceDoctors.map((doc) => (
-                <option key={doc.id} value={doc.id}>
-                  {doc.name}
-                </option>
-              ))}
-            </select>
-            <ChevronDownIcon className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-tealDark" />
-          </div>
-        </Field>
-        <Field id={`${uid}-note`} label={t(BOOKING_UI.fields.note)} className="sm:col-span-2">
+        <Field id={`${uid}-note`} label={t(BOOKING_UI.fields.note)} className="sm:col-span-2 md:col-span-3">
           <textarea
             {...fieldProps("note")}
             rows={2}

@@ -186,6 +186,6 @@ export const DOCTOR_UI = {
   experience: (years) => ({ uz: `${years} yildan ortiq`, ru: `Более ${years} лет`, en: `Over ${years} years` }),
   educationLabel: { uz: "Ta'limi", ru: "Образование", en: "Education" },
   services: { uz: "Xizmatlari", ru: "Услуги", en: "Treatments" },
-  book: { uz: "Qabuliga yozilish", ru: "Записаться к врачу", en: "Book a visit" },
+  book: { uz: "Qabulga yozilish", ru: "Записаться на приём", en: "Book a visit" },
   femaleBadge: { uz: "Ayol shifokor", ru: "Женщина-врач", en: "Female dentist" },
 };

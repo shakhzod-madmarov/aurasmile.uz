@@ -112,13 +112,13 @@ const createLinkToken = async () => {
   return { token, hash };
 };
 
-/** Builds the request body. The doctor goes first in the note: Futib has no field for it. */
-export const buildBookingRequest = async ({ name, phone, dob, service, doctor, note, date, time, publicKey }) => {
+/** Builds the request body. The clinic assigns the doctor in Futib, so none is sent. */
+export const buildBookingRequest = async ({ name, phone, dob, service, note, date, time, publicKey }) => {
   const details = {
     name: sanitizeInput(name, MAX_NAME),
     phone: toE164Phone(phone),
     dob,
-    note: sanitizeInput([doctor ? `Shifokor: ${doctor}.` : "", note].filter(Boolean).join(" "), MAX_NOTE),
+    note: sanitizeInput(note, MAX_NOTE),
     service: sanitizeInput(service, MAX_SERVICE),
   };
   const slot = { site: SITE_ID, date, time, source: globalThis.location?.hostname || "aura-smile.uz" };

@@ -40,9 +40,9 @@ export const Doctors = () => {
         breadcrumbs={breadcrumbs}
         title={t({ uz: "Aura Smile shifokorlari", ru: "Врачи Aura Smile", en: "Aura Smile doctors" })}
         lead={t({
-          uz: "Har bir shifokor o'z yo'nalishida ishlaydi. Kerakli shifokorni tanlab, to'g'ridan-to'g'ri unga yoziling.",
-          ru: "Каждый врач работает в своём направлении. Выберите нужного и запишитесь прямо к нему.",
-          en: "Each doctor works in their own field. Choose the one you need and book with them directly.",
+          uz: "Har bir shifokor o'z yo'nalishida ishlaydi. Qabulga yozilsangiz, muammoingizga mos shifokorni klinika belgilaydi.",
+          ru: "Каждый врач работает в своём направлении. Когда вы записываетесь, клиника сама подбирает врача под вашу проблему.",
+          en: "Each doctor works in their own field. When you book, the clinic matches you with the right doctor for your problem.",
         })}
       />
 
