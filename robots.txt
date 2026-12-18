@@ -32,5 +32,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Host: https://aura-smile.uz
 Sitemap: https://aura-smile.uz/sitemap.xml
