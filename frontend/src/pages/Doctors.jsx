@@ -6,6 +6,8 @@ import { Seo } from "../components/Seo";
 import { navLabel } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
 import { useLanguage } from "../context/LanguageContext";
+import { CLINIC } from "../constants/clinic";
+import { DOCTORS } from "../constants/doctors";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
 
 export const Doctors = () => {
@@ -23,6 +25,7 @@ export const Doctors = () => {
     pageTitle: meta.title,
     pageDescription: meta.description,
     breadcrumbs,
+    itemList: DOCTORS.map((doc) => ({ id: `${CLINIC.siteUrl}/shifokorlar/#${doc.id}` })),
   });
 
   return (

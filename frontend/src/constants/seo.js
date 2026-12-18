@@ -1,5 +1,6 @@
 import { CLINIC } from "./clinic";
 import { SERVICES } from "./services";
+import { getProblemBySlug, PROBLEMS_HUB } from "./problems";
 import { STATIC_ROUTES } from "./siteConfig";
 import { localizePath } from "../utils/language";
 
@@ -198,12 +199,37 @@ const SERVICE_KEYWORDS = {
 };
 
 export const getSeoMeta = (cleanPathname = "/", lang = "uz") => {
+  if (cleanPathname === "/tish-muammolari") {
+    return {
+      title: PROBLEMS_HUB.seoTitle[lang] || PROBLEMS_HUB.seoTitle.uz,
+      description: PROBLEMS_HUB.description[lang] || PROBLEMS_HUB.description.uz,
+      keywords: PROBLEMS_HUB.keywords[lang] || PROBLEMS_HUB.keywords.uz,
+      canonicalPath: localizePath(cleanPathname, lang),
+      service: null,
+    };
+  }
+  if (cleanPathname.startsWith("/tish-muammolari/")) {
+    const problem = getProblemBySlug(cleanPathname.split("/").filter(Boolean)[1]);
+    if (problem) {
+      return {
+        title: problem.seoTitle[lang] || problem.seoTitle.uz,
+        description: problem.description[lang] || problem.description.uz,
+        keywords: problem.keywords[lang] || problem.keywords.uz,
+        canonicalPath: localizePath(cleanPathname, lang),
+        service: null,
+      };
+    }
+  }
   if (cleanPathname.startsWith("/xizmatlar/") || cleanPathname.startsWith("/services/")) {
     const slug = cleanPathname.split("/").filter(Boolean)[1];
     const svc = SERVICES.find((s) => s.slug === slug);
     if (svc) {
       return {
-        title: `${svc.title[lang] || svc.title.uz} — Aura Smile (${CLINIC.city[lang] || CLINIC.city.uz})`,
+        title: {
+          uz: `${svc.title.uz} Jizzaxda — Aura Smile stomatologiyasi, 24/7`,
+          ru: `${svc.title.ru} в Джизаке — стоматология Aura Smile, 24/7`,
+          en: `${svc.title.en} in Jizzakh — Aura Smile dental clinic, 24/7`,
+        }[lang] || `${svc.title.uz} Jizzaxda — Aura Smile`,
         description: svc.shortDesc[lang] || svc.shortDesc.uz,
         keywords: [
           SERVICE_KEYWORDS[svc.slug]?.[lang] || SERVICE_KEYWORDS[svc.slug]?.uz,

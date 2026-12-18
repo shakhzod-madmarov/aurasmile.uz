@@ -14,6 +14,8 @@ import { FeedbackGate } from "./pages/FeedbackGate";
 import { Gallery } from "./pages/Gallery";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
+import { ProblemDetail } from "./pages/ProblemDetail";
+import { ProblemsHub } from "./pages/ProblemsHub";
 import { ServiceDetail } from "./pages/ServiceDetail";
 import { Services } from "./pages/Services";
 import { DEFAULT_LANG, LANGS } from "./utils/language";
@@ -62,6 +64,8 @@ const renderLocalizedRoutes = () =>
       <Route key={`${code}-services-en`} path={`${prefix}/services`} element={<Services />} />,
       <Route key={`${code}-service-detail`} path={`${prefix}/xizmatlar/:slug`} element={<ServiceDetail />} />,
       <Route key={`${code}-service-detail-en`} path={`${prefix}/services/:slug`} element={<ServiceDetail />} />,
+      <Route key={`${code}-problems`} path={`${prefix}/tish-muammolari`} element={<ProblemsHub />} />,
+      <Route key={`${code}-problem-detail`} path={`${prefix}/tish-muammolari/:slug`} element={<ProblemDetail />} />,
       <Route key={`${code}-doctors`} path={`${prefix}/shifokorlar`} element={<Doctors />} />,
       <Route key={`${code}-doctors-en`} path={`${prefix}/doctors`} element={<Doctors />} />,
       <Route key={`${code}-about`} path={`${prefix}/biz-haqimizda`} element={<About />} />,

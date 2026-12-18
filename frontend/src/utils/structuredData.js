@@ -2,6 +2,7 @@ import { CLINIC } from "../constants/clinic";
 import { CLINIC_PHOTO_URLS } from "../constants/clinicPhotos";
 import { DOCTORS } from "../constants/doctors";
 import { SERVICES } from "../constants/services";
+import { SITE_LASTMOD } from "../constants/siteConfig";
 import { toCanonicalUrl } from "../utils/language";
 
 /** Schema.org Person for one Aura Smile doctor, linked back to the clinic entity. */
@@ -20,6 +21,7 @@ export const buildDoctorPerson = (doc, lang = "uz") => ({
 
 const PAGE_TYPE_BY_ROUTE = {
   "/shifokorlar": "CollectionPage",
+  "/tish-muammolari": "CollectionPage",
   "/xizmatlar": "CollectionPage",
   "/galereya": "CollectionPage",
   "/biz-haqimizda": "AboutPage",
@@ -40,6 +42,8 @@ export const buildDentistSchemaGraph = ({
   breadcrumbs = [],
   includeHeroVideo = false,
   includeCatalog = false,
+  condition = null,
+  itemList = null,
 }) => {
   const canonicalUrl = toCanonicalUrl(CLINIC.siteUrl, pathname, lang);
   const clinicId = `${CLINIC.siteUrl}/#clinic`;
@@ -47,7 +51,7 @@ export const buildDentistSchemaGraph = ({
   const cleanRoute = pathname.replace(/\/+$/, "") || "/";
   const addrParts = CLINIC.addressParts;
 
-  const pageType = service
+  const pageType = service || condition
     ? "MedicalWebPage"
     : PAGE_TYPE_BY_ROUTE[cleanRoute] || "WebPage";
 
@@ -272,6 +276,39 @@ export const buildDentistSchemaGraph = ({
       inLanguage: lang,
       publisher: { "@id": clinicId },
     });
+  }
+
+  if (condition) {
+    webPageEntity.about = { "@id": `${canonicalUrl}#condition` };
+    webPageEntity.mainEntity = { "@id": `${canonicalUrl}#condition` };
+    webPageEntity.audience = { "@type": "Patient" };
+    webPageEntity.lastReviewed = SITE_LASTMOD;
+    webPageEntity.reviewedBy = { "@id": clinicId };
+    graph.push({
+      "@type": "MedicalCondition",
+      "@id": `${canonicalUrl}#condition`,
+      name: condition.title[lang] || condition.title.uz,
+      description: condition.description[lang] || condition.description.uz,
+      signOrSymptom: condition.signs.map((s) => ({ "@type": "MedicalSignOrSymptom", name: s[lang] || s.uz })),
+      possibleTreatment: {
+        "@type": "MedicalProcedure",
+        name: condition.serviceTitle,
+        url: toCanonicalUrl(CLINIC.siteUrl, `/xizmatlar/${condition.serviceSlug}`, lang),
+        provider: { "@id": clinicId },
+      },
+      relevantSpecialty: "https://schema.org/Dentistry",
+    });
+  }
+
+  if (itemList?.length) {
+    webPageEntity.mainEntity = {
+      "@type": "ItemList",
+      itemListElement: itemList.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        ...(item.id ? { item: { "@id": item.id } } : { name: item.name, url: item.url }),
+      })),
+    };
   }
 
   if (service) {

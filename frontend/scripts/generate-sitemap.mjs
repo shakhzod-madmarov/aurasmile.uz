@@ -78,6 +78,8 @@ const getPriority = (basePath) => {
   if (basePath === "/") return "1.0";
   if (basePath === "/xizmatlar" || basePath === "/qabul") return "0.9";
   if (basePath.startsWith("/xizmatlar/")) return "0.85";
+  if (basePath === "/tish-muammolari") return "0.85";
+  if (basePath.startsWith("/tish-muammolari/")) return "0.8";
   return "0.75";
 };
 

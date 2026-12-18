@@ -66,6 +66,14 @@ export const Footer = () => {
               ))}
               <li>
                 <Link
+                  to={localizePath("/tish-muammolari", lang)}
+                  className="text-[#CDE2E1]/85 transition-colors hover:text-white"
+                >
+                  {t({ uz: "Tish muammolari", ru: "Проблемы с зубами", en: "Dental problems" })}
+                </Link>
+              </li>
+              <li>
+                <Link
                   to={localizePath("/qabul", lang)}
                   className="text-[#CDE2E1]/85 transition-colors hover:text-white"
                 >

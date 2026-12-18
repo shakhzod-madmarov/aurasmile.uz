@@ -35,9 +35,20 @@ export const SERVICE_SLUGS = [
   "chistka",
 ];
 
+export const PROBLEM_SLUGS = [
+  "tish-ogrigi",
+  "milk-shishi-flyus",
+  "milk-qonashi",
+  "tish-sindi",
+  "tish-sezuvchanligi",
+  "aql-tishi",
+  "ogiz-hidi",
+];
+
 export const STATIC_ROUTES = [
   "/",
   "/xizmatlar",
+  "/tish-muammolari",
   "/shifokorlar",
   "/biz-haqimizda",
   "/galereya",
@@ -49,6 +60,7 @@ export const STATIC_ROUTES = [
 export const BASE_ROUTES = [
   ...STATIC_ROUTES,
   ...SERVICE_SLUGS.map((slug) => `/xizmatlar/${slug}`),
+  ...PROBLEM_SLUGS.map((slug) => `/tish-muammolari/${slug}`),
 ];
 
 export const stripLangPrefix = (pathname = "/") => {
