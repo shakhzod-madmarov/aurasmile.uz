@@ -12,7 +12,7 @@ export const SEARCH_ENGINES = {
   // Google Search Console → HTML tag → content="..."
   googleVerification: "",
   // Yandex Webmaster → Meta tag → content="..."
-  yandexVerification: "",
+  yandexVerification: "a1f2df54b4519aae",
   // Bing Webmaster Tools → HTML Meta Tag → content="..."
   bingVerification: "",
   // Yandex Metrika counter number, for example 98765432

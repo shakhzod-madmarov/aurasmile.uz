@@ -14,7 +14,7 @@ const walkHtml = (dir) => {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...walkHtml(full));
-    } else if (entry.isFile() && entry.name.endsWith(".html") && entry.name !== "404.html") {
+    } else if (entry.isFile() && entry.name.endsWith(".html") && entry.name !== "404.html" && !/^(yandex_|google)[0-9a-z]+\.html$/.test(entry.name)) {
       results.push(full);
     }
   }
