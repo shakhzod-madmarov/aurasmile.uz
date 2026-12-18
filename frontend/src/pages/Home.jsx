@@ -170,7 +170,7 @@ export const Home = () => {
           />
           <video
             ref={bgVideoRef}
-            src="/aura_clinic_hero.mp4?v=1"
+            src="/aura_clinic_hero.mp4?v=2"
             poster="/aura_clinic_hero_poster.webp"
             autoPlay
             loop

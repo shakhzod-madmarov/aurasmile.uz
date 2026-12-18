@@ -273,8 +273,8 @@ export const buildDentistSchemaGraph = ({
       thumbnailUrl: `${CLINIC.siteUrl}/aura_clinic_hero_poster.webp`,
       contentUrl: `${CLINIC.siteUrl}/aura_clinic_hero.mp4`,
       encodingFormat: "video/mp4",
-      duration: "PT6S",
-      uploadDate: "2026-12-15T00:00:00+05:00",
+      duration: "PT19S",
+      uploadDate: "2026-12-18T00:00:00+05:00",
       inLanguage: lang,
       publisher: { "@id": clinicId },
     });

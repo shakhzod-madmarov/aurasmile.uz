@@ -136,7 +136,7 @@ const urls = BASE_ROUTES.flatMap((basePath) => {
           "      <video:title>Aura Smile Jizzax — Clinic Reception &amp; Dental Suites Tour</video:title>",
           "      <video:description>Virtual tour inside Aura Smile 24/7 dental clinic at 85 Gavhar St, Tashlak MFY, Jizzakh.</video:description>",
           `      <video:content_loc>${SITE_URL}/aura_clinic_hero.mp4</video:content_loc>`,
-          "      <video:duration>6</video:duration>",
+          "      <video:duration>19</video:duration>",
           "    </video:video>",
         ]
       : [];
