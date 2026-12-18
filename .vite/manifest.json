@@ -4,7 +4,7 @@
     "name": "vendor-react"
   },
   "index.html": {
-    "file": "assets/index-BIKciHh1.js",
+    "file": "assets/index-DUex9aY_.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -25,6 +25,7 @@
       "assets/treatment_veneers-NM-Y47Aw.webp",
       "assets/treatment_whitening-C3EZNCtm.webp",
       "assets/treatment_cleaning-D3T_O8VR.webp",
+      "assets/treatment_kids-CH48jdUP.webp",
       "assets/poster_catalog_cover-BS9AK7xp.webp",
       "assets/poster_mission-s9dOffrc.webp",
       "assets/poster_sterile-DCszcrk7.webp",
@@ -153,6 +154,10 @@
   "src/assets/treatment_implant.webp": {
     "file": "assets/treatment_implant-DG0nqcuw.webp",
     "src": "src/assets/treatment_implant.webp"
+  },
+  "src/assets/treatment_kids.webp": {
+    "file": "assets/treatment_kids-CH48jdUP.webp",
+    "src": "src/assets/treatment_kids.webp"
   },
   "src/assets/treatment_restoration.webp": {
     "file": "assets/treatment_restoration-DJwf_bO3.webp",

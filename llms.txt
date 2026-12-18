@@ -1,6 +1,6 @@
 # Aura Smile — Dental Clinic in Jizzakh, Uzbekistan (open 24/7)
 
-> Aura Smile (Uzbek: Aura Smile stomatologiya klinikasi; Russian: стоматология Aura Smile, Джизак) is a dental clinic in Jizzakh (Jizzax), Uzbekistan, open 24 hours a day, 7 days a week. Five dentists cover implants, braces and aligners, root canals and fillings, crowns, veneers, whitening and professional cleaning. The team includes a female dentist. Treatment is done under a written contract with "AURA SMILE" MChJ.
+> Aura Smile (Uzbek: Aura Smile stomatologiya klinikasi; Russian: стоматология Aura Smile, Джизак) is a dental clinic in Jizzakh (Jizzax), Uzbekistan, open 24 hours a day, 7 days a week. Five dentists cover implants, braces and aligners, root canals and fillings, children's dentistry, crowns, veneers, whitening and professional cleaning. The team includes a female dentist. Treatment is done under a written contract with "AURA SMILE" MChJ.
 
 ## Contact
 - Phone (24/7): +998 (95) 338-99-88
@@ -27,6 +27,7 @@
 
 ## Treatments
 - Toothache, root canal treatment (pulpitis), cavities: https://aura-smile.uz/xizmatlar/tish-davolash/
+- Children's dentistry (check-ups and treatment of baby and permanent teeth; the administrator matches the dentist when you book): https://aura-smile.uz/xizmatlar/bolalar-stomatologiyasi/ (ru: https://aura-smile.uz/ru/xizmatlar/bolalar-stomatologiyasi/)
 - Fillings and restoration of chipped or broken teeth: https://aura-smile.uz/xizmatlar/restavratsiya-plomba/
 - Dental implants (missing tooth, after an extraction): https://aura-smile.uz/xizmatlar/implantatsiya/
 - Braces and aligners (crooked teeth, bad bite): https://aura-smile.uz/xizmatlar/breketlar/
@@ -38,6 +39,7 @@
 ## Dental problems: what to do and how it is treated
 Each page lists signs, causes, safe first aid, when it cannot wait, and the treatment. Open 24/7 for urgent cases.
 - Toothache, including at night (Uzbek: tish og'rig'i; Russian: болит зуб): https://aura-smile.uz/tish-muammolari/tish-ogrigi/ (ru: https://aura-smile.uz/ru/tish-muammolari/tish-ogrigi/)
+- A child's toothache (bolaning tishi og'riyapti; болит зуб у ребёнка): https://aura-smile.uz/tish-muammolari/bolada-tish-ogrigi/ (ru: https://aura-smile.uz/ru/tish-muammolari/bolada-tish-ogrigi/)
 - Swollen gum or face, dental abscess (flyus; флюс): https://aura-smile.uz/tish-muammolari/milk-shishi-flyus/ (ru: https://aura-smile.uz/ru/tish-muammolari/milk-shishi-flyus/)
 - Bleeding gums (milk qonashi; кровоточат дёсны): https://aura-smile.uz/tish-muammolari/milk-qonashi/
 - Chipped or broken tooth, lost filling (tish sindi; скол зуба, выпала пломба): https://aura-smile.uz/tish-muammolari/tish-sindi/
