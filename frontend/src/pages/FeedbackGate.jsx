@@ -6,7 +6,7 @@ import { getSeoMeta } from "../constants/seo";
 import { useLanguage } from "../context/LanguageContext";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
 
-/** Review page. The site cannot store reviews, so it points to Yandex and the phone. */
+/** Review page. The site cannot store reviews, so it points to Google, Yandex and the phone. */
 export const FeedbackGate = () => {
   const { lang, t } = useLanguage();
   const meta = getSeoMeta("/baho", lang);
@@ -38,19 +38,29 @@ export const FeedbackGate = () => {
         breadcrumbs={breadcrumbs}
         title={t({ uz: "Qabul qanday o'tdi?", ru: "Как прошёл приём?", en: "How was your visit?" })}
         lead={t({
-          uz: "Yandex Xaritada fikringizni yozing. Sharhlar boshqa bemorlarga klinika tanlashda yordam beradi.",
-          ru: "Оставьте отзыв в Яндекс Картах. Отзывы помогают другим пациентам выбрать клинику.",
-          en: "Leave a review on Yandex Maps. Reviews help other patients choose a clinic.",
+          uz: "Google yoki Yandex Xaritada fikringizni yozing. Sharhlar boshqa bemorlarga klinika tanlashda yordam beradi.",
+          ru: "Оставьте отзыв в Google или Яндекс Картах. Отзывы помогают другим пациентам выбрать клинику.",
+          en: "Leave a review on Google or Yandex Maps. Reviews help other patients choose a clinic.",
         })}
       >
-        <a
-          href={CLINIC.maps.yandexReviewsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-aura-primary mt-6 text-base"
-        >
-          {t({ uz: "Yandex'da sharh qoldirish", ru: "Оставить отзыв в Яндексе", en: "Leave a review on Yandex" })}
-        </a>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={CLINIC.maps.googleReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-aura-primary text-base"
+          >
+            {t({ uz: "Google'da sharh qoldirish", ru: "Оставить отзыв в Google", en: "Leave a review on Google" })}
+          </a>
+          <a
+            href={CLINIC.maps.yandexReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-aura-secondary text-base"
+          >
+            {t({ uz: "Yandex'da sharh qoldirish", ru: "Оставить отзыв в Яндексе", en: "Leave a review on Yandex" })}
+          </a>
+        </div>
         <p className="mt-8 max-w-2xl text-base leading-relaxed text-ink-muted">
           {t({
             uz: "Biror narsa yoqmagan bo'lsa, administratorga ayting, hal qilishga harakat qilamiz:",

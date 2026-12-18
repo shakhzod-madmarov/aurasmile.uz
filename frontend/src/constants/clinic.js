@@ -117,6 +117,7 @@ export const CLINIC = {
     yandexHouseUrl:
       "https://yandex.uz/maps/21606/jizzakh/house/gavxar_ko_chasi_85/Yk4YfgVnQU0PQFpqfX1zeH1jbA==/",
     yandexReviewsUrl: "https://yandex.uz/maps/org/aura_smile/157173425288/reviews/",
+    googleReviewUrl: "https://g.page/r/CcqT4LRepNIsEBM/review",
     yandexRouteUrl: "https://yandex.uz/maps/?rtext=~40.129108,67.827889&rtt=auto",
     yandexWidgetSrc:
       "https://yandex.uz/map-widget/v1/?ll=67.827889%2C40.129108&mode=search&oid=157173425288&ol=biz&z=16.63",
