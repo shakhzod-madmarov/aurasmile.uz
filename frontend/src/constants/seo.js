@@ -29,9 +29,9 @@ export const PAGE_SEO = {
       en: "24/7 dental clinic in Jizzakh, Uzbekistan: toothache, implants, braces, veneers, cleaning. Tashkent-trained dentists, including a female dentist. 85 Gavhar St.",
     },
     keywords: {
-      uz: "stomatologiya Jizzax, tish shifokori Jizzax, 24/7 stomatolog, tunda tish og'rig'i, tish davolash, kanal davolash, plomba, tish implanti, breket, elayner, vinir, sirkon toj, tish oqartirish, chistka, ayol stomatolog, Aura Smile, Жиззах стоматология, Toshkent Samarqand Andijon Farg'ona Namangan Sirdaryo stomatologiya",
-      ru: "стоматология Джизак, стоматолог Джизак круглосуточно, болит зуб ночью, лечение зубов, лечение каналов, пломба, имплант зуба, брекеты, элайнеры, виниры, циркониевые коронки, отбеливание, чистка зубов, женщина стоматолог, Aura Smile, стоматология Узбекистан, Ташкент Самарканд Андижан Фергана Таджикистан Казахстан",
-      en: "dentist Jizzakh, dental clinic Uzbekistan, 24/7 emergency dentist, toothache, root canal, fillings, dental implants, braces, aligners, veneers, zirconia crowns, teeth whitening, teeth cleaning, female dentist, Aura Smile, dentist near Tashkent Samarkand",
+      uz: "stomatologiya Jizzax, tish shifokori Jizzax, bolalar stomatologi Jizzax, 24/7 stomatolog, tunda tish og'rig'i, tish davolash, kanal davolash, plomba, tish implanti, breket, elayner, vinir, sirkon toj, tish oqartirish, chistka, ayol stomatolog, Aura Smile, Жиззах стоматология, Toshkent Samarqand Andijon Farg'ona Namangan Sirdaryo stomatologiya",
+      ru: "стоматология Джизак, детская стоматология Джизак, стоматолог Джизак круглосуточно, болит зуб ночью, лечение зубов, лечение каналов, пломба, имплант зуба, брекеты, элайнеры, виниры, циркониевые коронки, отбеливание, чистка зубов, женщина стоматолог, Aura Smile, стоматология Узбекистан, Ташкент Самарканд Андижан Фергана Таджикистан Казахстан",
+      en: "dentist Jizzakh, children's dentist Jizzakh, dental clinic Uzbekistan, 24/7 emergency dentist, toothache, root canal, fillings, dental implants, braces, aligners, veneers, zirconia crowns, teeth whitening, teeth cleaning, female dentist, Aura Smile, dentist near Tashkent Samarkand",
     },
   },
   "/xizmatlar": {
@@ -41,13 +41,13 @@ export const PAGE_SEO = {
       en: "Dental Services in Jizzakh — Implants, Braces, Therapy & Hygiene | Aura Smile",
     },
     description: {
-      uz: "Aura Smile klinikasining 8 ta asosiy stomatologik yo'nalishi: implantatsiya, breket va elaynerlar, tish davolash, plomba, sirkon va metalkeramika tojlar, vinirlar, oqartirish va chistka. Har bir xizmatni kim bajarishini ko'ring.",
-      ru: "8 направлений стоматологии Aura Smile в Джизаке: имплантация, брекеты и элайнеры, лечение и пломбы, коронки, виниры, отбеливание и чистка — и кто из врачей это делает.",
-      en: "All 8 treatments at Aura Smile Jizzakh: implants, braces and aligners, fillings and root canals, crowns, veneers, whitening and cleaning — and which doctor does each.",
+      uz: "Aura Smile klinikasining 9 ta asosiy stomatologik yo'nalishi: implantatsiya, breket va elaynerlar, tish davolash, bolalar stomatologiyasi, plomba, sirkon va metalkeramika tojlar, vinirlar, oqartirish va chistka. Har bir xizmatni kim bajarishini ko'ring.",
+      ru: "9 направлений стоматологии Aura Smile в Джизаке: имплантация, брекеты и элайнеры, лечение и пломбы, детская стоматология, коронки, виниры, отбеливание и чистка — и кто из врачей это делает.",
+      en: "All 9 treatments at Aura Smile Jizzakh: implants, braces and aligners, fillings and root canals, children's dentistry, crowns, veneers, whitening and cleaning — and which doctor does each.",
     },
     keywords: {
-      uz: "stomatologiya xizmatlari Jizzax, tish og'rig'i davolash, kanal davolash, plomba, implant, breket, vinir, sirkon toj, metalkeramika, oqartirish, chistka, milk qonashi, tish toshi",
-      ru: "услуги стоматологии Джизак, лечение зубов, лечение каналов, пломбы, имплантация, брекеты, виниры, коронки цирконий, металлокерамика, отбеливание, чистка, кровоточат дёсны",
+      uz: "stomatologiya xizmatlari Jizzax, bolalar stomatologiyasi, tish og'rig'i davolash, kanal davolash, plomba, implant, breket, vinir, sirkon toj, metalkeramika, oqartirish, chistka, milk qonashi, tish toshi",
+      ru: "услуги стоматологии Джизак, детская стоматология, лечение зубов, лечение каналов, пломбы, имплантация, брекеты, виниры, коронки цирконий, металлокерамика, отбеливание, чистка, кровоточат дёсны",
       en: "dental services Jizzakh, toothache treatment, root canal, fillings, implants, braces, veneers, zirconia crowns, whitening, teeth cleaning, bleeding gums",
     },
   },
@@ -170,6 +170,11 @@ const SERVICE_KEYWORDS = {
     uz: "tish davolash Jizzax, tish og'rig'i, tish og'riyapti, kanal davolash, pulpit davolash, nerv olish, karies davolash, tunda tish og'rig'i, shoshilinch stomatolog Jizzax",
     ru: "лечение зубов Джизак, болит зуб, лечение каналов, пульпит, удаление нерва, лечение кариеса, срочный стоматолог Джизак, зубная боль ночью",
     en: "toothache Jizzakh, root canal treatment, pulpitis, caries treatment, emergency dentist Jizzakh 24/7",
+  },
+  "bolalar-stomatologiyasi": {
+    uz: "bolalar stomatologiyasi Jizzax, bolalar stomatologi Jizzax, bolaning tishi og'riyapti, sut tishlarini davolash, bolalar tish davolash, bolani stomatologga olib borish, bolalar kariesi",
+    ru: "детская стоматология Джизак, детский стоматолог Джизак, болит зуб у ребёнка, лечение молочных зубов, лечение зубов детям, кариес у детей",
+    en: "children's dentistry Jizzakh, pediatric dentist Jizzakh, child toothache, baby teeth treatment, kids dental care, childhood cavities",
   },
   "restavratsiya-plomba": {
     uz: "plomba Jizzax, plomba qo'yish, plomba tushdi, singan tish tiklash, old tish restavratsiya, kompozit plomba, karies",

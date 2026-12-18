@@ -299,7 +299,7 @@ export const Home = () => {
               {t(UI_COPY.sections.allServicesBtn)}
             </Link>
           </div>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((svc) => (
               <ServiceCard key={svc.slug} service={svc} bookingSource="home-card" />
             ))}

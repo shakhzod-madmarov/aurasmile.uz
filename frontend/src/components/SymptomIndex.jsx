@@ -16,6 +16,8 @@ const SYMPTOMS = [
   { to: "/tish-muammolari/tish-sindi", label: { uz: "Plomba tushib ketdi", ru: "Выпала пломба", en: "Lost a filling" } },
   { to: "/tish-muammolari/tish-sindi", label: { uz: "Tish sindi yoki ushaldi", ru: "Скол или трещина зуба", en: "Chipped or cracked tooth" } },
   { slug: "metalkeramika-sirkon", label: { uz: "Tish ko'p yemirilgan, toj kerak", ru: "Зуб сильно разрушен, нужна коронка", en: "Badly damaged tooth, needs a crown" } },
+  { to: "/tish-muammolari/bolada-tish-ogrigi", label: { uz: "Bolaning tishi og'riyapti", ru: "У ребёнка болит зуб", en: "My child has a toothache" } },
+  { slug: "bolalar-stomatologiyasi", label: { uz: "Bola uchun ko'rik", ru: "Осмотр для ребёнка", en: "Check-up for a child" } },
   { to: "/tish-muammolari/milk-shishi-flyus", label: { uz: "Milk yoki yuz shishdi (flyus)", ru: "Флюс, опухла десна или щека", en: "Swollen gum or face (abscess)" } },
   { to: "/tish-muammolari/aql-tishi", label: { uz: "Aql tishi og'riyapti", ru: "Болит зуб мудрости", en: "Wisdom tooth pain" } },
   { slug: "implantatsiya", label: { uz: "Tish yo'q, o'rni bo'sh", ru: "Нет зуба", en: "Missing tooth" } },

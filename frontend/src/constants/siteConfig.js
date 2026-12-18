@@ -28,6 +28,7 @@ export const SERVICE_SLUGS = [
   "implantatsiya",
   "breketlar",
   "tish-davolash",
+  "bolalar-stomatologiyasi",
   "restavratsiya-plomba",
   "metalkeramika-sirkon",
   "vinirlar",
@@ -37,6 +38,7 @@ export const SERVICE_SLUGS = [
 
 export const PROBLEM_SLUGS = [
   "tish-ogrigi",
+  "bolada-tish-ogrigi",
   "milk-shishi-flyus",
   "milk-qonashi",
   "tish-sindi",

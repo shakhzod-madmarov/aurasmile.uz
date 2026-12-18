@@ -44,6 +44,7 @@ const SERVICE_IMAGE_MAP = {
   "/xizmatlar/implantatsiya": { key: "treatment_implant", title: "Aura Smile — Tish implantatsiyasi Jizzax" },
   "/xizmatlar/breketlar": { key: "treatment_braces", title: "Aura Smile — Breketlar WebCeph Jizzax" },
   "/xizmatlar/tish-davolash": { key: "treatment_therapy", title: "Aura Smile — Tish davolash Kofferdam" },
+  "/xizmatlar/bolalar-stomatologiyasi": { key: "treatment_kids", title: "Aura Smile — Bolalar stomatologiyasi Jizzax" },
   "/xizmatlar/restavratsiya-plomba": { key: "treatment_restoration", title: "Aura Smile — Anatomik restavratsiya" },
   "/xizmatlar/metalkeramika-sirkon": { key: "treatment_crowns", title: "Aura Smile — Metalkeramika va sirkon tojlar" },
   "/xizmatlar/vinirlar": { key: "treatment_veneers", title: "Aura Smile — Estetik vinirlar Jizzax" },

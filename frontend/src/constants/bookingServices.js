@@ -36,6 +36,15 @@ export const BOOKING_SERVICES = [
     },
   },
   {
+    id: "bolalar-stomatologiyasi",
+    durationMin: 30,
+    title: {
+      uz: "Bolalar stomatologiyasi",
+      ru: "Детская стоматология",
+      en: "Children's dentistry",
+    },
+  },
+  {
     id: "restavratsiya-plomba",
     durationMin: 60,
     title: {

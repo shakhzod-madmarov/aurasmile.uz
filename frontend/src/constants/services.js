@@ -5,6 +5,7 @@ export const SERVICE_CATEGORIES = [
   { id: "ortho", label: { uz: "Breketlar", ru: "Брекеты", en: "Braces" } },
   { id: "prosthetics", label: { uz: "Toj va ko'priklar", ru: "Коронки и мосты", en: "Crowns and bridges" } },
   { id: "aesthetics", label: { uz: "Vinir, oqartirish, chistka", ru: "Виниры, отбеливание, чистка", en: "Veneers, whitening, cleaning" } },
+  { id: "kids", label: { uz: "Bolalar stomatologiyasi", ru: "Детская стоматология", en: "Children's dentistry" } },
 ];
 
 export const SERVICES = [
@@ -232,6 +233,112 @@ export const SERVICES = [
           uz: "Chirigan joy ko'pincha sog'lom tishdek ko'rinadi. Bo'yoq uni ko'rsatadi, lupa esa to'liq tozalashga yordam beradi. Shunda plomba ostida karies qaytish xavfi kamayadi.",
           ru: "Кариес часто выглядит как здоровый зуб. Краситель его показывает, а увеличение помогает убрать его полностью. Так меньше риск, что он вернётся под пломбой.",
           en: "Decay often looks like healthy tooth. The dye reveals it and magnification helps remove all of it. That lowers the risk of it coming back under the filling.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "bolalar-stomatologiyasi",
+    bookingId: "bolalar-stomatologiyasi",
+    category: "kids",
+    schemaProcedureType: "NoninvasiveProcedure",
+    relevantSpecialty: ["https://schema.org/Dentistry", "https://schema.org/Pediatric"],
+    imageKey: "kids",
+    shortTitle: { uz: "Bolalar", ru: "Детям", en: "Children" },
+    title: {
+      uz: "Bolalar stomatologiyasi",
+      ru: "Детская стоматология",
+      en: "Children's dentistry",
+    },
+    shortDesc: {
+      uz: "Bolangiz uchun ko'rik, sut va doimiy tishlarni davolash va tishlarni parvarish qilish bo'yicha maslahat. Tish og'riganda avval qo'ng'iroq qiling.",
+      ru: "Осмотр ребёнка, лечение молочных и постоянных зубов и советы по уходу. Если у ребёнка болит зуб, сначала позвоните.",
+      en: "Check-ups for your child, treatment of baby and permanent teeth, and advice on tooth care. If your child has a toothache, call us first.",
+    },
+    overview: {
+      uz: "Bolalar stomatologiyasi sut tishlari va yangi chiqqan doimiy tishlarni davolash va saqlashga qaratilgan. Birinchi tashrifda shifokor bola bilan tanishadi, og'izni ko'zdan kechiradi va nima qilinishini tushuntiradi. Sut tishlarini ham o'z vaqtida davolash kerak: karies bolaga og'riq beradi, yallig'lanishga olib keladi va ostidagi doimiy tishga zarar yetkazishi mumkin. Qabulga yozilayotganda bolaning yoshi va shikoyatini ayting, administrator mos shifokorni belgilaydi.",
+      ru: "Детская стоматология занимается лечением и сохранением молочных и только что прорезавшихся постоянных зубов. На первом приёме врач знакомится с ребёнком, осматривает рот и объясняет, что будет происходить. Молочные зубы тоже нужно лечить вовремя: кариес причиняет ребёнку боль, вызывает воспаление и может повредить зачаток постоянного зуба под ним. При записи назовите возраст ребёнка и жалобу, и администратор подберёт подходящего врача.",
+      en: "Children's dentistry looks after baby teeth and newly erupted permanent teeth. At the first visit the dentist gets to know your child, checks the mouth and explains what will happen. Baby teeth need treatment on time too: decay hurts, causes inflammation and can damage the permanent tooth growing under it. When you book, tell us your child's age and the complaint, and the administrator will match the right dentist.",
+    },
+    duration: {
+      uz: "Bola yoshi va davolash hajmiga qarab",
+      ru: "Зависит от возраста ребёнка и объёма лечения",
+      en: "Depends on the child's age and the treatment",
+    },
+    anesthesia: {
+      uz: "Og'riqsizlantirish bola yoshi va holatiga qarab shifokor bilan kelishiladi",
+      ru: "Обезболивание подбираем по возрасту и состоянию ребёнка вместе с врачом",
+      en: "Pain relief is chosen with the dentist to suit your child's age and condition",
+    },
+    warrantyNote: {
+      uz: "Har 6 oyda profilaktik ko'rik tavsiya etiladi",
+      ru: "Профилактический осмотр рекомендуем раз в 6 месяцев",
+      en: "A check-up every 6 months is recommended",
+    },
+    protocols: [
+      {
+        title: { uz: "Tanishuv va ko'rik", ru: "Знакомство и осмотр", en: "Meeting and exam" },
+        desc: {
+          uz: "Shifokor bolaga nima qilishini oddiy so'zlar bilan tushuntiradi va og'izni ko'radi. Kerak bo'lsa, rentgen snimkasi olinadi.",
+          ru: "Врач простыми словами объясняет ребёнку, что будет делать, и осматривает рот. При необходимости делает рентгеновский снимок.",
+          en: "The dentist explains in simple words what will happen and checks the mouth. An X-ray is taken if needed.",
+        },
+      },
+      {
+        title: { uz: "Davolash", ru: "Лечение", en: "Treatment" },
+        desc: {
+          uz: "Karies tozalanadi va tish plomba bilan tiklanadi. Og'riqsizlantirish usuli bolaning yoshi va holatiga qarab tanlanadi.",
+          ru: "Убираем кариес и восстанавливаем зуб пломбой. Способ обезболивания выбираем по возрасту и состоянию ребёнка.",
+          en: "Decay is removed and the tooth is restored with a filling. The pain relief is chosen to suit your child's age and condition.",
+        },
+      },
+      {
+        title: { uz: "Ota-onaga tavsiyalar", ru: "Советы родителям", en: "Advice for parents" },
+        desc: {
+          uz: "Tish yuvish, ovqatlanish va keyingi ko'rik muddati bo'yicha maslahat beramiz.",
+          ru: "Подскажем, как чистить зубы, чем питаться и когда прийти на следующий осмотр.",
+          en: "We advise on brushing, diet and when to come for the next check-up.",
+        },
+      },
+    ],
+    indications: [
+      { uz: "Bolada tish og'riyapti yoki sovuq-issiqdan zirqiraydi", ru: "У ребёнка болит зуб или он реагирует на холодное и горячее", en: "Your child has a toothache or sensitivity to hot and cold" },
+      { uz: "Sut tishida qora dog' yoki teshik bor", ru: "На молочном зубе тёмное пятно или дырка", en: "A baby tooth has a dark spot or a hole" },
+      { uz: "Tish urilib yoki yiqilib sinib ketdi", ru: "Зуб откололся или повреждён при ударе или падении", en: "A tooth is chipped or hurt in a fall or knock" },
+      { uz: "Tishlar noto'g'ri chiqyapti yoki qiyshiq", ru: "Зубы прорезываются неправильно или растут криво", en: "Teeth are coming in crooked or in the wrong place" },
+      { uz: "Oddiy profilaktik ko'rik kerak (har 6 oyda)", ru: "Нужен профилактический осмотр (раз в 6 месяцев)", en: "A routine check-up (every 6 months)" },
+    ],
+    faqs: [
+      {
+        question: { uz: "Bolani qaysi yoshdan stomatologga olib kelish kerak?", ru: "С какого возраста вести ребёнка к стоматологу?", en: "When should my child first see a dentist?" },
+        answer: {
+          uz: "Birinchi tish chiqqanda yoki bir yoshga to'lguncha ko'rikdan o'tkazish tavsiya etiladi. Keyin har 6 oyda bir marta.",
+          ru: "Рекомендуем прийти, когда появился первый зуб, или до года. Дальше — на осмотр раз в 6 месяцев.",
+          en: "We recommend a first visit when the first tooth appears, or by your child's first birthday, then a check-up every 6 months.",
+        },
+      },
+      {
+        question: { uz: "Sut tishini davolash kerakmi? Baribir tushib ketadi-ku.", ru: "Нужно ли лечить молочные зубы? Они же всё равно выпадут.", en: "Do baby teeth need treatment? They fall out anyway." },
+        answer: {
+          uz: "Ha. Davolanmagan sut tishi og'riydi, yallig'lanadi, ovqatlanishga xalaqit beradi va ostidagi doimiy tishga zarar yetkazishi mumkin.",
+          ru: "Да. Нелеченый молочный зуб болит, воспаляется, мешает есть и может повредить постоянный зуб под ним.",
+          en: "Yes. An untreated baby tooth hurts, gets inflamed, makes eating hard and can damage the permanent tooth under it.",
+        },
+      },
+      {
+        question: { uz: "Bola stomatologdan qo'rqsa nima qilish kerak?", ru: "Что делать, если ребёнок боится стоматолога?", en: "What if my child is afraid of the dentist?" },
+        answer: {
+          uz: "Bolani oldindan qo'rqitmang va «og'rimaydi» deb va'da bermang, shunchaki nima bo'lishini oddiy aytib bering. Shifokor har bosqichni bolaga oddiy so'zlar bilan tushuntiradi.",
+          ru: "Не пугайте заранее и не обещайте «не будет больно», просто спокойно расскажите, что будет. Врач объясняет ребёнку каждый шаг простыми словами.",
+          en: "Don't scare your child in advance or promise it won't hurt, just calmly say what will happen. The dentist explains each step in simple words.",
+        },
+      },
+      {
+        question: { uz: "Bolani qaysi shifokor davolaydi?", ru: "Какой врач лечит детей?", en: "Which dentist treats children?" },
+        answer: {
+          uz: "Qabulga yozilayotganda bolaning yoshi va shikoyatini ayting. Administrator mos shifokorni belgilaydi va vaqtni tasdiqlaydi.",
+          ru: "При записи назовите возраст ребёнка и жалобу. Администратор подберёт подходящего врача и подтвердит время.",
+          en: "When you book, give your child's age and the complaint. The administrator will match the right dentist and confirm the time.",
         },
       },
     ],

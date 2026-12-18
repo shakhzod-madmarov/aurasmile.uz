@@ -89,6 +89,87 @@ export const PROBLEMS = [
     ],
   },
   {
+    slug: "bolada-tish-ogrigi",
+    serviceSlug: "bolalar-stomatologiyasi",
+    bookingId: "bolalar-stomatologiyasi",
+    urgent: true,
+    title: L("Bolada tish og'rig'i", "Зубная боль у ребёнка", "Toothache in a child"),
+    seoTitle: L(
+      "Bolaning tishi og'riyapti: nima qilish kerak — bolalar stomatologi Jizzax | Aura Smile",
+      "Болит зуб у ребёнка: что делать — детский стоматолог в Джизаке | Aura Smile",
+      "Child's toothache: what to do — children's dentist in Jizzakh | Aura Smile"
+    ),
+    description: L(
+      "Bolaning tishi og'riyaptimi? Sabablari, hozir nima qilish mumkin va qachon darhol shifokorga borish kerak. Aura Smile Jizzax: +998 (95) 338-99-88.",
+      "У ребёнка болит зуб? Причины, что можно сделать сейчас и когда нужно сразу к врачу. Aura Smile, Джизак: +998 (95) 338-99-88.",
+      "Does your child have a toothache? Causes, what you can do right now and when to see a dentist straight away. Aura Smile, Jizzakh: +998 (95) 338-99-88."
+    ),
+    keywords: L(
+      "bolaning tishi og'riyapti, bolada tish og'rig'i, sut tishi og'riydi, bola tishi og'riganda nima qilish kerak, bolalar stomatologi Jizzax, bolalar stomatologiyasi Jizzax",
+      "болит зуб у ребёнка, зубная боль у ребёнка что делать, болит молочный зуб, детский стоматолог Джизак, детская стоматология Джизак",
+      "child toothache, baby tooth pain, what to do when a child has toothache, children's dentist Jizzakh, pediatric dentist Jizzakh"
+    ),
+    intro: L(
+      "Bolada tish og'rig'i ko'pincha sut tishidagi karies sabab bo'ladi. Bolalarning tish emali yupqaroq, shuning uchun karies tez chuqurlashadi. Og'riq o'tib ketsa ham, sabab yo'qolmaydi, shuning uchun tishni shifokorga ko'rsatish kerak.",
+      "Зубная боль у детей чаще всего вызвана кариесом молочного зуба. Эмаль у детей тоньше, поэтому кариес углубляется быстро. Даже если боль прошла, причина не исчезла, поэтому зуб нужно показать врачу.",
+      "Toothache in children is most often caused by decay in a baby tooth. Children's enamel is thinner, so decay gets deep quickly. Even if the pain goes away, the cause doesn't, so the tooth should be seen by a dentist."
+    ),
+    signs: [
+      L("Bola tishini ushlaydi yoki bir tomonda chaynamaydi", "Ребёнок держится за щёку или не жуёт на одной стороне", "Your child holds their cheek or won't chew on one side"),
+      L("Sovuq, issiq yoki shirindan yig'laydi", "Плачет от холодного, горячего или сладкого", "Cries with cold, hot or sweet food"),
+      L("Tishda qora dog' yoki teshik ko'rinadi", "На зубе видно тёмное пятно или дырку", "A dark spot or hole is visible on the tooth"),
+      L("Kechasi uyg'onib yig'laydi", "Просыпается и плачет ночью", "Wakes up crying at night"),
+    ],
+    causes: [
+      L("Sut tishidagi karies", "Кариес молочного зуба", "Decay in a baby tooth"),
+      L("Tishlar orasiga tiqilib qolgan ovqat", "Еда, застрявшая между зубами", "Food stuck between the teeth"),
+      L("Tish urilishi yoki sinishi", "Ушиб или скол зуба", "A knock or a chipped tooth"),
+      L("Doimiy tish chiqishi yoki sut tishi tushishi", "Прорезывание постоянного зуба или выпадение молочного", "A permanent tooth coming through or a baby tooth loosening"),
+    ],
+    firstAid: [
+      L("Bolaga iliq suv bilan og'zini chayqatib bering (yutib yubormasligini kuzating).", "Дайте ребёнку прополоскать рот тёплой водой (следите, чтобы он не глотал).", "Let your child rinse with warm water (make sure they don't swallow it)."),
+      L("Tishlar orasiga ovqat tiqilgan bo'lsa, ehtiyotkorlik bilan ip yoki yumshoq cho'tka bilan tozalang.", "Если между зубами застряла еда, аккуратно уберите её нитью или мягкой щёткой.", "If food is stuck between the teeth, gently remove it with floss or a soft brush."),
+      L("Yuzga tashqaridan 10 daqiqa sovuq narsa qo'ying. Isitmang.", "Приложите холод к щеке снаружи на 10 минут. Не грейте.", "Hold something cold to the outside of the cheek for 10 minutes. Don't apply heat."),
+      L("Og'riq qoldiruvchi dori berishdan oldin dorixonachi yoki shifokor bilan maslahatlashing: bolaning yoshi va vazniga mos doza kerak. Kattalar dorisini bermang.", "Прежде чем давать обезболивающее, посоветуйтесь с врачом или фармацевтом: нужна доза по возрасту и весу ребёнка. Не давайте взрослые лекарства.", "Before giving a painkiller, check with a dentist or pharmacist: the dose depends on your child's age and weight. Don't give adult medicines."),
+    ],
+    urgentSigns: [
+      L("Yuz yoki milk shishgan", "Опухла щека или десна", "The face or gum is swollen"),
+      L("Harorat ko'tarilgan", "Поднялась температура", "There's a fever"),
+      L("Zarbadan keyin doimiy tish qimirlayapti yoki tushib ketdi", "После удара постоянный зуб шатается или выбит", "After a knock a permanent tooth is loose or knocked out"),
+    ],
+    treatment: L(
+      "Shifokor bolani ko'radi va og'riq manbasini topadi, kerak bo'lsa rentgen snimkasi olinadi. Karies tozalanib, tish plomba bilan tiklanadi. Og'riqsizlantirish usuli bolaning yoshi va holatiga qarab tanlanadi. Qabulga yozilayotganda bolaning yoshini ayting, administrator mos shifokorni belgilaydi.",
+      "Врач осматривает ребёнка и находит источник боли, при необходимости делает рентгеновский снимок. Кариес убирают, зуб восстанавливают пломбой. Способ обезболивания выбирают по возрасту и состоянию ребёнка. При записи назовите возраст, и администратор подберёт подходящего врача.",
+      "The dentist examines your child and finds the source of the pain, with an X-ray if needed. The decay is removed and the tooth is rebuilt with a filling. The pain relief is chosen to suit your child's age and condition. When you book, tell us your child's age and the administrator will match the right dentist."
+    ),
+    faqs: [
+      {
+        question: L("Sut tishi og'riyapti, baribir tushib ketadi. Davolash shartmi?", "Молочный зуб болит, он всё равно выпадет. Лечить обязательно?", "A baby tooth hurts and will fall out anyway. Does it need treating?"),
+        answer: L(
+          "Ha. Infeksiya ostidagi doimiy tishga zarar yetkazishi mumkin, og'riq esa bolaning ovqatlanishi va uyqusiga xalaqit beradi.",
+          "Да. Инфекция может повредить постоянный зуб под ним, а боль мешает ребёнку есть и спать.",
+          "Yes. The infection can damage the permanent tooth underneath, and the pain gets in the way of eating and sleeping."
+        ),
+      },
+      {
+        question: L("Bolaning tishi kechasi og'risa nima qilish kerak?", "Что делать, если у ребёнка зуб болит ночью?", "What if my child's tooth hurts at night?"),
+        answer: L(
+          "Yuqoridagi birinchi yordam qadamlarini bajaring va +998 (95) 338-99-88 raqamiga qo'ng'iroq qiling. Klinika 24/7 ishlaydi, qo'ng'iroqda bolaning yoshi va shikoyatini ayting.",
+          "Выполните шаги первой помощи выше и позвоните по номеру +998 (95) 338-99-88. Клиника работает круглосуточно, по телефону назовите возраст ребёнка и жалобу.",
+          "Follow the first-aid steps above and call +998 (95) 338-99-88. The clinic is open 24/7; on the phone, give your child's age and the complaint."
+        ),
+      },
+      {
+        question: L("Bola og'riqdan keyin shifokorga bormay qo'ysa nima bo'ladi?", "Что будет, если после боли не вести ребёнка к врачу?", "What happens if I don't take my child to a dentist after the pain?"),
+        answer: L(
+          "Og'riq o'tib ketishi mumkin, lekin karies davom etadi. Keyinroq tish yallig'lanib, yuz shishishi mumkin va davolash murakkablashadi.",
+          "Боль может пройти, но кариес продолжится. Позже зуб воспалится, может опухнуть щека, и лечение станет сложнее.",
+          "The pain may stop, but the decay carries on. Later the tooth can get inflamed, the cheek may swell, and treatment becomes harder."
+        ),
+      },
+    ],
+  },
+  {
     slug: "milk-shishi-flyus",
     serviceSlug: "tish-davolash",
     bookingId: "konsultatsiya-24-7",
@@ -536,14 +617,14 @@ export const PROBLEMS_HUB = {
     "Toothache and other dental problems: what to do | Aura Smile Jizzakh"
   ),
   description: L(
-    "Tish og'rig'i, flyus, milk qonashi, singan tish, sezuvchanlik, aql tishi va og'iz hidi: belgilar, birinchi yordam va davolash. Aura Smile Jizzaxda 24/7.",
-    "Зубная боль, флюс, кровоточивость дёсен, скол зуба, чувствительность, зуб мудрости и запах изо рта: признаки, первая помощь и лечение. Aura Smile в Джизаке, 24/7.",
-    "Toothache, abscess, bleeding gums, broken teeth, sensitivity, wisdom teeth and bad breath: signs, first aid and treatment. Aura Smile in Jizzakh, open 24/7."
+    "Tish og'rig'i, bolada tish og'rig'i, flyus, milk qonashi, singan tish, sezuvchanlik, aql tishi va og'iz hidi: belgilar, birinchi yordam va davolash. Aura Smile Jizzaxda 24/7.",
+    "Зубная боль, боль у ребёнка, флюс, кровоточивость дёсен, скол зуба, чувствительность, зуб мудрости и запах изо рта: признаки, первая помощь и лечение. Aura Smile в Джизаке, 24/7.",
+    "Toothache, a child's toothache, abscess, bleeding gums, broken teeth, sensitivity, wisdom teeth and bad breath: signs, first aid and treatment. Aura Smile in Jizzakh, open 24/7."
   ),
   keywords: L(
-    "tish og'rig'i, tish muammolari, flyus, milk qonashi, tish sindi, aql tishi, og'iz hidi, stomatolog Jizzax",
-    "зубная боль, проблемы с зубами, флюс, кровоточат дёсны, скол зуба, зуб мудрости, запах изо рта, стоматолог Джизак",
-    "toothache, dental problems, abscess, bleeding gums, broken tooth, wisdom tooth, bad breath, dentist Jizzakh"
+    "tish og'rig'i, bolada tish og'rig'i, tish muammolari, flyus, milk qonashi, tish sindi, aql tishi, og'iz hidi, stomatolog Jizzax",
+    "зубная боль, зубная боль у ребёнка, проблемы с зубами, флюс, кровоточат дёсны, скол зуба, зуб мудрости, запах изо рта, стоматолог Джизак",
+    "toothache, child toothache, dental problems, abscess, bleeding gums, broken tooth, wisdom tooth, bad breath, dentist Jizzakh"
   ),
   lead: L(
     "Muammoingizni tanlang: belgilari, hozir nima qilish mumkinligi va qanday davolanishini ko'rasiz. Shoshilinch holatda kechasi ham qo'ng'iroq qiling.",

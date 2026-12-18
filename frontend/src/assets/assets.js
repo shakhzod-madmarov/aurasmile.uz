@@ -11,6 +11,7 @@ import treatmentCrowns from "./treatment_crowns.webp";
 import treatmentVeneers from "./treatment_veneers.webp";
 import treatmentWhitening from "./treatment_whitening.webp";
 import treatmentCleaning from "./treatment_cleaning.webp";
+import treatmentKids from "./treatment_kids.webp";
 
 import posterCatalogCover from "./poster_catalog_cover.webp";
 import posterMission from "./poster_mission.webp";
@@ -48,6 +49,7 @@ export const ASSETS = {
     veneers: treatmentVeneers,
     whitening: treatmentWhitening,
     cleaning: treatmentCleaning,
+    kids: treatmentKids,
   },
   posters: {
     catalogCover: posterCatalogCover,

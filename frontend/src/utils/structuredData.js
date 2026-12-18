@@ -132,7 +132,7 @@ export const buildDentistSchemaGraph = ({
         name: r[lang] || r.uz,
       })),
     ],
-    medicalSpecialty: ["https://schema.org/Dentistry"],
+    medicalSpecialty: ["https://schema.org/Dentistry", "https://schema.org/Pediatric"],
     knowsAbout: [
       "Dental Implantology",
       "Orthodontics",
@@ -150,6 +150,8 @@ export const buildDentistSchemaGraph = ({
       "Bleeding gums",
       "Tartar removal",
       "Emergency dentist 24/7",
+      "Pediatric dentistry",
+      "Children's toothache",
     ],
     contactPoint: [
       {
@@ -319,7 +321,7 @@ export const buildDentistSchemaGraph = ({
       description: service.shortDesc[lang] || service.shortDesc.uz,
       url: canonicalUrl,
       procedureType: service.schemaProcedureType || "NoninvasiveProcedure",
-      relevantSpecialty: "https://schema.org/Dentistry",
+      relevantSpecialty: service.relevantSpecialty || "https://schema.org/Dentistry",
       provider: { "@id": clinicId },
       offers: {
         "@type": "Offer",

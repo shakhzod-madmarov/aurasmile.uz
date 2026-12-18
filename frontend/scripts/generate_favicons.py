@@ -23,6 +23,13 @@ def read_crest_path() -> str:
     return m.group(1)
 
 
+def read_tile_color() -> tuple:
+    with open(BRAND_MARK_JS, "r", encoding="utf-8") as f:
+        m = re.search(r'AURA_SMILE_TILE_COLOR = "#([0-9A-Fa-f]{6})"', f.read())
+    hexv = m.group(1) if m else "4A8B83"
+    return tuple(int(hexv[i : i + 2], 16) for i in (0, 2, 4))
+
+
 def load_font(size: int, bold: bool = False, rounded: bool = False):
     if rounded:
         for path in [r"C:\Windows\Fonts\ARLRDBD.TTF", r"C:\Windows\Fonts\segoeuib.ttf"]:
@@ -62,11 +69,7 @@ def make_clinic_teal_fg(size: int) -> Image.Image:
     return make_diagonal_gradient(size, (62, 129, 127), (71, 141, 139), (83, 154, 151))
 
 
-def render_crest_rgba(crest_d: str, size: int = 512, scale: float = 1.12) -> Image.Image:
-    """
-    Renders ONLY the free-floating Aura Smile tooth-and-profile silhouette on transparent
-    background (zero square frame), centered cleanly at the specified SVG scale.
-    """
+def render_crest_alpha(crest_d: str, size: int = 512, scale: float = 1.12) -> Image.Image:
     offset_vb = 50.0 * (1.0 - scale)
     mask_svg = (
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
@@ -77,19 +80,38 @@ def render_crest_rgba(crest_d: str, size: int = 512, scale: float = 1.12) -> Ima
     ).encode("utf-8")
     doc = fitz.open(stream=mask_svg, filetype="svg")
     pix = doc[0].get_pixmap(matrix=fitz.Matrix(size / 100.0, size / 100.0), alpha=True)
-    alpha = Image.frombytes("RGBA", (pix.width, pix.height), pix.samples).split()[3]
+    return Image.frombytes("RGBA", (pix.width, pix.height), pix.samples).split()[3]
 
-    out = Image.new("RGBA", (pix.width, pix.height), (0, 0, 0, 0))
-    out.paste(make_clinic_teal_fg(pix.width), (0, 0), alpha)
+
+def render_crest_rgba(crest_d: str, size: int = 512, scale: float = 1.12) -> Image.Image:
+    """
+    Renders ONLY the free-floating Aura Smile tooth-and-profile silhouette on transparent
+    background (zero square frame), centered cleanly at the specified SVG scale.
+    """
+    alpha = render_crest_alpha(crest_d, size, scale)
+    out = Image.new("RGBA", alpha.size, (0, 0, 0, 0))
+    out.paste(make_clinic_teal_fg(alpha.width), (0, 0), alpha)
     return out
+
+
+def make_tile(crest_d: str, size: int = 512, scale: float = 1.12, rounded: bool = True) -> Image.Image:
+    """The brand tile: white tooth on the logo's teal. Rounded for browser icons, square for platforms."""
+    teal = read_tile_color()
+    ss = 4 if rounded else 1
+    big = size * ss
+    tile = Image.new("RGBA", (big, big), teal + (255,))
+    alpha = render_crest_alpha(crest_d, size=big, scale=scale)
+    tile.paste((255, 255, 255, 255), (0, 0), alpha)
+    if rounded:
+        m = Image.new("L", (big, big), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, big - 1, big - 1], radius=int(big * 0.2), fill=255)
+        tile.putalpha(m)
+    return tile.resize((size, size), Image.Resampling.LANCZOS) if ss > 1 else tile
 
 
 def make_solid_platform_badge(crest_d: str, size: int = 512, scale: float = 0.90) -> Image.Image:
     """iOS/Android platform icon requiring opaque canvas without rounded/black corners."""
-    canvas = Image.new("RGBA", (size, size), (244, 250, 250, 255))
-    crest = render_crest_rgba(crest_d, size=size, scale=scale)
-    canvas.paste(crest, (0, 0), crest)
-    return canvas
+    return make_tile(crest_d, size=size, scale=scale, rounded=False)
 
 
 def build_schema_brand_logo(crest_d: str):
@@ -195,27 +217,11 @@ def build_og_card(crest_d: str):
 
 def write_vector_svgs(crest_d: str):
     """Writes transparent, theme-adaptive SVG tooth favicon (no enclosing square)."""
+    teal = "#%02X%02X%02X" % read_tile_color()
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    .tooth-fill {{ fill: url(#crestLight); }}
-    @media (prefers-color-scheme: dark) {{
-      .tooth-fill {{ fill: url(#crestDark); }}
-    }}
-  </style>
-  <defs>
-    <linearGradient id="crestLight" x1="12%" y1="10%" x2="88%" y2="90%">
-      <stop offset="0%" stop-color="#3E817F" />
-      <stop offset="55%" stop-color="#478D8B" />
-      <stop offset="100%" stop-color="#539A97" />
-    </linearGradient>
-    <linearGradient id="crestDark" x1="12%" y1="10%" x2="88%" y2="90%">
-      <stop offset="0%" stop-color="#9ED4D2" />
-      <stop offset="55%" stop-color="#CBE2E1" />
-      <stop offset="100%" stop-color="#8BBFBD" />
-    </linearGradient>
-  </defs>
+  <rect width="100" height="100" rx="20" fill="{teal}" />
   <g transform="translate(-6, -6) scale(1.12)">
-    <path class="tooth-fill" fill-rule="evenodd" d="{crest_d}" />
+    <path fill-rule="evenodd" d="{crest_d}" fill="#FFFFFF" />
   </g>
 </svg>
 """
@@ -242,18 +248,21 @@ def main():
 
     # Opaque platform touch/maskable icons (iOS black-fill prevention & Android maskable zone)
     apple_512 = make_solid_platform_badge(crest_d, size=512, scale=0.92)
-    maskable_512 = make_solid_platform_badge(crest_d, size=512, scale=0.84)
+    maskable_512 = make_solid_platform_badge(crest_d, size=512, scale=0.70)
+
+    tile_512 = make_tile(crest_d, size=512, scale=1.12, rounded=True)
+    tile_sq_512 = make_tile(crest_d, size=512, scale=1.0, rounded=False)
 
     sizes = {
-        "icon-512x512.png": (tooth_512, 512),
-        "icon-192x192.png": (tooth_512, 192),
-        "favicon-144x144.png": (tooth_512, 144),
-        "favicon-120x120.png": (tooth_512, 120),
-        "favicon-96x96.png": (tooth_512, 96),
-        "favicon-48x48.png": (tooth_512, 48),
-        "favicon-32x32.png": (tooth_512, 32),
-        "favicon-16x16.png": (tooth_512, 16),
-        "mstile-150x150.png": (tooth_512, 150),
+        "icon-512x512.png": (tile_512, 512),
+        "icon-192x192.png": (tile_512, 192),
+        "favicon-144x144.png": (tile_512, 144),
+        "favicon-120x120.png": (tile_512, 120),
+        "favicon-96x96.png": (tile_512, 96),
+        "favicon-48x48.png": (tile_512, 48),
+        "favicon-32x32.png": (tile_512, 32),
+        "favicon-16x16.png": (tile_512, 16),
+        "mstile-150x150.png": (tile_sq_512, 150),
         "apple-touch-icon.png": (apple_512, 180),
         "icon-maskable-512x512.png": (maskable_512, 512),
     }
@@ -262,7 +271,7 @@ def main():
         resized = src_img if dim == src_img.width else src_img.resize((dim, dim), Image.Resampling.LANCZOS)
         resized.save(os.path.join(PUBLIC_DIR, fname), "PNG")
 
-    tooth_512.save(
+    tile_512.save(
         os.path.join(PUBLIC_DIR, "favicon.ico"),
         format="ICO",
         sizes=[(16, 16), (32, 32), (48, 48)],

@@ -1,5 +1,18 @@
 export const CLINIC_FAQS = [
   {
+    id: "kids-dentistry",
+    question: {
+      uz: "Bolalarni ham davolaysizlarmi?",
+      ru: "Вы лечите детей?",
+      en: "Do you treat children?",
+    },
+    answer: {
+      uz: "Ha, klinikada bolalar stomatologiyasi xizmati bor: ko'rik, sut va doimiy tishlarni davolash. Qabulga yozilayotganda bolaning yoshi va shikoyatini ayting, administrator mos shifokorni belgilaydi.",
+      ru: "Да, в клинике есть детская стоматология: осмотр, лечение молочных и постоянных зубов. При записи назовите возраст ребёнка и жалобу, и администратор подберёт подходящего врача.",
+      en: "Yes, the clinic offers children's dentistry: check-ups and treatment of baby and permanent teeth. When you book, give your child's age and the complaint, and the administrator will match the right dentist.",
+    },
+  },
+  {
     id: "24-7-schedule",
     question: {
       uz: "Klinika kechasi va dam olish kunlari ham ishlaydimi?",

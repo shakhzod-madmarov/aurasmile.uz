@@ -18,7 +18,7 @@ Yandex shows the card in the visitor's language, so each text comes in Russian (
 ## 2. Categories (Рубрики)
 
 - **Main:** «Стоматологическая клиника»
-- **Extra, if offered in the list:** «Стоматологическая поликлиника», «Ортодонтия», «Имплантация зубов», «Отбеливание зубов»
+- **Extra, if offered in the list:** «Детская стоматология» (Yandex lets you pick 2: this one and «Имплантация зубов» or «Ортодонтия»), «Стоматологическая поликлиника», «Отбеливание зубов»
 
 Only choose categories that appear in Yandex's own list.
 
@@ -27,6 +27,8 @@ Only choose categories that appear in Yandex's own list.
 **RU**
 
 > Aura Smile — круглосуточная стоматологическая клиника в Джизаке. Лечим зубную боль и флюс даже ночью, ставим импланты, брекеты и элайнеры, делаем циркониевые и металлокерамические коронки, виниры, отбеливание и профессиональную чистку AirFlow. Врачи учились и работали в Ташкенте, в команде есть женщина-врач. Сначала осмотр и рентген, затем план и цена, которые записываются в официальный договор. Стерильный набор вскрывается при пациенте. Онлайн-запись: aura-smile.uz/qabul. Телефон 24/7: +998 95 338 99 88.
+
+_Add this sentence before «Врачи учились…»: «Принимаем детей: осмотр и лечение молочных и постоянных зубов.»_
 
 **UZ**
 
@@ -42,6 +44,7 @@ One entry per service. For each one:
 |---|---|---|---|
 | Консультация и осмотр 24/7 | Ko'rik va maslahat 24/7 | Осмотр, рентген и план лечения, в том числе ночью при острой боли | /qabul/ |
 | Лечение зуба и каналов | Tish va kanal davolash | Лечение кариеса и пульпита под анестезией, контроль на снимке | /xizmatlar/tish-davolash/ |
+| Детская стоматология | Bolalar stomatologiyasi | Осмотр ребёнка, лечение молочных и постоянных зубов | /xizmatlar/bolalar-stomatologiyasi/ |
 | Пломба и реставрация | Plomba va restavratsiya | Пломбы и восстановление сколов в цвет зуба | /xizmatlar/restavratsiya-plomba/ |
 | Имплантация зуба | Tish implantatsiyasi | Имплант вместо потерянного зуба, расчёт по рентгену | /xizmatlar/implantatsiya/ |
 | Брекеты и элайнеры | Breket va elaynerlar | Исправление прикуса и кривых зубов | /xizmatlar/breketlar/ |
