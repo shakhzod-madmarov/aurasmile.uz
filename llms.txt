@@ -35,6 +35,17 @@
 - Teeth whitening: https://aura-smile.uz/xizmatlar/oqartirish/
 - Professional cleaning — tartar, stains, bleeding gums: https://aura-smile.uz/xizmatlar/chistka/
 
+## Dental problems: what to do and how it is treated
+Each page lists signs, causes, safe first aid, when it cannot wait, and the treatment. Open 24/7 for urgent cases.
+- Toothache, including at night (Uzbek: tish og'rig'i; Russian: болит зуб): https://aura-smile.uz/tish-muammolari/tish-ogrigi/ (ru: https://aura-smile.uz/ru/tish-muammolari/tish-ogrigi/)
+- Swollen gum or face, dental abscess (flyus; флюс): https://aura-smile.uz/tish-muammolari/milk-shishi-flyus/ (ru: https://aura-smile.uz/ru/tish-muammolari/milk-shishi-flyus/)
+- Bleeding gums (milk qonashi; кровоточат дёсны): https://aura-smile.uz/tish-muammolari/milk-qonashi/
+- Chipped or broken tooth, lost filling (tish sindi; скол зуба, выпала пломба): https://aura-smile.uz/tish-muammolari/tish-sindi/
+- Teeth sensitive to cold and hot (tish sezuvchanligi; чувствительность зубов): https://aura-smile.uz/tish-muammolari/tish-sezuvchanligi/
+- Wisdom tooth pain (aql tishi; зуб мудрости): https://aura-smile.uz/tish-muammolari/aql-tishi/
+- Bad breath (og'iz hidi; запах изо рта): https://aura-smile.uz/tish-muammolari/ogiz-hidi/
+- All problems: https://aura-smile.uz/tish-muammolari/
+
 ## How the clinic works
 - Exam and X-ray first; the plan and price are agreed before treatment and written into the contract.
 - A sealed sterile pack is opened for every patient; single-use materials are used once.
@@ -45,6 +56,7 @@
 ## Pages
 - Home: https://aura-smile.uz/ (Russian: https://aura-smile.uz/ru/, English: https://aura-smile.uz/en/)
 - Services: https://aura-smile.uz/xizmatlar/
+- Dental problems: https://aura-smile.uz/tish-muammolari/
 - Doctors and certificates: https://aura-smile.uz/shifokorlar/
 - Photos: https://aura-smile.uz/galereya/
 - Contact and map: https://aura-smile.uz/aloqa/
