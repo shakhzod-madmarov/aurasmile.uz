@@ -16,7 +16,7 @@ export const SEARCH_ENGINES = {
   // Bing Webmaster Tools → HTML Meta Tag → content="..."
   bingVerification: "",
   // Yandex Metrika counter number, for example 98765432
-  yandexMetrikaId: "",
+  yandexMetrikaId: "115180749",
   // Google Analytics 4 measurement ID, for example G-XXXXXXXXXX
   googleAnalyticsId: "",
 };
