@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { AURA_SMILE_CREST_PATH } from "../constants/brandMark";
+import { AURA_SMILE_CREST_PATH, AURA_SMILE_TILE_COLOR } from "../constants/brandMark";
 import { useLanguage } from "../context/LanguageContext";
 import { localizePath } from "../utils/language";
 
@@ -7,7 +7,6 @@ import { localizePath } from "../utils/language";
 export const Logo = ({ variant = "light" }) => {
   const { lang } = useLanguage();
   const isDark = variant === "dark";
-  const uid = isDark ? "Dark" : "Light";
 
   const subLabel = {
     uz: "Stomatologiya Klinikasi • Jizzax",
@@ -23,15 +22,9 @@ export const Logo = ({ variant = "light" }) => {
     >
       <span className="relative flex h-8 w-8 shrink-0 items-center justify-center min-[380px]:h-9 min-[380px]:w-9 sm:h-10 sm:w-10 xl:h-11 xl:w-11">
         <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
-          <defs>
-            <linearGradient id={`auraToothMark${uid}`} x1="12%" y1="10%" x2="88%" y2="90%">
-              <stop offset="0%" stopColor={isDark ? "#9ED4D2" : "#3E817F"} />
-              <stop offset="55%" stopColor={isDark ? "#CBE2E1" : "#478D8B"} />
-              <stop offset="100%" stopColor={isDark ? "#8BBFBD" : "#539A97"} />
-            </linearGradient>
-          </defs>
+          <rect width="100" height="100" rx="20" fill={AURA_SMILE_TILE_COLOR} />
           <g transform="translate(-6, -6) scale(1.12)">
-            <path fillRule="evenodd" d={AURA_SMILE_CREST_PATH} fill={`url(#auraToothMark${uid})`} />
+            <path fillRule="evenodd" d={AURA_SMILE_CREST_PATH} fill="#FFFFFF" />
           </g>
         </svg>
       </span>

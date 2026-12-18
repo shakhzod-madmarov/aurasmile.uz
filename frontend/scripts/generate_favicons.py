@@ -120,7 +120,7 @@ def build_schema_brand_logo(crest_d: str):
     card = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
     crest_size = 368
-    crest = render_crest_rgba(crest_d, size=crest_size, scale=1.12)
+    crest = make_tile(crest_d, size=crest_size, scale=1.12, rounded=True)
     card.paste(crest, ((W - crest_size) // 2, 16), crest)
 
     draw = ImageDraw.Draw(card)
@@ -132,6 +132,7 @@ def build_schema_brand_logo(crest_d: str):
     card.save(os.path.join(PUBLIC_DIR, "logo.png"), "PNG")
     card.save(os.path.join(PUBLIC_DIR, "logo.webp"), "WEBP", quality=92, method=6)
 
+    teal_hex = "#%02X%02X%02X" % read_tile_color()
     svg_logo = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="crestFg" x1="12%" y1="10%" x2="88%" y2="90%">
@@ -140,9 +141,12 @@ def build_schema_brand_logo(crest_d: str):
       <stop offset="100%" stop-color="#539A97" />
     </linearGradient>
   </defs>
-  <g transform="translate(50, 0) scale(4.12)">
-    <path fill-rule="evenodd" d="{crest_d}" fill="url(#crestFg)" />
-  </g>
+  <svg x="72" y="16" width="368" height="368" viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="20" fill="{teal_hex}" />
+    <g transform="translate(-6, -6) scale(1.12)">
+      <path fill-rule="evenodd" d="{crest_d}" fill="#FFFFFF" />
+    </g>
+  </svg>
   <text x="256" y="462" text-anchor="middle" font-family="'Arial Rounded MT Bold', Outfit, 'Segoe UI', sans-serif" font-weight="800" font-size="66" fill="#458B89" letter-spacing="1.5">AURA SMILE</text>
 </svg>
 """
@@ -168,7 +172,7 @@ def build_og_card(crest_d: str):
         b = int(244 * (1 - t) + 247 * t)
         draw.line([(x, 10), (x, H)], fill=(r, g, b))
 
-    tooth = render_crest_rgba(crest_d, size=86, scale=1.12)
+    tooth = make_tile(crest_d, size=86, scale=1.12, rounded=True)
     card.paste(tooth, (56, 50), tooth)
 
     f_logo = load_font(34, rounded=True)
@@ -242,7 +246,7 @@ def main():
     crest_d = read_crest_path()
 
     # Pure transparent tooth emblem assets (zero square background)
-    tooth_512 = render_crest_rgba(crest_d, size=512, scale=1.12)
+    tooth_512 = make_tile(crest_d, size=512, scale=1.12, rounded=True)
     tooth_512.save(os.path.join(ASSETS_DIR, "logo_emblem.webp"), "WEBP", quality=92, method=6)
     tooth_512.save(os.path.join(PUBLIC_DIR, "logo_emblem.png"), "PNG")
 
