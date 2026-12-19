@@ -8,6 +8,7 @@ export const CLINIC = {
     "Aura Smile Stomatologiya Klinikasi",
     "Aura Smile Jizzax",
     "Стоматология Aura Smile Джизак",
+    "Аура Смайл Джизак",
     "Аура Смайл Жиззах",
     "Aura Smile 24/7",
   ],

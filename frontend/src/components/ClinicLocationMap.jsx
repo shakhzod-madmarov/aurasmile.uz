@@ -10,6 +10,7 @@ const LABELS = {
   hours: { uz: "Ish vaqti", ru: "Режим работы", en: "Opening hours" },
   route: { uz: "Yo'lni ko'rsatish", ru: "Построить маршрут", en: "Get directions" },
   reviews: { uz: "Yandex'dagi sharhlar", ru: "Отзывы в Яндексе", en: "Reviews on Yandex" },
+  googleReviews: { uz: "Google'dagi sharhlar", ru: "Отзывы в Google", en: "Reviews on Google" },
 };
 
 const Row = ({ label, children }) => (
@@ -47,6 +48,9 @@ export const ClinicLocationMap = () => {
               </a>
               <a href={CLINIC.maps.yandexReviewsUrl} target="_blank" rel="noopener noreferrer" className="link-action">
                 {t(LABELS.reviews)}
+              </a>
+              <a href={CLINIC.maps.googleReviewUrl} target="_blank" rel="noopener noreferrer" className="link-action">
+                {t(LABELS.googleReviews)}
               </a>
             </div>
           </div>

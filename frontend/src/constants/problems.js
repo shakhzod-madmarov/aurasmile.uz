@@ -14,22 +14,22 @@ export const PROBLEMS = [
     urgent: true,
     title: L("Tish og'rig'i", "Зубная боль", "Toothache"),
     seoTitle: L(
-      "Tish og'riyapti: nima qilish kerak — 24/7 stomatolog Jizzaxda | Aura Smile",
-      "Болит зуб: что делать — стоматолог 24/7 в Джизаке | Aura Smile",
-      "Toothache: what to do — 24/7 dentist in Jizzakh | Aura Smile"
+      "Tishim og'riyapti: nima qilish kerak? 24/7 | Aura Smile",
+      "Болит зуб: что делать — стоматолог 24/7 | Aura Smile",
+      "Toothache: what to do — 24/7 dentist | Aura Smile"
     ),
     description: L(
-      "Tish og'risa, ayniqsa kechasi: sababi, hozir nima qilish mumkin va qachon kutib bo'lmaydi. Aura Smile Jizzaxda tunu-kun qabul qiladi: +998 (95) 338-99-88.",
+      "Tishim og'riyapti, ayniqsa kechasi: sababi, hozir nima qilish kerak va qachon kutib bo'lmaydi. Aura Smile Jizzaxda 24/7 qabul qiladi: +998 (95) 338-99-88.",
       "Болит зуб, особенно ночью: причины, что сделать прямо сейчас и когда нельзя ждать. Aura Smile в Джизаке принимает круглосуточно: +998 (95) 338-99-88.",
       "Toothache, especially at night: causes, what to do right now and when it can't wait. Aura Smile in Jizzakh is open 24/7: +998 (95) 338-99-88."
     ),
     keywords: L(
-      "tish og'rig'i, tish og'riyapti nima qilish kerak, tunda tish og'rig'i, tish zirqirayapti, pulpit, navbatchi stomatolog Jizzax, 24 soat stomatolog Jizzax",
+      "tishim ogriyapti, tishim og'riyapti, tish ogriyapti, tish og'rig'i, tish og'riyapti nima qilish kerak, tunda tish og'rig'i, tish zirqirayapti, pulpit, navbatchi stomatolog Jizzax, 24 soat stomatolog Jizzax, тишим оғрияпти, тиш оғрияпти, тиш оғриғи жиззах",
       "болит зуб что делать, зубная боль ночью, острая зубная боль, пульпит, дежурный стоматолог Джизак, круглосуточная стоматология Джизак",
       "toothache what to do, toothache at night, severe tooth pain, pulpitis, emergency dentist Jizzakh, 24 hour dentist Jizzakh"
     ),
     intro: L(
-      "Tish og'rig'i deyarli har doim ichkarida yallig'lanish borligini bildiradi: karies tish nerviga yetgan, plomba ostida infeksiya yoki tish yorilgan. Og'riq qoldiruvchi dori vaqtincha yordam beradi, lekin sababni faqat shifokor yo'qotadi. Aura Smile kechasi ham ishlaydi, shuning uchun ertalabgacha chidash shart emas.",
+      "«Tishim og'riyapti» (tish ogriyapti) degan shikoyat deyarli har doim ichkarida yallig'lanish borligini bildiradi: karies tish nerviga yetgan, plomba ostida infeksiya yoki tish yorilgan. Og'riq qoldiruvchi dori vaqtincha yordam beradi, lekin sababni faqat shifokor yo'qotadi. Aura Smile kechasi ham ishlaydi, shuning uchun ertalabgacha chidash shart emas.",
       "Зубная боль почти всегда означает воспаление внутри: кариес дошёл до нерва, инфекция под пломбой или трещина в зубе. Обезболивающее помогает на время, но убрать причину может только врач. Aura Smile работает и ночью, поэтому терпеть до утра не нужно.",
       "Toothache almost always means inflammation inside the tooth: decay has reached the nerve, infection under a filling, or a crack. A painkiller helps for a while, but only a dentist can remove the cause. Aura Smile is open at night too, so there's no need to wait until morning."
     ),
@@ -95,9 +95,9 @@ export const PROBLEMS = [
     urgent: true,
     title: L("Bolada tish og'rig'i", "Зубная боль у ребёнка", "Toothache in a child"),
     seoTitle: L(
-      "Bolaning tishi og'riyapti: nima qilish kerak — bolalar stomatologi Jizzax | Aura Smile",
-      "Болит зуб у ребёнка: что делать — детский стоматолог в Джизаке | Aura Smile",
-      "Child's toothache: what to do — children's dentist in Jizzakh | Aura Smile"
+      "Bolaning tishi og'riyapti — bolalar stomatologi | Aura Smile",
+      "Болит зуб у ребёнка — детский стоматолог | Aura Smile",
+      "Child's toothache — pediatric dentist Jizzakh | Aura Smile"
     ),
     description: L(
       "Bolaning tishi og'riyaptimi? Sabablari, hozir nima qilish mumkin va qachon darhol shifokorga borish kerak. Aura Smile Jizzax: +998 (95) 338-99-88.",
@@ -105,7 +105,7 @@ export const PROBLEMS = [
       "Does your child have a toothache? Causes, what you can do right now and when to see a dentist straight away. Aura Smile, Jizzakh: +998 (95) 338-99-88."
     ),
     keywords: L(
-      "bolaning tishi og'riyapti, bolada tish og'rig'i, sut tishi og'riydi, bola tishi og'riganda nima qilish kerak, bolalar stomatologi Jizzax, bolalar stomatologiyasi Jizzax",
+      "bolaning tishi og'riyapti, bolamning tishi ogriyapti, bolada tish og'rig'i, sut tishi og'riydi, bola tishi og'riganda nima qilish kerak, bolalar stomatologi Jizzax, bolalar stomatologiyasi Jizzax, болалар стоматологи жиззах, боланинг тиши оғрияпти",
       "болит зуб у ребёнка, зубная боль у ребёнка что делать, болит молочный зуб, детский стоматолог Джизак, детская стоматология Джизак",
       "child toothache, baby tooth pain, what to do when a child has toothache, children's dentist Jizzakh, pediatric dentist Jizzakh"
     ),
@@ -176,9 +176,9 @@ export const PROBLEMS = [
     urgent: true,
     title: L("Milk shishi va flyus", "Флюс и опухшая десна", "Swollen gum and dental abscess"),
     seoTitle: L(
-      "Milk shishdi, flyus: nima qilish kerak — shoshilinch stomatolog Jizzax | Aura Smile",
-      "Флюс, опухла десна или щека: что делать — срочный стоматолог Джизак | Aura Smile",
-      "Swollen gum or face (dental abscess): what to do — urgent dentist Jizzakh | Aura Smile"
+      "Flyus, milk shishdi — shoshilinch stomatolog | Aura Smile",
+      "Флюс, опухла десна — срочный стоматолог | Aura Smile",
+      "Dental abscess & swollen gum — 24/7 Jizzakh | Aura Smile"
     ),
     description: L(
       "Milk yoki yuz shishdi, tish atrofida yiring: bu infeksiya va kutib bo'lmaydi. Hozir nima qilish kerak va nima mumkin emas. Aura Smile Jizzax, 24/7.",
@@ -337,9 +337,9 @@ export const PROBLEMS = [
     urgent: false,
     title: L("Tish sindi yoki plomba tushdi", "Скол зуба или выпала пломба", "Broken tooth or lost filling"),
     seoTitle: L(
-      "Tish sindi, ushaldi yoki plomba tushdi — tiklash Jizzaxda | Aura Smile",
-      "Откололся зуб или выпала пломба — восстановление в Джизаке | Aura Smile",
-      "Chipped or broken tooth, lost filling — repair in Jizzakh | Aura Smile"
+      "Tish sindi yoki plomba tushdi — tiklash | Aura Smile",
+      "Откололся зуб, выпала пломба — лечение | Aura Smile",
+      "Chipped tooth or lost filling in Jizzakh | Aura Smile"
     ),
     description: L(
       "Tishning bir qismi sindi yoki plomba tushib ketdimi? Nima qilish kerak va tishni qanday tiklaymiz: plomba, restavratsiya yoki toj. Aura Smile, Jizzax.",
@@ -479,9 +479,9 @@ export const PROBLEMS = [
     urgent: false,
     title: L("Aql tishi og'rig'i", "Боль от зуба мудрости", "Wisdom tooth pain"),
     seoTitle: L(
-      "Aql tishi og'riyapti yoki chiqyapti: nima qilish kerak | Aura Smile Jizzax",
-      "Болит зуб мудрости: что делать, лечение или удаление | Aura Smile Джизак",
-      "Wisdom tooth pain: what to do, treat or remove | Aura Smile Jizzakh"
+      "Aql tishi og'riyapti: nima qilish kerak? | Aura Smile",
+      "Болит зуб мудрости: лечить или удалять? | Aura Smile",
+      "Wisdom tooth pain: treat or remove? | Aura Smile Jizzakh"
     ),
     description: L(
       "Aql tishi chiqayotganda milk shishadi, og'riydi, og'iz ochish qiyinlashadi. Qachon davolanadi, qachon olib tashlanadi. Rentgen va jarroh-stomatolog Aura Smile, Jizzaxda.",
@@ -559,7 +559,7 @@ export const PROBLEMS = [
       "Persistent bad breath usually comes from tartar, gum inflammation or decay. How a professional cleaning and treatment get rid of it. Aura Smile, Jizzakh."
     ),
     keywords: L(
-      "og'izdan hid, og'iz hidi, og'izdan noxush hid sababi, galitoz, tish toshi, chistka Jizzax",
+      "og'izdan hid, og'iz hidi, ogiz hidi, og'izdan noxush hid sababi, galitoz, tish toshi, chistka Jizzax, оғиздан ҳид",
       "запах изо рта, неприятный запах изо рта причины, галитоз, зубной камень, чистка зубов Джизак",
       "bad breath, halitosis, bad breath causes, tartar, teeth cleaning Jizzakh"
     ),
@@ -612,9 +612,9 @@ export const PROBLEM_SLUGS = PROBLEMS.map((p) => p.slug);
 export const PROBLEMS_HUB = {
   title: L("Tish muammolari", "Проблемы с зубами", "Dental problems"),
   seoTitle: L(
-    "Tish og'rig'i va boshqa tish muammolari: nima qilish kerak | Aura Smile Jizzax",
-    "Зубная боль и другие проблемы с зубами: что делать | Aura Smile Джизак",
-    "Toothache and other dental problems: what to do | Aura Smile Jizzakh"
+    "Tish muammolari va birinchi yordam 24/7 | Aura Smile",
+    "Проблемы с зубами: что делать 24/7 | Aura Smile",
+    "Dental problems & 24/7 first aid | Aura Smile Jizzakh"
   ),
   description: L(
     "Tish og'rig'i, bolada tish og'rig'i, flyus, milk qonashi, singan tish, sezuvchanlik, aql tishi va og'iz hidi: belgilar, birinchi yordam va davolash. Aura Smile Jizzaxda 24/7.",

@@ -115,8 +115,8 @@ const applySeoHead = (templateHtml, seo, fallbackLang) => {
     );
   }
 
-  // Strip baseline alternates cleanly before conditionally adding route-specific canonical + hreflang.
-  out = out.replace(/^\s*<link\s+rel=["']alternate["'][^>]*hreflang=[^>]*>\s*\n?/gim, "");
+  // Strip ALL baseline hreflang alternates cleanly (CRLF-safe) before adding route-specific canonical + hreflang.
+  out = out.replace(/[ \t]*<link\b[^>]*\bhreflang=["'][^"']*["'][^>]*\/?>[ \t]*\r?\n?/gi, "");
   if (seo?.canonicalUrl && !seo?.noindex) {
     out = replaceOrInject(
       out,
@@ -124,7 +124,7 @@ const applySeoHead = (templateHtml, seo, fallbackLang) => {
       `<link rel="canonical" href="${escapeAttr(seo.canonicalUrl)}" />`,
     );
   } else if (seo?.noindex) {
-    out = out.replace(/^\s*<link\s+rel=["']canonical["'][^>]*>\s*\n?/gim, "");
+    out = out.replace(/[ \t]*<link\s+rel=["']canonical["'][^>]*\/?>[ \t]*\r?\n?/gi, "");
   }
 
   const ogLocale = seo?.ogLocale || (lang === "ru" ? "ru_RU" : lang === "en" ? "en_US" : "uz_UZ");
@@ -133,7 +133,7 @@ const applySeoHead = (templateHtml, seo, fallbackLang) => {
     /<meta\s+property=["']og:locale["'][^>]*>/i,
     `<meta property="og:locale" content="${escapeAttr(ogLocale)}" />`,
   );
-  out = out.replace(/^\s*<meta\s+property=["']og:locale:alternate["'][^>]*>\s*\n?/gim, "");
+  out = out.replace(/[ \t]*<meta\s+property=["']og:locale:alternate["'][^>]*\/?>[ \t]*\r?\n?/gi, "");
   const altLocales = Array.isArray(seo?.alternateLocales)
     ? seo.alternateLocales
     : ["uz_UZ", "ru_RU", "en_US"].filter((loc) => loc !== ogLocale);

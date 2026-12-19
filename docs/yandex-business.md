@@ -145,7 +145,7 @@ Post one every 1–2 weeks. Each post links to a page on the site.
   - the same seven pages with `/ru/` in front
 - [ ] **Представление в поиске → Быстрые ссылки:** once Yandex offers them (after indexing), keep: Qabulga yozilish, Xizmatlar, Shifokorlar, Tish muammolari, Aloqa.
 - [ ] **Инструменты → Анализ robots.txt:** press «Проверить». The outdated `Host` line has been removed.
-- [ ] **Yandex Metrika:** create a counter at metrika.yandex.ru, then send its number to be added to the site. Turn on «Обход по счётчикам» in Webmaster afterwards.
+- [x] **Yandex Metrika:** counter `115180749` is installed on every page. Turn on «Обход по счётчикам» in Yandex Webmaster → Settings → Counter binding.
 
 ## 10. How Yandex Search and Alice AI pick the clinic
 
@@ -160,3 +160,13 @@ What moves the clinic up from here, in order:
 4. Mentions and links from other sites, such as clinics.uz, 2GIS, local news and Telegram channels, all with the same phone and address
 
 The «Отзывы и рейтинг в Поиске» section in Webmaster says it doesn't apply. That's expected: it is for shops and service sites. For a clinic, the rating comes from the Yandex Business card.
+
+## 11. External NAP Consistency & HTTPS Checklist (Critical for Ranking)
+
+Audit date: **2026-12-19**.
+- [ ] **GitHub Pages → Enforce HTTPS:** currently `http://aura-smile.uz/` returns `200 OK` (no `301` redirect to HTTPS). DNS A-records (`185.199.108/109/110/111.153`) are already correct; go to **GitHub repo Settings → Pages** and check **Enforce HTTPS**.
+- [ ] **Yandex Business (`yandex.uz/maps/org/aura_smile/157173425288/`):** remove old phone `+998 97 646 93 03`, keep `+998 95 338 99 88`, and add website `https://aura-smile.uz`.
+- [ ] **Clinics.uz (`djizak.clinics.uz`), Dentalist.uz, 32desk.com:** claim/update each listing to remove `+998 97 646 93 03`, replace old landmarks (`Best School` / `Korzinka`), and link directly to `https://aura-smile.uz`.
+- [ ] **2GIS:** add/claim Aura Smile at Gavhar ko'chasi 85 with `https://aura-smile.uz` and `+998 95 338 99 88`.
+- [ ] **Google Search Console & Yandex Webmaster:** request recrawl for `/` (picks up stable query-free favicons) and submit `/tish-muammolari/` + `/ru/tish-muammolari/`.
+- [ ] **Bing Webmaster Tools (optional):** import directly from Google Search Console (takes ~1 minute) and paste the `msvalidate.01` code into `SEARCH_ENGINES.bingVerification` if desired.

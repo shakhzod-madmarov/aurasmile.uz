@@ -19,9 +19,9 @@ const ALIAS_PATH_MAP = {
 export const PAGE_SEO = {
   "/": {
     title: {
-      uz: "Aura Smile — Jizzaxda 24/7 Stomatologiya Klinikasi | Implant, Breket, Vinirlar",
-      ru: "Aura Smile — Круглосуточная стоматология 24/7 в Джизаке | Импланты, брекеты, виниры",
-      en: "Aura Smile — 24/7 Dental Clinic in Jizzakh | Implants, Braces & Veneers",
+      uz: "Aura Smile — Jizzax 24/7 Stomatologiya | Implant, Breket, Vinir",
+      ru: "Aura Smile — Стоматология 24/7 в Джизаке | Импланты, брекеты",
+      en: "Aura Smile — 24/7 Dental Clinic in Jizzakh | Implants & Braces",
     },
     description: {
       uz: "Jizzaxdagi 24/7 stomatologiya: tish og'rig'i, implant, breket, vinir, chistka. Toshkentda ishlagan shifokorlar, ayol shifokor ham bor. Gavhar ko'chasi 85.",
@@ -29,9 +29,9 @@ export const PAGE_SEO = {
       en: "24/7 dental clinic in Jizzakh, Uzbekistan: toothache, implants, braces, veneers, cleaning. Tashkent-trained dentists, including a female dentist. 85 Gavhar St.",
     },
     keywords: {
-      uz: "stomatologiya Jizzax, tish shifokori Jizzax, bolalar stomatologi Jizzax, 24/7 stomatolog, tunda tish og'rig'i, tish davolash, kanal davolash, plomba, tish implanti, breket, elayner, vinir, sirkon toj, tish oqartirish, chistka, ayol stomatolog, Aura Smile, Жиззах стоматология, Toshkent Samarqand Andijon Farg'ona Namangan Sirdaryo stomatologiya",
-      ru: "стоматология Джизак, детская стоматология Джизак, стоматолог Джизак круглосуточно, болит зуб ночью, лечение зубов, лечение каналов, пломба, имплант зуба, брекеты, элайнеры, виниры, циркониевые коронки, отбеливание, чистка зубов, женщина стоматолог, Aura Smile, стоматология Узбекистан, Ташкент Самарканд Андижан Фергана Таджикистан Казахстан",
-      en: "dentist Jizzakh, children's dentist Jizzakh, dental clinic Uzbekistan, 24/7 emergency dentist, toothache, root canal, fillings, dental implants, braces, aligners, veneers, zirconia crowns, teeth whitening, teeth cleaning, female dentist, Aura Smile, dentist near Tashkent Samarkand",
+      uz: "stomatologiya Jizzax, jizzax stomatologiya, tish shifokori Jizzax, bolalar stomatologi Jizzax, 24/7 stomatolog, tunda tish og'rig'i, tishim ogriyapti, tish ogriq, tish davolash, kanal davolash, plomba, tish implanti, breket, elayner, vinir, sirkon toj, tish oqartirish Jizzax, chistka, ayol stomatolog Jizzax, Aura Smile, жиззах стоматология, тиш шифокори жиззах, тишим оғрияпти, болалар стоматологи жиззах, аёл стоматолог жиззах, Toshkent Samarqand Sirdaryo stomatologiya",
+      ru: "стоматология Джизак, круглосуточная стоматология Джизак, детская стоматология Джизак, стоматолог Джизак 24/7, болит зуб ночью Джизак, лечение зубов Джизак, лечение каналов, пломба, имплант зуба Джизак, брекеты Джизак, элайнеры, виниры Джизак, циркониевые коронки, отбеливание зубов Джизак, чистка зубов AirFlow Джизак, женщина стоматолог Джизак, Aura Smile, Аура Смайл Джизак",
+      en: "dentist Jizzakh, 24/7 emergency dentist Jizzakh, children's dentist Jizzakh, dental clinic Uzbekistan, toothache, root canal, fillings, dental implants Jizzakh, braces Jizzakh, aligners, veneers, zirconia crowns, teeth whitening Jizzakh, teeth cleaning AirFlow, female dentist Jizzakh, Aura Smile",
     },
   },
   "/xizmatlar": {
@@ -128,7 +128,7 @@ export const PAGE_SEO = {
     description: {
       uz: "Qulay kun, soat va xizmatni tanlab Aura Smile klinikasiga onlayn yoziling. Tish qattiq og'risa, 24/7 qo'ng'iroq qiling: +998 (95) 338-99-88.",
       ru: "Выберите услугу, дату и время для онлайн-записи в Aura Smile Джизак или свяжитесь с дежурным врачом 24/7.",
-      en: "Schedule your visit online at Aura Smile Jizzakh across all 8 dental specialties or call our 24/7 duty desk immediately.",
+      en: "Schedule your visit online at Aura Smile Jizzakh across all 9 treatments or call our 24/7 duty desk immediately.",
     },
     keywords: {
       uz: "stomatologga yozilish Jizzax, onlayn qabul Aura Smile, tish shifokori navbat 24/7",
@@ -138,19 +138,19 @@ export const PAGE_SEO = {
   },
   "/baho": {
     title: {
-      uz: "Bemorlar fikri va Yandex sharhlari — Aura Smile Jizzax",
-      ru: "Отзывы пациентов и оценка сервиса — Aura Smile Джизак",
-      en: "Patient Feedback & Yandex Maps Reviews — Aura Smile Jizzakh",
+      uz: "Bemorlar fikri — Yandex va Google sharhlari | Aura Smile",
+      ru: "Отзывы пациентов — Яндекс и Google Карты | Aura Smile",
+      en: "Patient Reviews — Yandex & Google Maps | Aura Smile",
     },
     description: {
-      uz: "Aura Smile xizmat sifatini baholang yoki Yandex Maps va Telegram orqali klinika haqida fikringizni ulashing.",
-      ru: "Оцените качество приёма в Aura Smile или оставьте честный отзыв на Яндекс Картах и в Telegram.",
-      en: "Share your experience at Aura Smile Jizzakh directly with our care team or leave a review on Yandex Maps.",
+      uz: "Aura Smile xizmat sifatini baholang yoki Yandex Maps va Google Maps orqali klinika haqida fikringizni ulashing.",
+      ru: "Оцените качество приёма в Aura Smile или оставьте честный отзыв на Яндекс Картах и в Google Maps.",
+      en: "Share your experience at Aura Smile Jizzakh directly with our care team or leave a review on Yandex or Google Maps.",
     },
     keywords: {
-      uz: "Aura Smile sharhlar, Yandex Maps Jizzax stomatologiya fikrlar",
-      ru: "отзывы Aura Smile Джизак, Яндекс Карты стоматология",
-      en: "Aura Smile reviews Jizzakh, patient feedback Yandex Maps",
+      uz: "Aura Smile sharhlar, Yandex Maps Jizzax stomatologiya fikrlar, Google Maps Aura Smile Jizzax",
+      ru: "отзывы Aura Smile Джизак, Яндекс Карты стоматология, Google Карты отзывы",
+      en: "Aura Smile reviews Jizzakh, patient feedback Yandex Maps, Google Maps reviews",
     },
   },
 };
@@ -167,12 +167,12 @@ const SERVICE_KEYWORDS = {
     en: "braces Jizzakh, orthodontist Jizzakh, crooked teeth, bite correction, aligners Uzbekistan",
   },
   "tish-davolash": {
-    uz: "tish davolash Jizzax, tish og'rig'i, tish og'riyapti, kanal davolash, pulpit davolash, nerv olish, karies davolash, tunda tish og'rig'i, shoshilinch stomatolog Jizzax",
+    uz: "tish davolash Jizzax, tish og'rig'i, tishim ogriyapti, tish og'riyapti, kanal davolash, pulpit davolash, nerv olish, karies davolash, tunda tish og'rig'i, shoshilinch stomatolog Jizzax, тиш даволаш жиззах, тишим оғрияпти",
     ru: "лечение зубов Джизак, болит зуб, лечение каналов, пульпит, удаление нерва, лечение кариеса, срочный стоматолог Джизак, зубная боль ночью",
     en: "toothache Jizzakh, root canal treatment, pulpitis, caries treatment, emergency dentist Jizzakh 24/7",
   },
   "bolalar-stomatologiyasi": {
-    uz: "bolalar stomatologiyasi Jizzax, bolalar stomatologi Jizzax, bolaning tishi og'riyapti, sut tishlarini davolash, bolalar tish davolash, bolani stomatologga olib borish, bolalar kariesi",
+    uz: "bolalar stomatologiyasi Jizzax, bolalar stomatologi Jizzax, bolaning tishi og'riyapti, bolamning tishi ogriyapti, sut tishlarini davolash, bolalar tish davolash, bolani stomatologga olib borish, bolalar kariesi, болалар стоматологи жиззах",
     ru: "детская стоматология Джизак, детский стоматолог Джизак, болит зуб у ребёнка, лечение молочных зубов, лечение зубов детям, кариес у детей",
     en: "children's dentistry Jizzakh, pediatric dentist Jizzakh, child toothache, baby teeth treatment, kids dental care, childhood cavities",
   },
@@ -192,7 +192,7 @@ const SERVICE_KEYWORDS = {
     en: "veneers Jizzakh, porcelain veneers Uzbekistan, composite veneers, smile makeover",
   },
   "oqartirish": {
-    uz: "tish oqartirish Jizzax, sarg'aygan tishlar, tishlarni oqartirish narxi, professional oqartirish",
+    uz: "tish oqartirish Jizzax, jizzaxda tish oqartirish, sarg'aygan tishlar, tishlarni oqartirish narxi, professional oqartirish, тиш оқартириш жиззах",
     ru: "отбеливание зубов Джизак, жёлтые зубы, цена отбеливания, профессиональное отбеливание",
     en: "teeth whitening Jizzakh, yellow teeth, professional whitening Uzbekistan",
   },

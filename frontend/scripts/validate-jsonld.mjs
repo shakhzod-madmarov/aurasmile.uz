@@ -32,8 +32,9 @@ for (const file of htmlFiles) {
   const rel = path.relative(DIST_DIR, file).replace(/\\/g, "/");
   const content = fs.readFileSync(file, "utf8");
 
-  if (!canonicalRegex.test(content)) {
-    throw new Error(`Missing or invalid canonical link in ${rel}`);
+  const canonicalMatches = content.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi) || [];
+  if (canonicalMatches.length !== 1 || !canonicalRegex.test(canonicalMatches[0])) {
+    throw new Error(`Expected exact single valid canonical link in ${rel}, found ${canonicalMatches.length}`);
   }
 
   const h1Matches = content.match(/<h1[\s>]/gi) || [];
@@ -48,9 +49,30 @@ for (const file of htmlFiles) {
   }
 
   for (const hrefCode of [...LANGS, "x-default"]) {
-    if (!new RegExp(`<link\\s+rel=["']alternate["'][^>]+hreflang=["']${hrefCode}["']`, "i").test(content)) {
-      throw new Error(`Missing hreflang="${hrefCode}" alternate in ${rel}`);
+    const altMatches =
+      content.match(new RegExp(`<link\\b[^>]*rel=["']alternate["'][^>]+hreflang=["']${hrefCode}["'][^>]*>`, "gi")) || [];
+    if (altMatches.length !== 1) {
+      throw new Error(`Expected exact single hreflang="${hrefCode}" alternate in ${rel}, found ${altMatches.length}`);
     }
+  }
+
+  const ogLocaleMatches = [...content.matchAll(/<meta\b[^>]*property=["']og:locale["'][^>]*content=["']([^"']+)["'][^>]*>/gi)];
+  if (ogLocaleMatches.length !== 1) {
+    throw new Error(`Expected exact single og:locale in ${rel}, found ${ogLocaleMatches.length}`);
+  }
+  const primaryOgLocale = ogLocaleMatches[0][1];
+  const ogAltMatches = [...content.matchAll(/<meta\b[^>]*property=["']og:locale:alternate["'][^>]*content=["']([^"']+)["'][^>]*>/gi)].map(
+    (m) => m[1],
+  );
+  if (new Set(ogAltMatches).size !== ogAltMatches.length || ogAltMatches.includes(primaryOgLocale)) {
+    throw new Error(`Duplicate or conflicting og:locale:alternate tags in ${rel}: ${ogAltMatches.join(", ")}`);
+  }
+
+  const iconQueryMatches = content.match(
+    /<(?:link|meta)\b[^>]*(?:rel=["'](?:icon|shortcut icon|apple-touch-icon|mask-icon|manifest|yandex-tableau-widget)["']|name=["']msapplication-config["'])[^>]*\?v=/gi,
+  );
+  if (iconQueryMatches?.length) {
+    throw new Error(`Unstable ?v= query parameter found on icon/manifest tag in ${rel}`);
   }
 
   const ldMatches = [...content.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];

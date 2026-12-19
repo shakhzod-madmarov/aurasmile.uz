@@ -214,6 +214,7 @@ export const buildDentistSchemaGraph = ({
     name: pageTitle,
     description: pageDescription,
     inLanguage: lang,
+    dateModified: SITE_LASTMOD,
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: `${CLINIC.siteUrl}/aurasmile_og.jpg`,
