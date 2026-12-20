@@ -11,6 +11,9 @@
     "verify:seo": "node scripts/validate-jsonld.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
     "qrcode": "^1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

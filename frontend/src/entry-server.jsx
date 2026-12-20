@@ -1,4 +1,4 @@
-import { renderToString } from "react-dom/server";
+import { prerender } from "react-dom/static";
 import { StaticRouter } from "react-router-dom";
 import App from "./App";
 import { LanguageProvider } from "./context/LanguageContext";
@@ -20,8 +20,9 @@ const decodeHtmlEntities = (str) =>
 /**
  * Renders any route under Node for build-time static HTML & head metadata extraction.
  */
-export function render(url) {
-  const rawHtml = renderToString(
+export async function render(url) {
+  // Resolve lazy page modules before writing the static HTML for crawlers.
+  const { prelude } = await prerender(
     <PrerenderContext.Provider value={true}>
       <StaticRouter location={url}>
         <LanguageProvider>
@@ -29,8 +30,11 @@ export function render(url) {
         </LanguageProvider>
       </StaticRouter>
     </PrerenderContext.Provider>,
+    // Static hosting needs large Suspense boundaries inline, even without JavaScript.
+    { progressiveChunkSize: Infinity },
   );
 
+  const rawHtml = await new globalThis.Response(prelude).text();
   let seo = null;
   const match = SEO_MARKER_REGEX.exec(rawHtml);
   if (match && match[1]) {

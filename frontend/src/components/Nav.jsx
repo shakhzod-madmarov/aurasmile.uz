@@ -1,168 +1,129 @@
-import { useEffect, useId, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { useEffect, useId, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { A11Y_LABELS } from "../constants/a11yLabels";
 import { CLINIC } from "../constants/clinic";
 import { UI_COPY } from "../constants/nav";
-import { useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
 import { LANGS, localizePath } from "../utils/language";
 import { Logo } from "./Logo";
 import { CloseIcon, MenuIcon, PhoneIcon } from "./MedicalIcons";
 
-const LANG_NAMES = {
-  uz: "O'zbekcha",
-  ru: "Русский",
-  en: "English",
-};
+const LANG_NAMES = { uz: "O'zbekcha", ru: "Русский", en: "English" };
 
 export const Nav = () => {
-  const { lang, setLang, t } = useLanguage();
-  const { openBooking } = useBooking();
-  const { pathname, search } = useLocation();
+  const { lang, t } = useLanguage();
+  const { pathname, search, hash } = useLocation();
+  const [hydrated, setHydrated] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const mobileDrawerId = useId();
+  const drawerId = useId();
+  const navRef = useRef(null);
+  const toggleRef = useRef(null);
+  const closeMenu = () => setMenuOpen(false);
 
-  const primaryPhone = CLINIC.phones[0];
-
-  // Close the menu after navigating or when the window grows to desktop width.
   useEffect(() => {
+    setHydrated(true);
     setMenuOpen(false);
-  }, [pathname, search]);
+  }, [pathname, search, hash]);
 
   useEffect(() => {
-    if (!menuOpen || typeof window === "undefined") return undefined;
-    const handleKey = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 72rem)");
+    const dismissOutside = (event) => {
+      if (!navRef.current.contains(event.target)) closeMenu();
     };
-    const handleResize = () => {
-      if (window.innerWidth >= 1024) setMenuOpen(false);
+    const escape = (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+        toggleRef.current.focus();
+      }
     };
-    window.addEventListener("keydown", handleKey);
-    window.addEventListener("resize", handleResize);
+    desktop.addEventListener("change", closeMenu);
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", escape);
     return () => {
-      window.removeEventListener("keydown", handleKey);
-      window.removeEventListener("resize", handleResize);
+      desktop.removeEventListener("change", closeMenu);
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", escape);
     };
   }, [menuOpen]);
 
-  const handleBookClick = () => {
-    setMenuOpen(false);
-    openBooking({ source: "nav" });
-  };
+  const bookingLink = (
+    <Link className="nav-book" to={localizePath("/qabul", lang)} onClick={closeMenu}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4" />
+      </svg>
+      {t(UI_COPY.nav.bookBtn)}
+    </Link>
+  );
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#478D8B]/15 bg-white">
-      <nav
-        aria-label={t(A11Y_LABELS.mainNav)}
-        className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-3 py-2 min-[380px]:gap-2.5 min-[380px]:px-4 sm:px-6 sm:py-3 lg:px-6 xl:px-8"
-      >
-        <Logo variant="light" />
-
-        <ul className="hidden items-center lg:flex lg:gap-0.5 xl:gap-1.5">
-          {UI_COPY.nav.links.map((item) => {
-            const to = localizePath(item.path, lang);
-            return (
-              <li key={item.path}>
-                <NavLink
-                  to={to}
-                  end={item.path === "/"}
-                  className={({ isActive }) =>
-                    `inline-flex whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold transition-colors xl:px-4 ${
-                      isActive ? "bg-surface-mist text-brand-tealDark" : "text-brand-ink hover:text-brand-tealDark"
-                    }`
-                  }
-                >
-                  {t(item.label)}
-                </NavLink>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="flex shrink-0 items-center gap-1.5 min-[380px]:gap-2 sm:gap-2.5">
-          <div
-            role="group"
-            aria-label={t(A11Y_LABELS.languageSwitcher)}
-            className="inline-flex items-center rounded-full border border-brand-teal/25 bg-white p-0.5"
-          >
-            {LANGS.map((code) => (
-              <button
-                key={code}
-                type="button"
-                aria-pressed={lang === code}
-                aria-label={LANG_NAMES[code]}
-                onClick={() => setLang(code)}
-                className={`rounded-full px-2 py-1.5 text-xs font-bold uppercase transition-colors min-[380px]:px-2.5 ${
-                  lang === code ? "bg-brand-tealDark text-white" : "text-ink-muted hover:text-brand-tealDark"
-                }`}
-              >
-                {code}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={handleBookClick}
-            className="btn-aura-primary !hidden shrink-0 whitespace-nowrap !px-4 !py-2 sm:!inline-flex xl:!px-5"
-          >
-            {t(UI_COPY.nav.bookBtn)}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls={mobileDrawerId}
-            aria-label={menuOpen ? t(A11Y_LABELS.closeMenu) : t(A11Y_LABELS.openMenu)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#478D8B]/25 bg-white text-brand-ink transition-colors hover:border-[#478D8B] min-[380px]:h-10 min-[380px]:w-10 lg:hidden"
-          >
-            {menuOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Menu for phones and tablets */}
-      {menuOpen && (
-        <div
-          id={mobileDrawerId}
-          aria-label={t(A11Y_LABELS.mainNav)}
-          className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-[#478D8B]/15 bg-white px-4 pb-6 pt-3 lg:hidden"
+    <header className="clinic-header sticky top-0 z-40 text-white">
+      <nav ref={navRef} aria-label={t(A11Y_LABELS.mainNav)}
+        className="clinic-nav mx-auto flex max-w-7xl items-center justify-between px-3 min-[380px]:px-4 sm:px-6 xl:px-8">
+        <Logo variant="dark" />
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-controls={drawerId}
+          aria-label={menuOpen ? t(A11Y_LABELS.closeMenu) : t(A11Y_LABELS.openMenu)}
+          className="nav-toggle order-last h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 hover:bg-white/10"
         >
-          <ul className="grid gap-1 sm:grid-cols-2">
+          {menuOpen ? <CloseIcon /> : <MenuIcon />}
+        </button>
+        <div id={drawerId} className="nav-panel" data-open={menuOpen}>
+          <ul>
             {UI_COPY.nav.links.map((item) => (
               <li key={item.path}>
-                <NavLink
-                  to={localizePath(item.path, lang)}
-                  end={item.path === "/"}
-                  onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `flex min-h-[46px] items-center rounded-xl px-4 text-base font-semibold ${
-                      isActive ? "bg-surface-mist text-brand-tealDark" : "text-brand-ink"
-                    }`
-                  }
-                >
+                <NavLink to={localizePath(item.path, lang)} end={item.path === "/"}
+                  onClick={closeMenu} className="nav-page">
                   {t(item.label)}
                 </NavLink>
               </li>
             ))}
           </ul>
-
-          <p className="mt-4 px-4 text-sm text-ink-muted">
-            {t(CLINIC.address)}. {t(CLINIC.hours.badge)}.
-          </p>
-
-          <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-            <button type="button" onClick={handleBookClick} className="btn-aura-primary w-full">
-              {t(UI_COPY.nav.bookBtn)}
-            </button>
-            <a href={primaryPhone.href} className="btn-aura-secondary w-full">
-              <PhoneIcon className="h-4 w-4" />
-              <span>{primaryPhone.display}</span>
-            </a>
+          <div className="nav-contact">
+            {bookingLink}
+            <div className="grid sm:grid-cols-2">
+              {CLINIC.phones.map((phone) => (
+                <a key={phone.raw} href={phone.href} className="inline-flex min-h-11 items-center justify-center gap-2 font-bold">
+                  <PhoneIcon className="h-4 w-4" />
+                  <span className="sr-only">{t(phone.label)}</span>
+                  {phone.display}
+                </a>
+              ))}
+            </div>
+            <p className="text-center text-xs leading-relaxed text-emerald-50/80">
+              {t(CLINIC.address)}. {t(CLINIC.hours.badge)}.
+            </p>
           </div>
         </div>
-      )}
+        <div className="nav-tools flex shrink-0 items-center">
+          <div role="group" aria-label={t(A11Y_LABELS.languageSwitcher)}
+            className="nav-langs flex rounded-full border border-white/20 bg-black/10 p-0.5">
+            {LANGS.map((code) => (
+              <Link
+                key={code}
+                to={localizePath(pathname, code) + (hydrated ? search + hash : "")}
+                hrefLang={code}
+                lang={code}
+                aria-current={lang === code ? "true" : undefined}
+                aria-label={`${code.toUpperCase()} — ${LANG_NAMES[code]}`}
+                className="grid place-items-center rounded-full text-xs font-bold uppercase transition-colors hover:bg-white/10"
+                onClick={closeMenu}
+              >
+                {code}
+              </Link>
+            ))}
+          </div>
+          {bookingLink}
+        </div>
+      </nav>
     </header>
   );
 };

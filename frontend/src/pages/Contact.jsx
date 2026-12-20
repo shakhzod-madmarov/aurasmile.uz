@@ -1,3 +1,4 @@
+import { VisitGuideLink } from "../components/VisitGuideLink";
 import { ClinicLocationMap } from "../components/ClinicLocationMap";
 import { InlineBookingSection } from "../components/InlineBookingSection";
 import { InstagramIcon, PhoneIcon, TelegramIcon } from "../components/MedicalIcons";
@@ -26,10 +27,11 @@ export const Contact = () => {
     breadcrumbs,
   });
 
-  const [phone] = CLINIC.phones;
   const { telegram, telegramHandle, instagram, instagramHandle } = CLINIC.social;
   const channels = [
-    { label: t({ uz: "Telefon", ru: "Телефон", en: "Phone" }), value: phone.display, href: phone.href, Icon: PhoneIcon },
+    ...CLINIC.phones.map((phone) => ({
+      label: t(phone.label), value: phone.display, href: phone.href, Icon: PhoneIcon,
+    })),
     { label: "Telegram", value: telegramHandle, href: telegram, Icon: TelegramIcon, external: true },
     { label: "Instagram", value: instagramHandle, href: instagram, Icon: InstagramIcon, external: true },
   ];
@@ -47,25 +49,25 @@ export const Contact = () => {
 
       <PageHeader
         breadcrumbs={breadcrumbs}
-        title={t({ uz: "Aloqa", ru: "Контакты", en: "Contact" })}
+        title={t({ uz: "Aura Smile manzili va telefon raqamlari", ru: "Адрес и телефоны Aura Smile", en: "Aura Smile address and phone numbers" })}
         lead={t({
           uz: "Tish og'risa yoki ko'rikka yozilmoqchi bo'lsangiz, qo'ng'iroq qiling. Kechasi ham javob beramiz.",
           ru: "Если болит зуб или нужен осмотр, позвоните. Отвечаем и ночью.",
           en: "If a tooth hurts or you need a check-up, give us a call. We answer at night too.",
         })}
       >
-        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+        <ul className="mt-8 grid gap-4 min-[560px]:grid-cols-2 xl:grid-cols-4">
           {channels.map(({ label, value, href, Icon, external }) => (
             <li key={label}>
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="aura-card flex h-full items-center gap-4 p-5 transition-colors hover:border-brand-tealDark"
+                className="aura-card flex h-full items-center gap-3 p-3 sm:p-5 transition-colors hover:border-brand-tealDark"
               >
                 <Icon className="h-6 w-6 shrink-0 text-brand-tealDark" />
                 <span>
                   <span className="block text-sm text-ink-muted">{label}</span>
-                  <span className="block font-display text-lg font-bold text-brand-ink">{value}</span>
+                  <span className="block font-display text-base font-bold sm:text-lg text-brand-ink">{value}</span>
                 </span>
               </a>
             </li>
@@ -74,6 +76,7 @@ export const Contact = () => {
       </PageHeader>
 
       <ClinicLocationMap />
+      <VisitGuideLink />
       <InlineBookingSection />
     </>
   );

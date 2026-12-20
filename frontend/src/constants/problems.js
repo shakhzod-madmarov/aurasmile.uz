@@ -13,10 +13,11 @@ export const PROBLEMS = [
     bookingId: "konsultatsiya-24-7",
     urgent: true,
     title: L("Tish og'rig'i", "Зубная боль", "Toothache"),
+    heading: L("Tishim og‘riyapti, nima qilishim kerak?", "Болит зуб, что делать?", "What should I do if I have a toothache?"),
     seoTitle: L(
-      "Tishim og'riyapti: nima qilish kerak? 24/7 | Aura Smile",
-      "Болит зуб: что делать — стоматолог 24/7 | Aura Smile",
-      "Toothache: what to do — 24/7 dentist | Aura Smile"
+      "Tishim og‘riyapti. Jizzaxda 24/7 stomatolog | Aura Smile",
+      "Болит зуб? Стоматолог 24/7 в Джизаке | Aura Smile",
+      "Toothache at night? 24/7 dentist in Jizzakh | Aura Smile"
     ),
     description: L(
       "Tishim og'riyapti, ayniqsa kechasi: sababi, hozir nima qilish kerak va qachon kutib bo'lmaydi. Aura Smile Jizzaxda 24/7 qabul qiladi: +998 (95) 338-99-88.",
@@ -29,9 +30,9 @@ export const PROBLEMS = [
       "toothache what to do, toothache at night, severe tooth pain, pulpitis, emergency dentist Jizzakh, 24 hour dentist Jizzakh"
     ),
     intro: L(
-      "«Tishim og'riyapti» (tish ogriyapti) degan shikoyat deyarli har doim ichkarida yallig'lanish borligini bildiradi: karies tish nerviga yetgan, plomba ostida infeksiya yoki tish yorilgan. Og'riq qoldiruvchi dori vaqtincha yordam beradi, lekin sababni faqat shifokor yo'qotadi. Aura Smile kechasi ham ishlaydi, shuning uchun ertalabgacha chidash shart emas.",
-      "Зубная боль почти всегда означает воспаление внутри: кариес дошёл до нерва, инфекция под пломбой или трещина в зубе. Обезболивающее помогает на время, но убрать причину может только врач. Aura Smile работает и ночью, поэтому терпеть до утра не нужно.",
-      "Toothache almost always means inflammation inside the tooth: decay has reached the nerve, infection under a filling, or a crack. A painkiller helps for a while, but only a dentist can remove the cause. Aura Smile is open at night too, so there's no need to wait until morning."
+      "Jizzaxdagi Aura Smile klinikasida tish og‘rig‘i bilan kechasi ham murojaat qilishingiz mumkin. Qabulxonaga qo‘ng‘iroq qilib, og‘riq qachon boshlanganini va qaysi tishingiz og‘riyotganini ayting.",
+      "Если зуб заболел ночью, в Aura Smile в Джизаке можно обратиться в любое время. Позвоните в регистратуру и расскажите, какой зуб болит и когда началась боль.",
+      "If your tooth hurts at night, Aura Smile in Jizzakh is open around the clock. Call reception and tell us which tooth hurts and when the pain started."
     ),
     signs: [
       L("Sovuq yoki issiqdan keyin uzoq zirqirash", "Долгая ноющая боль после холодного или горячего", "Lingering ache after hot or cold"),

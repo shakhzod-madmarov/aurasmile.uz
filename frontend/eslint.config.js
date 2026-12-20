@@ -17,6 +17,7 @@ export default [
         AbortSignal: "readonly",
         IntersectionObserver: "readonly",
         CustomEvent: "readonly",
+        URLSearchParams: "readonly",
         TextEncoder: "readonly",
         atob: "readonly",
         btoa: "readonly",

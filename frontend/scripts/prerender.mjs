@@ -177,13 +177,13 @@ const run = async () => {
   const { render } = await import(pathToFileURL(SSR_ENTRY).href);
 
   for (const route of ALL_LOCALIZED_ROUTES) {
-    const { html, seo } = render(route.urlPath);
+    const { html, seo } = await render(new URL(route.canonicalUrl).pathname);
     const textLen = stripTags(html).length;
     if (textLen < 200) {
       throw new Error(`Rendered content too short (${textLen} chars) for ${route.urlPath}`);
     }
-    if (!/<h1[\s>]/i.test(html)) {
-      throw new Error(`Missing <h1> heading on rendered route ${route.urlPath}`);
+    if (!/<main\b[^>]*>[\s\S]*?<h1[\s>][\s\S]*?<\/main>/i.test(html)) {
+      throw new Error(`Missing <h1> inside static <main> on route ${route.urlPath}`);
     }
 
     const withBody = templateHtml.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
@@ -198,7 +198,7 @@ const run = async () => {
     fs.writeFileSync(outPath, finalHtml, "utf8");
   }
 
-  const notFoundRender = render("/__not-found__");
+  const notFoundRender = await render("/__not-found__");
   const notFoundBody = templateHtml.replace(
     '<div id="root"></div>',
     () => `<div id="root">${notFoundRender.html}</div>`,

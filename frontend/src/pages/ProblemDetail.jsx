@@ -9,7 +9,6 @@ import { Seo } from "../components/Seo";
 import { CLINIC } from "../constants/clinic";
 import { navLabel, UI_COPY } from "../constants/nav";
 import { getProblemBySlug, PROBLEMS, PROBLEMS_HUB } from "../constants/problems";
-import { getSeoMeta } from "../constants/seo";
 import { getServiceBySlug } from "../constants/services";
 import { useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
@@ -60,7 +59,7 @@ export const ProblemDetail = () => {
 
   const service = getServiceBySlug(problem.serviceSlug);
   const pathname = `/tish-muammolari/${problem.slug}`;
-  const meta = getSeoMeta(pathname, lang);
+  const meta = { title: t(problem.seoTitle), description: t(problem.description), keywords: t(problem.keywords) };
   const breadcrumbs = [
     { name: t(navLabel("/")), path: "/" },
     { name: t(PROBLEMS_HUB.title), path: "/tish-muammolari" },
@@ -108,7 +107,7 @@ export const ProblemDetail = () => {
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <BreadcrumbNav items={breadcrumbs} />
           <h1 id={headingId} className="page-title">
-            {t(problem.title)}
+            {t(problem.heading || problem.title)}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">{t(problem.intro)}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">

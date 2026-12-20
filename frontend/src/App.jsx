@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { FloatingActionHub } from "./components/FloatingActionHub";
 import { Footer } from "./components/Footer";
@@ -6,19 +6,21 @@ import { Nav } from "./components/Nav";
 import { A11Y_LABELS } from "./constants/a11yLabels";
 import { BookingProvider } from "./context/BookingContext";
 import { useLanguage } from "./context/LanguageContext";
-import { About } from "./pages/About";
-import { Booking } from "./pages/Booking";
-import { Contact } from "./pages/Contact";
-import { Doctors } from "./pages/Doctors";
-import { FeedbackGate } from "./pages/FeedbackGate";
-import { Gallery } from "./pages/Gallery";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
-import { ProblemDetail } from "./pages/ProblemDetail";
-import { ProblemsHub } from "./pages/ProblemsHub";
-import { ServiceDetail } from "./pages/ServiceDetail";
-import { Services } from "./pages/Services";
 import { DEFAULT_LANG, LANGS } from "./utils/language";
+
+const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
+const Booking = lazy(() => import("./pages/Booking").then((m) => ({ default: m.Booking })));
+const VisitGuide = lazy(() => import("./pages/VisitGuide"));
+const Contact = lazy(() => import("./pages/Contact").then((m) => ({ default: m.Contact })));
+const Doctors = lazy(() => import("./pages/Doctors").then((m) => ({ default: m.Doctors })));
+const FeedbackGate = lazy(() => import("./pages/FeedbackGate").then((m) => ({ default: m.FeedbackGate })));
+const Gallery = lazy(() => import("./pages/Gallery").then((m) => ({ default: m.Gallery })));
+const ProblemDetail = lazy(() => import("./pages/ProblemDetail").then((m) => ({ default: m.ProblemDetail })));
+const ProblemsHub = lazy(() => import("./pages/ProblemsHub").then((m) => ({ default: m.ProblemsHub })));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail").then((m) => ({ default: m.ServiceDetail })));
+const Services = lazy(() => import("./pages/Services").then((m) => ({ default: m.Services })));
 
 // The statistics counters count the first page on load; later pages change without a reload.
 const PageViewReporter = () => {
@@ -45,11 +47,11 @@ const ScrollManager = () => {
     if (hash) {
       const el = document.getElementById(hash.slice(1));
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.scrollIntoView({ block: "start" });
         return;
       }
     }
-    window.scrollTo({ top: 0, behavior: "auto" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname, hash]);
 
   return null;
@@ -72,6 +74,7 @@ const renderLocalizedRoutes = () =>
       <Route key={`${code}-about-en`} path={`${prefix}/about`} element={<About />} />,
       <Route key={`${code}-gallery`} path={`${prefix}/galereya`} element={<Gallery />} />,
       <Route key={`${code}-gallery-en`} path={`${prefix}/gallery`} element={<Gallery />} />,
+      <Route key={`${code}-visit-guide`} path={`${prefix}/jizzaxga-safar`} element={<VisitGuide />} />,
       <Route key={`${code}-contact`} path={`${prefix}/aloqa`} element={<Contact />} />,
       <Route key={`${code}-contact-en`} path={`${prefix}/contact`} element={<Contact />} />,
       <Route key={`${code}-booking`} path={`${prefix}/qabul`} element={<Booking />} />,
@@ -93,17 +96,18 @@ export function App() {
         {t(A11Y_LABELS.skipToContent)}
       </a>
 
-      <ScrollManager />
-      <PageViewReporter />
-
       <div className="flex min-h-screen flex-col">
         <Nav />
         <main id="main-content" className="flex-1">
-          <Routes>
-            {renderLocalizedRoutes()}
-            <Route path="/__not-found__" element={<NotFound />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+            <ScrollManager />
+            <PageViewReporter />
+            <Routes>
+              {renderLocalizedRoutes()}
+              <Route path="/__not-found__" element={<NotFound />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
       </div>

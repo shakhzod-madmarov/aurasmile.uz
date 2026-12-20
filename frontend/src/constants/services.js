@@ -13,7 +13,6 @@ export const SERVICES = [
     slug: "implantatsiya",
     bookingId: "implantatsiya",
     category: "surgery",
-    schemaProcedureType: "SurgicalProcedure",
     imageKey: "implant",
     shortTitle: { uz: "Implant", ru: "Имплантация", en: "Implants" },
     title: {
@@ -89,7 +88,6 @@ export const SERVICES = [
     slug: "breketlar",
     bookingId: "breketlar",
     category: "ortho",
-    schemaProcedureType: "TherapeuticProcedure",
     imageKey: "braces",
     shortTitle: { uz: "Breket", ru: "Брекеты", en: "Braces" },
     title: {
@@ -165,7 +163,6 @@ export const SERVICES = [
     slug: "tish-davolash",
     bookingId: "tish-davolash",
     category: "therapy",
-    schemaProcedureType: "TherapeuticProcedure",
     imageKey: "therapy",
     shortTitle: { uz: "Davolash", ru: "Лечение", en: "Treatment" },
     title: {
@@ -241,8 +238,6 @@ export const SERVICES = [
     slug: "bolalar-stomatologiyasi",
     bookingId: "bolalar-stomatologiyasi",
     category: "kids",
-    schemaProcedureType: "NoninvasiveProcedure",
-    relevantSpecialty: ["https://schema.org/Dentistry", "https://schema.org/Pediatric"],
     imageKey: "kids",
     shortTitle: { uz: "Bolalar", ru: "Детям", en: "Children" },
     title: {
@@ -347,7 +342,6 @@ export const SERVICES = [
     slug: "restavratsiya-plomba",
     bookingId: "restavratsiya-plomba",
     category: "therapy",
-    schemaProcedureType: "TherapeuticProcedure",
     imageKey: "restoration",
     shortTitle: { uz: "Plomba", ru: "Пломбы", en: "Fillings" },
     title: {
@@ -415,7 +409,6 @@ export const SERVICES = [
     slug: "metalkeramika-sirkon",
     bookingId: "metalkeramika-sirkon",
     category: "prosthetics",
-    schemaProcedureType: "TherapeuticProcedure",
     imageKey: "crowns",
     shortTitle: { uz: "Toj va ko'prik", ru: "Коронки", en: "Crowns" },
     title: {
@@ -491,7 +484,6 @@ export const SERVICES = [
     slug: "vinirlar",
     bookingId: "vinirlar",
     category: "aesthetics",
-    schemaProcedureType: "NoninvasiveProcedure",
     imageKey: "veneers",
     shortTitle: { uz: "Vinir", ru: "Виниры", en: "Veneers" },
     title: {
@@ -559,7 +551,6 @@ export const SERVICES = [
     slug: "oqartirish",
     bookingId: "oqartirish",
     category: "aesthetics",
-    schemaProcedureType: "NoninvasiveProcedure",
     imageKey: "whitening",
     shortTitle: { uz: "Oqartirish", ru: "Отбеливание", en: "Whitening" },
     title: {
@@ -635,7 +626,6 @@ export const SERVICES = [
     slug: "chistka",
     bookingId: "chistka",
     category: "aesthetics",
-    schemaProcedureType: "NoninvasiveProcedure",
     imageKey: "cleaning",
     shortTitle: { uz: "Chistka", ru: "Чистка", en: "Cleaning" },
     title: {

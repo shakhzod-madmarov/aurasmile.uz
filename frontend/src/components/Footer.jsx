@@ -16,7 +16,7 @@ export const Footer = () => {
   const isContactPage = cleanRoute === "/aloqa" || cleanRoute === "/contact";
 
   return (
-    <footer id="footer-manzil" className="bg-[#132929] pb-16 sm:pb-0 text-[#E6F4F3]">
+    <footer id="footer-manzil" className="bg-[#084638] pb-16 sm:pb-0 text-[#E6F4F3]">
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <h2 className="sr-only">{t(UI_COPY.footer.navHeading)}</h2>
@@ -70,6 +70,11 @@ export const Footer = () => {
                   className="text-[#CDE2E1]/85 transition-colors hover:text-white"
                 >
                   {t({ uz: "Tish muammolari", ru: "Проблемы с зубами", en: "Dental problems" })}
+                </Link>
+              </li>
+              <li>
+                <Link to={localizePath("/jizzaxga-safar", lang)} className="text-[#CDE2E1]/85 hover:text-white">
+                  {t(UI_COPY.visitGuide)}
                 </Link>
               </li>
               <li>
@@ -132,7 +137,7 @@ export const Footer = () => {
 
               <div className="flex items-start gap-2 text-sm text-[#CDE2E1]/85">
                 <ClockIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <time dateTime="Mo-Su 00:00-24:00">{t(CLINIC.hours.schedule)}</time>
+                <span>{t(CLINIC.hours.schedule)}</span>
               </div>
 
               <a

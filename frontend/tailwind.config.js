@@ -42,9 +42,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', "Manrope", "system-ui", "-apple-system", "sans-serif"],
-        display: ["Outfit", "Manrope", "system-ui", "sans-serif"],
-        serif: ['"Playfair Display"', "Georgia", "serif"],
+        sans: ["Manrope Variable", "system-ui", "-apple-system", "sans-serif"],
+        display: ["Outfit Variable", "Manrope Variable", "system-ui", "sans-serif"],
+        serif: ['"Playfair Display Variable"', "Georgia", "serif"],
       },
       boxShadow: {
         card: "0 1px 3px rgba(35, 26, 18, 0.06)",

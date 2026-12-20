@@ -54,6 +54,7 @@ export const InlineBookingSection = ({
   const { lang, t } = useLanguage();
   const { consumePendingPrefill } = useBooking();
   const uid = useId();
+  const sectionRef = useRef(null);
   const formRef = useRef(null);
   const timesRef = useRef(null);
   const sentTitleRef = useRef(null);
@@ -78,8 +79,20 @@ export const InlineBookingSection = ({
   }, []);
 
   useEffect(() => {
-    loadAvailability();
-  }, [loadAvailability]);
+    // Fetch fresh times as the form approaches the screen, including anchor navigation.
+    if (!window.IntersectionObserver || Heading === "h1") {
+      loadAvailability();
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        loadAvailability();
+      }
+    }, { rootMargin: "600px 0px" });
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, [Heading, loadAvailability]);
 
   // Moving from one service page to another keeps this component mounted.
   useEffect(() => {
@@ -238,7 +251,7 @@ export const InlineBookingSection = ({
     <>
       <fieldset>
         <legend className={groupTitle}>{t(BOOKING_UI.fields.date)}</legend>
-        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
+        <div className="mt-3 grid grid-cols-3 gap-2 min-[380px]:grid-cols-4 sm:grid-cols-7">
           {visibleDays.map((day) => (
             <Choice
               key={day.date}
@@ -265,7 +278,7 @@ export const InlineBookingSection = ({
 
       <fieldset ref={timesRef} aria-describedby={errors.time ? `${uid}-time-error` : undefined}>
         <legend className={groupTitle}>{t(BOOKING_UI.fields.time)}</legend>
-        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
+        <div className="mt-3 grid grid-cols-3 gap-2 min-[380px]:grid-cols-4 sm:grid-cols-6 lg:grid-cols-8">
           {times.map((slot) => (
             <Choice
               key={slot}
@@ -355,10 +368,10 @@ export const InlineBookingSection = ({
   );
 
   const renderForm = () => (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-8">
+    <form ref={formRef} onSubmit={handleSubmit} noValidate className="min-w-0 space-y-8">
       <fieldset>
         <legend className={groupTitle}>{t(BOOKING_UI.fields.service)}</legend>
-        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-3">
+        <div className="mt-3 grid gap-2 min-[410px]:grid-cols-2 lg:grid-cols-3">
           {BOOKING_SERVICES.map((item) => (
             <Choice
               key={item.id}
@@ -426,9 +439,10 @@ export const InlineBookingSection = ({
 
   return (
     <section
+      ref={sectionRef}
       id="uchrashuv-vaqti"
       aria-labelledby="uchrashuv-vaqti-title"
-      className="scroll-mt-16 bg-surface-mist py-14 sm:py-20"
+      className="scroll-mt-20 bg-surface-mist py-14 sm:py-20"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         {breadcrumb}
@@ -439,7 +453,7 @@ export const InlineBookingSection = ({
           <p className="section-lead">{t(isClosed ? BOOKING_UI.closed.subtitle : BOOKING_UI.subtitle)}</p>
         )}
 
-        <div className="mt-8 rounded-2xl border border-brand-teal/20 bg-white p-5 shadow-card sm:p-8">{content()}</div>
+        <div className="mt-8 rounded-2xl border border-brand-teal/20 bg-white p-3 min-[380px]:p-5 shadow-card sm:p-8">{content()}</div>
 
         {isClosed ? null : (
           <p className="mt-5 text-sm text-ink-muted">

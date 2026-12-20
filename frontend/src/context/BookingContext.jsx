@@ -40,7 +40,7 @@ export const BookingProvider = ({ children }) => {
         window.dispatchEvent(new CustomEvent(BOOKING_PREFILL_EVENT, { detail: payload }));
         const targetEl = document.getElementById("uchrashuv-vaqti");
         if (targetEl) {
-          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          targetEl.scrollIntoView({ block: "start" });
           return;
         }
       }

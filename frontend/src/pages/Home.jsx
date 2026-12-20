@@ -1,17 +1,18 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { VisitGuideLink } from "../components/VisitGuideLink";
+import { useId, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ClinicTourShowcase } from "../components/ClinicTourShowcase";
 import { DoctorsSection } from "../components/DoctorsSection";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { InlineBookingSection } from "../components/InlineBookingSection";
-import { PhoneIcon, VolumeMuteIcon, VolumeUpIcon } from "../components/MedicalIcons";
+import { CloseIcon, MapPinIcon, PhoneIcon } from "../components/MedicalIcons";
 import { PatientCareGuides } from "../components/PatientCareGuides";
 import { Seo } from "../components/Seo";
 import { ServiceCard } from "../components/ServiceCard";
 import { SymptomIndex } from "../components/SymptomIndex";
 import { WhyAuraSmileSection } from "../components/WhyAuraSmileSection";
+import { A11Y_LABELS } from "../constants/a11yLabels";
 import { CLINIC } from "../constants/clinic";
-import { DOCTORS } from "../constants/doctors";
 import { CLINIC_FAQS } from "../constants/faq";
 import { UI_COPY } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
@@ -21,97 +22,20 @@ import { useLanguage } from "../context/LanguageContext";
 import { localizePath } from "../utils/language";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
 
-const SOUND_LABELS = {
-  uz: { unmute: "Ovozni yoqish", mute: "Ovozni o'chirish", shortMuted: "Ovoz", shortOn: "Ovoz yoniq" },
-  ru: { unmute: "Включить звук", mute: "Выключить звук", shortMuted: "Звук", shortOn: "Звук вкл." },
-  en: { unmute: "Unmute video", mute: "Mute video", shortMuted: "Sound", shortOn: "Sound on" },
-};
-
 export const Home = () => {
   const { lang, t } = useLanguage();
   const { openBooking } = useBooking();
   const meta = getSeoMeta("/", lang);
-  const bgVideoRef = useRef(null);
-  const heroSectionRef = useRef(null);
-  const isHeaderInViewRef = useRef(true);
-  const userExplicitlyMutedRef = useRef(false);
-  const [isMuted, setIsMuted] = useState(true);
-  const [videoReady, setVideoReady] = useState(false);
   const servicesHeadingId = useId();
+  const dialogRef = useRef(null);
+  const videoRef = useRef(null);
 
-  useEffect(() => {
-    const video = bgVideoRef.current;
-    if (!video) return undefined;
-
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      video.pause();
-      return undefined;
-    }
-
-    video.defaultMuted = true;
-    video.muted = true;
-    video.play().catch(() => {});
-
-    const heroEl = heroSectionRef.current;
-    let observer = null;
-    if (heroEl && typeof window !== "undefined" && typeof window.IntersectionObserver === "function") {
-      observer = new window.IntersectionObserver(
-        ([entry]) => {
-          isHeaderInViewRef.current = entry.isIntersecting;
-          if (entry.isIntersecting && !document.hidden) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        },
-        { threshold: 0.15 }
-      );
-      observer.observe(heroEl);
-    }
-
-    const handleVisibilityChange = () => {
-      if (document.hidden || !isHeaderInViewRef.current) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
-      }
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () => {
-      if (observer) observer.disconnect();
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, []);
-
-  const syncVideoMuteState = (nextMuted) => {
-    const video = bgVideoRef.current;
-    if (!video) return;
-    video.muted = nextMuted;
-    userExplicitlyMutedRef.current = nextMuted;
-    setIsMuted(nextMuted);
-    if (!nextMuted) {
-      video.play().catch(() => {});
-    }
+  const playTour = () => {
+    dialogRef.current.showModal();
+    videoRef.current.play().catch(() => {
+      // Native controls remain available if the platform blocks playback.
+    });
   };
-
-  const handleHeroClick = (e) => {
-    if (e.target.closest("a, button")) return;
-    if (isMuted && !userExplicitlyMutedRef.current) {
-      syncVideoMuteState(false);
-    }
-  };
-
-  const handleToggleSound = (e) => {
-    e.stopPropagation();
-    syncVideoMuteState(!isMuted);
-  };
-
-  const soundCopy = SOUND_LABELS[lang] || SOUND_LABELS.uz;
 
   const jsonLd = buildDentistSchemaGraph({
     lang,
@@ -122,24 +46,6 @@ export const Home = () => {
     includeHeroVideo: true,
     includeCatalog: true,
   });
-
-  const heroStats = {
-    uz: [
-      { value: "24/7", label: "Tunu-kun qabul", accent: "text-[#ABE0F0]" },
-      { value: "8+", label: "Yillik tajriba", accent: "text-[#F5C857]" },
-      { value: String(DOCTORS.length), label: "Shifokor", accent: "text-white" },
-    ],
-    ru: [
-      { value: "24/7", label: "Круглосуточно", accent: "text-[#ABE0F0]" },
-      { value: "8+", label: "Лет опыта", accent: "text-[#F5C857]" },
-      { value: String(DOCTORS.length), label: "Врачей", accent: "text-white" },
-    ],
-    en: [
-      { value: "24/7", label: "Open daily", accent: "text-[#ABE0F0]" },
-      { value: "8+", label: "Years' experience", accent: "text-[#F5C857]" },
-      { value: String(DOCTORS.length), label: "Dentists", accent: "text-white" },
-    ],
-  }[lang];
 
   return (
     <>
@@ -152,144 +58,89 @@ export const Home = () => {
         jsonLd={jsonLd}
       />
 
-      <section
-        ref={heroSectionRef}
-        onClick={handleHeroClick}
-        className="relative flex min-h-[520px] items-center overflow-hidden bg-[#132929] pt-8 pb-16 text-white sm:min-h-[580px] sm:pt-12 sm:pb-20 lg:min-h-[min(82vh,740px)] lg:py-16 xl:py-20"
-      >
-        <figure className="pointer-events-none absolute inset-y-0 right-0 z-0 m-0 h-full w-full select-none overflow-hidden md:w-[70%] lg:w-[62%] xl:w-[58%]">
+      <section className="clinic-hero" aria-labelledby="clinic-heading">
+        <div className="hero-photo">
           <img
             src="/aura_clinic_hero_poster.webp"
-            alt=""
-            aria-hidden="true"
+            alt={t({
+              uz: "Aura Smile klinikasining Jizzaxdagi qabulxonasi",
+              ru: "Регистратура клиники Aura Smile в Джизаке",
+              en: "Reception at Aura Smile dental clinic in Jizzakh",
+            })}
             width={848}
             height={464}
             fetchPriority="high"
-            decoding="sync"
-            className="h-full w-full object-cover object-center opacity-50 sm:opacity-65 md:opacity-90 lg:opacity-95"
+            className="h-full w-full object-cover"
           />
-          <video
-            ref={bgVideoRef}
-            src="/aura_clinic_hero.mp4?v=2"
-            poster="/aura_clinic_hero_poster.webp"
-            autoPlay
-            loop
-            muted={isMuted}
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-            onCanPlay={() => setVideoReady(true)}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
-              videoReady ? "opacity-50 sm:opacity-65 md:opacity-90 lg:opacity-95" : "opacity-0"
-            }`}
-          />
+          <button type="button" onClick={playTour} aria-haspopup="dialog"
+            className="tour-play inline-flex min-h-12 items-center gap-3 rounded-full border border-white/50 px-4 text-sm font-bold">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M5 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 5 20Z" />
+            </svg>
+            {t(UI_COPY.hero.tour)}
+            <span className="text-xs font-medium text-emerald-100">0:19</span>
+          </button>
+        </div>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#132929]/85 via-[#132929]/55 to-[#132929]/90 md:hidden"
-          />
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#132929] via-[#132929]/75 via-[28%] to-transparent md:block"
-          />
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#132929]/80 via-transparent to-[#132929]/45"
-          />
-
-          <figcaption className="sr-only">
-            {t({
-              uz: "Aura Smile stomatologiya klinikasining qabulxona va shisha davolash xonalari video ekskursiyasi",
-              ru: "Видеообзор ресепшена и стеклянных лечебных кабинетов стоматологической клиники Aura Smile",
-              en: "Video tour of Aura Smile dental clinic reception and glass treatment suites in Jizzakh",
-            })}
-          </figcaption>
-        </figure>
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-5 sm:space-y-6">
-            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#8BBFBD]/35 bg-[#163433]/90 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#FFEE91] sm:px-4 sm:text-[11px] sm:tracking-[0.14em] md:bg-white/10 md:backdrop-blur-md">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
-              <span className="truncate">{t(UI_COPY.hero.pill)}</span>
-            </div>
-
-            <h1 className="font-display text-[1.85rem] font-extrabold leading-[1.12] tracking-tight text-white drop-shadow-sm min-[380px]:text-[2.2rem] sm:text-5xl lg:text-[3.35rem] xl:text-[3.6rem]">
+        <div className="hero-inner mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="hero-copy">
+            <Link to={localizePath("/aloqa", lang)}
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-100 hover:underline">
+              <MapPinIcon className="h-[18px] w-[18px] shrink-0 text-[#9df0cd]" />
+              {t(CLINIC.addressParts.streetAddress)}
+            </Link>
+            <h1 id="clinic-heading" className="mt-3 font-display font-bold leading-[1.08] tracking-tight">
               {t(UI_COPY.hero.titlePart1)}{" "}
-              <span className="font-editorial text-[#ABE0F0]">
-                {t(UI_COPY.hero.titleHighlight)}
-              </span>{" "}
-              <span className="mt-2 block text-base font-semibold tracking-normal text-[#FFEE91] min-[380px]:text-lg sm:mt-2.5 sm:text-2xl">
-                {t(UI_COPY.hero.titlePart2)}
-              </span>
+              <span className="font-editorial block text-[#9df0cd]">{t(UI_COPY.hero.titleHighlight)}</span>
             </h1>
-
-            <p className="max-w-xl text-sm leading-relaxed text-white/85 sm:text-[1.05rem]">
+            <p className="mt-6 max-w-lg text-[0.96rem] leading-relaxed text-emerald-50/90 sm:text-[1.0625rem]">
               {t(UI_COPY.hero.lead)}
             </p>
-
-            <div className="flex flex-col flex-wrap items-stretch gap-3 pt-1 min-[420px]:flex-row min-[420px]:items-center">
-              <button
-                type="button"
-                onClick={() => openBooking({ source: "hero" })}
-                className="btn-aura-primary justify-center px-6 py-3.5 shadow-[0_14px_34px_-10px_rgba(226,133,46,0.65)] sm:px-8 sm:py-4"
-              >
-                <span>{t(UI_COPY.hero.ctaPrimary)}</span>
+            <div className="hero-actions mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => openBooking({ source: "hero" })}
+                className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-[#9df0cd] px-6 text-sm font-extrabold text-[#073d31] transition-colors hover:bg-[#cafbe4]">
+                {t(UI_COPY.nav.bookBtn)}
+                <span aria-hidden="true" className="text-lg">→</span>
               </button>
-
-              <a
-                href={CLINIC.phones[0].href}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-[#163433]/90 px-5 py-3.5 text-sm font-bold text-white transition-all hover:border-[#ABE0F0]/60 hover:bg-white/20 sm:py-4 md:bg-white/10 md:backdrop-blur-md"
-              >
-                <PhoneIcon className="h-4 w-4 text-[#F5C857]" />
-                <span>{CLINIC.phones[0].display}</span>
+              <a href={CLINIC.phones[0].href}
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/40 px-5 text-sm font-bold hover:bg-white/10">
+                <PhoneIcon className="h-4 w-4 text-[#9df0cd]" />
+                {CLINIC.phones[0].display}
               </a>
-            </div>
-
-            <div className="grid max-w-xl grid-cols-3 gap-2 pt-2 sm:gap-4">
-              {heroStats.map((st) => (
-                <div
-                  key={st.label}
-                  className="rounded-2xl border border-white/15 bg-[#153130]/90 px-2.5 py-2.5 sm:px-4 sm:py-3.5 md:bg-white/10 md:backdrop-blur-md"
-                >
-                  <span className={`block font-serif text-xl font-bold leading-none min-[380px]:text-2xl sm:text-3xl ${st.accent}`}>
-                    {st.value}
-                  </span>
-                  <span className="mt-1.5 block text-[10px] font-semibold leading-tight text-white/80 min-[380px]:text-[11px] sm:text-xs">
-                    {st.label}
-                  </span>
-                </div>
-              ))}
             </div>
           </div>
         </div>
-
-        <button
-          id="header-sound-btn"
-          type="button"
-          onClick={handleToggleSound}
-          aria-label={isMuted ? soundCopy.unmute : soundCopy.mute}
-          title={isMuted ? soundCopy.unmute : soundCopy.mute}
-          aria-pressed={!isMuted}
-          className={`group absolute bottom-3.5 right-3.5 z-20 inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold shadow-xl transition-all duration-300 sm:bottom-6 sm:right-6 sm:py-2.5 md:backdrop-blur-md ${
-            isMuted
-              ? "border-white/25 bg-[#132929]/85 text-white hover:border-[#ABE0F0]/60 hover:bg-[#132929]/95"
-              : "border-[#ABE0F0]/70 bg-[#478D8B] text-white shadow-[0_0_24px_rgba(171,224,240,0.45)]"
-          }`}
-        >
-          {isMuted ? (
-            <VolumeMuteIcon className="h-4 w-4 text-[#FFEE91]" />
-          ) : (
-            <VolumeUpIcon className="h-4 w-4 text-white" />
-          )}
-          <span>{isMuted ? soundCopy.shortMuted : soundCopy.shortOn}</span>
-        </button>
+        <dialog ref={dialogRef} onClose={() => videoRef.current.pause()}
+          aria-label={t(UI_COPY.hero.tour)} className="m-auto w-[94vw] max-w-4xl rounded-xl bg-[#092f28] text-white backdrop:bg-black/80">
+          <form method="dialog" className="flex items-center justify-between gap-3 px-4 py-1 font-bold">
+            {t(UI_COPY.hero.tour)}
+            <button className="grid h-11 w-11 place-items-center" aria-label={t(A11Y_LABELS.close)}>
+              <CloseIcon />
+            </button>
+          </form>
+          <video ref={videoRef} controls playsInline preload="none" src="/aura_clinic_hero.mp4"
+            aria-label={t(UI_COPY.hero.tour)} className="aspect-video max-h-[75dvh] w-full bg-black" />
+        </dialog>
       </section>
+
+      <nav aria-label={t({ uz: "Tezkor havolalar", ru: "Быстрые ссылки", en: "Quick links" })}
+        className="border-b border-[#c6e6d8] bg-[#e7f7ef]">
+        <ul className="mx-auto grid max-w-7xl grid-cols-2 px-3 py-2 sm:px-6 md:grid-cols-4 lg:px-8">
+          {UI_COPY.hero.links.map(({ path, label }) => (
+            <li key={path}>
+              <Link to={localizePath(path, lang)}
+                className="flex h-full min-h-14 items-center justify-between gap-2 rounded-lg px-2 text-[13px] font-bold text-[#084638] hover:bg-white/75 sm:px-4 sm:text-[15px]">
+                {t(label)}
+                <span aria-hidden="true" className="text-lg font-medium">↗</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <WhyAuraSmileSection />
 
-      <section aria-labelledby={servicesHeadingId} className="bg-surface-mist py-14 sm:py-20">
+      <section aria-labelledby={servicesHeadingId} className="home-services aura-cv-section bg-surface-mist py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
             <h2 id={servicesHeadingId} className="section-title">
@@ -307,8 +158,9 @@ export const Home = () => {
         </div>
       </section>
 
-      <SymptomIndex />
-      <DoctorsSection compact />
+      <SymptomIndex className="aura-cv-section" />
+      <DoctorsSection compact className="aura-cv-section" />
+      <VisitGuideLink />
 
       <div className="aura-cv-section">
         <ClinicTourShowcase />

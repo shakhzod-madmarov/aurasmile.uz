@@ -8,7 +8,7 @@ Yandex shows the card in the visitor's language, so each text comes in Russian (
 
 ## 1. Contacts (О компании → Контакты)
 
-- **Phone:** `+998 95 338 99 88`, the only number. Delete `+998 97 646 93 03`.
+- **Phone:** `+998 95 338 99 88` (primary), plus `+998 97 646 93 03` (secondary).
 - **Website:** `https://aura-smile.uz`
 - **Online booking link (Форма заявки / Онлайн-запись), if the field exists:** `https://aura-smile.uz/qabul/`
 - **Telegram:** `https://t.me/Jizzaxstoma`
@@ -67,7 +67,7 @@ Keep the ones already set: hojatxona (toilet), advance booking, card payment, pa
 
 ## 6. Photos (Фото)
 
-1. Delete the entrance banner photo that shows the old 97 number. Upload a new entrance photo without it.
+1. Use a recent photo of the entrance that helps patients recognize the clinic.
 2. **Cover:** a bright reception or treatment room photo.
 3. Add 15–30 real photos in total:
    - outside, from the street
@@ -165,8 +165,8 @@ The «Отзывы и рейтинг в Поиске» section in Webmaster says
 
 Audit date: **2026-12-19**.
 - [ ] **GitHub Pages → Enforce HTTPS:** currently `http://aura-smile.uz/` returns `200 OK` (no `301` redirect to HTTPS). DNS A-records (`185.199.108/109/110/111.153`) are already correct; go to **GitHub repo Settings → Pages** and check **Enforce HTTPS**.
-- [ ] **Yandex Business (`yandex.uz/maps/org/aura_smile/157173425288/`):** remove old phone `+998 97 646 93 03`, keep `+998 95 338 99 88`, and add website `https://aura-smile.uz`.
-- [ ] **Clinics.uz (`djizak.clinics.uz`), Dentalist.uz, 32desk.com:** claim/update each listing to remove `+998 97 646 93 03`, replace old landmarks (`Best School` / `Korzinka`), and link directly to `https://aura-smile.uz`.
+- [ ] **Yandex Business (`yandex.uz/maps/org/aura_smile/157173425288/`):** keep `+998 97 646 93 03` as secondary and `+998 95 338 99 88` as primary, and add website `https://aura-smile.uz`.
+- [ ] **Clinics.uz (`djizak.clinics.uz`), Dentalist.uz, 32desk.com:** claim/update each listing to list `+998 97 646 93 03` as the secondary phone, replace old landmarks (`Best School` / `Korzinka`), and link directly to `https://aura-smile.uz`.
 - [ ] **2GIS:** add/claim Aura Smile at Gavhar ko'chasi 85 with `https://aura-smile.uz` and `+998 95 338 99 88`.
 - [ ] **Google Search Console & Yandex Webmaster:** request recrawl for `/` (picks up stable query-free favicons) and submit `/tish-muammolari/` + `/ru/tish-muammolari/`.
 - [ ] **Bing Webmaster Tools (optional):** import directly from Google Search Console (takes ~1 minute) and paste the `msvalidate.01` code into `SEARCH_ENGINES.bingVerification` if desired.

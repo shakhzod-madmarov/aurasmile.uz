@@ -8,7 +8,7 @@ import { localizePath } from "../utils/language";
  * each linking to the treatment that fixes it.
  */
 const SYMPTOMS = [
-  { to: "/tish-muammolari/tish-ogrigi", label: { uz: "Tish og'riyapti", ru: "Болит зуб", en: "Toothache" } },
+  { to: "/tish-muammolari/tish-ogrigi", label: { uz: "Tishim og‘riyapti", ru: "Болит зуб", en: "Toothache" } },
   { to: "/tish-muammolari/tish-ogrigi", label: { uz: "Tunda tish og'rig'i", ru: "Зуб болит ночью", en: "Toothache at night" } },
   { to: "/tish-muammolari/tish-sezuvchanligi", label: { uz: "Sovuq-issiqdan zirqiraydi", ru: "Реагирует на холодное и горячее", en: "Sensitive to hot or cold" } },
   { slug: "tish-davolash", label: { uz: "Kanal davolash (pulpit)", ru: "Лечение каналов (пульпит)", en: "Root canal (pulpitis)" } },

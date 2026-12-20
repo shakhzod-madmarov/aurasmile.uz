@@ -1,12 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ALL_LOCALIZED_ROUTES, LANGS, SITE_URL } from "./site-config.mjs";
+import { ALL_LOCALIZED_ROUTES, LANGS, SITE_URL, toCanonicalHref } from "./site-config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, "../dist");
-const escapedSiteUrl = SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const canonicalRegex = new RegExp(`<link\\s+rel=["']canonical["'][^>]+href=["']${escapedSiteUrl}`, "i");
+const routes = new Map(ALL_LOCALIZED_ROUTES.map((route) => [route.canonicalUrl, route]));
+const titles = new Set();
+const descriptions = new Set();
+const links = new Map();
+const anchors = new Map();
+const checkAsset = (url) => {
+  const asset = path.join(DIST_DIR, new URL(url, SITE_URL).pathname);
+  if (!fs.existsSync(asset) || !fs.statSync(asset).isFile()) throw new Error(`Missing asset ${url}`);
+};
 
 const walkHtml = (dir) => {
   const results = [];
@@ -32,8 +39,44 @@ for (const file of htmlFiles) {
   const rel = path.relative(DIST_DIR, file).replace(/\\/g, "/");
   const content = fs.readFileSync(file, "utf8");
 
+  const canonical = SITE_URL + "/" + rel.slice(0, -"index.html".length);
+  const route = routes.get(canonical);
+  if (!route) throw new Error(`Unexpected output path ${rel}`);
+  const title = content.match(/<title>([^<]+)<\/title>/i)?.[1];
+  const description = content.match(/<meta name="description" content="([^"]+)"/i)?.[1];
+  if (!title || titles.has(title) || !description || descriptions.has(description)) {
+    throw new Error(`Missing or repeated page title or description in ${rel}`);
+  }
+  titles.add(title);
+  descriptions.add(description);
+
+  if (/<meta name="(?:robots|googlebot|yandex)" content="[^"]*noindex/i.test(content)) {
+    throw new Error(`Indexing disabled on sitemap route ${rel}`);
+  }
+  if (!content.includes('rel="icon" href="/favicon-96x96.png"')) {
+    throw new Error(`Missing search favicon in ${rel}`);
+  }
+  if (route.basePath !== "/" && content.includes("/aura_clinic_hero_poster.webp")) {
+    throw new Error(`Unexpected homepage poster on ${rel}`);
+  }
+  const ids = [...content.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  anchors.set(canonical, new Set(ids));
+  if (ids.length !== anchors.get(canonical).size) throw new Error(`Duplicate HTML id on ${rel}`);
+  const targets = [...content.matchAll(/<a\b[^>]*\shref="([^"]+)"/gi)]
+    .map((m) => new URL(m[1], canonical))
+    .filter((url) => url.origin === SITE_URL);
+  links.set(canonical, targets);
+
+  for (const [tag] of content.matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\salt="/i.test(tag)) throw new Error(`Missing image alt in ${rel}`);
+    const src = tag.match(/\ssrc="(\/[^"]+)"/i)?.[1];
+    if (src) checkAsset(src);
+    const srcSet = tag.match(/\ssrcset="([^"]+)"/i)?.[1];
+    if (srcSet) srcSet.split(",").forEach((item) => checkAsset(item.trim().split(" ")[0]));
+  }
+
   const canonicalMatches = content.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi) || [];
-  if (canonicalMatches.length !== 1 || !canonicalRegex.test(canonicalMatches[0])) {
+  if (canonicalMatches.length !== 1 || !canonicalMatches[0].includes(`href="${canonical}"`)) {
     throw new Error(`Expected exact single valid canonical link in ${rel}, found ${canonicalMatches.length}`);
   }
 
@@ -51,7 +94,8 @@ for (const file of htmlFiles) {
   for (const hrefCode of [...LANGS, "x-default"]) {
     const altMatches =
       content.match(new RegExp(`<link\\b[^>]*rel=["']alternate["'][^>]+hreflang=["']${hrefCode}["'][^>]*>`, "gi")) || [];
-    if (altMatches.length !== 1) {
+    const expected = toCanonicalHref(route.basePath, hrefCode === "x-default" ? "uz" : hrefCode);
+    if (altMatches.length !== 1 || !altMatches[0].includes(`href="${expected}"`)) {
       throw new Error(`Expected exact single hreflang="${hrefCode}" alternate in ${rel}, found ${altMatches.length}`);
     }
   }
@@ -93,11 +137,46 @@ for (const file of htmlFiles) {
   if (!clinic || !clinic.name || !clinic.telephone || !clinic.address || !clinic.geo) {
     throw new Error(`Incomplete Dentist entity in ${rel}`);
   }
+  const contacts = clinic.contactPoint || [];
+  if (contacts.length < 2 || contacts[0].telephone !== clinic.telephone ||
+      new Set(contacts.map((point) => point.telephone)).size !== contacts.length ||
+      contacts.some((point) => !content.includes('href="tel:' + point.telephone + '"'))) {
+    throw new Error(`Phone links and structured contact points differ in ${rel}`);
+  }
   if (clinic.priceRange !== "$$") {
     throw new Error(`Corrupted priceRange "${clinic.priceRange}" in ${rel} (expected "$$")`);
   }
+  const page = graph.find((node) => node["@id"] === `${canonical}#webpage`);
+  if (page?.url !== canonical || page.inLanguage !== expectedLang || !clinic.logo?.url) {
+    throw new Error(`Missing page or clinic identity in ${rel}`);
+  }
+  checkAsset(clinic.logo.url);
   verifiedJsonLdCount += 1;
 }
+
+// Walk from the homepage with static <a href> links, without executing JavaScript.
+const reachable = new Set([SITE_URL + "/"]);
+for (const source of reachable) {
+  for (const target of links.get(source)) {
+    const url = target.origin + target.pathname;
+    if (!routes.has(url) || (target.hash && !anchors.get(url).has(target.hash.slice(1)))) {
+      throw new Error(`Broken internal link on ${source} to ${target.href}`);
+    }
+    reachable.add(url);
+  }
+}
+for (const url of routes.keys()) {
+  if (!reachable.has(url)) throw new Error(`Unreachable page ${url}`);
+}
+
+const manifest = JSON.parse(fs.readFileSync(path.join(DIST_DIR, "site.webmanifest"), "utf8"));
+for (const { src, sizes } of [...manifest.icons, { src: "/apple-touch-icon.png", sizes: "180x180" }]) {
+  const png = fs.readFileSync(path.join(DIST_DIR, src));
+  if (png.toString("ascii", 1, 4) !== "PNG" || `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}` !== sizes) {
+    throw new Error(`Invalid icon or wrong dimensions for ${src}`);
+  }
+}
+["/favicon.svg", "/favicon.ico", "/safari-pinned-tab.svg"].forEach(checkAsset);
 
 const notFoundPath = path.join(DIST_DIR, "404.html");
 if (!fs.existsSync(notFoundPath)) {
@@ -124,6 +203,14 @@ if (locCount !== ALL_LOCALIZED_ROUTES.length) {
   throw new Error(`Sitemap <loc> count (${locCount}) mismatches localized routes (${ALL_LOCALIZED_ROUTES.length})`);
 }
 
+const sitemapUrls = new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+for (const url of routes.keys()) {
+  if (!sitemapUrls.has(url)) throw new Error(`Missing sitemap entry ${url}`);
+}
+for (const match of sitemapXml.matchAll(/<(?:image:loc|video:content_loc|video:thumbnail_loc)>([^<]+)</g)) {
+  checkAsset(match[1]);
+}
+
 console.log(
-  `SEO, semantic heading, hreflang & JSON-LD validation passed across ${htmlFiles.length} HTML files (${verifiedJsonLdCount} graphs) + clean 404.html + sitemap.xml.`,
+  `SEO, internal links, icons, images, semantic heading, hreflang & JSON-LD validation passed across ${htmlFiles.length} HTML files (${verifiedJsonLdCount} graphs) + clean 404.html + sitemap.xml.`,
 );

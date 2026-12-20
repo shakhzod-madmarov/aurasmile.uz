@@ -33,6 +33,15 @@ import posterHygieneProbing from "./poster_hygiene_probing.webp";
 import posterHygieneAirflow from "./poster_hygiene_airflow.webp";
 import posterSmileTransformation from "./poster_smile_transformation.webp";
 
+const thumbnails = import.meta.glob("./thumbnails/*.webp", { eager: true, import: "default" });
+
+// Keep the original available for high-density displays and image indexing.
+export const treatmentSrcSet = (key) => [
+  `${thumbnails[`./thumbnails/${key}-480.webp`]} 480w`,
+  `${thumbnails[`./thumbnails/${key}-768.webp`]} 768w`,
+  `${ASSETS.treatments[key]} ${key === "kids" ? 1000 : 1200}w`,
+].join(", ");
+
 export const ASSETS = {
   clinic: {
     lobby: clinicLobby,

@@ -1,7 +1,7 @@
 export const SITE_URL = "https://aura-smile.uz";
 export const LANGS = ["uz", "ru", "en"];
 export const DEFAULT_LANG = "uz";
-export const SITE_LASTMOD = "2026-12-19";
+export const SITE_LASTMOD = "2026-12-20";
 
 /**
  * Search engine ownership codes and visit statistics. Each value is the code
@@ -55,6 +55,7 @@ export const STATIC_ROUTES = [
   "/biz-haqimizda",
   "/galereya",
   "/aloqa",
+  "/jizzaxga-safar",
   "/qabul",
   "/baho",
 ];

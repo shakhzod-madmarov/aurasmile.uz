@@ -64,7 +64,7 @@ export const WhyAuraSmileSection = () => {
           <img
             src={team.src}
             srcSet={team.srcSet}
-            sizes="(min-width: 1024px) 580px, 100vw"
+            sizes="(min-width: 1280px) 576px, (min-width: 1024px) 45vw, calc(100vw - 32px)"
             width={team.width}
             height={team.height}
             alt={t({

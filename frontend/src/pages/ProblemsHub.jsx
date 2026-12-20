@@ -6,7 +6,6 @@ import { Seo } from "../components/Seo";
 import { CLINIC } from "../constants/clinic";
 import { navLabel } from "../constants/nav";
 import { PROBLEMS, PROBLEMS_HUB } from "../constants/problems";
-import { getSeoMeta } from "../constants/seo";
 import { useLanguage } from "../context/LanguageContext";
 import { localizePath, toCanonicalUrl } from "../utils/language";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
@@ -17,7 +16,7 @@ export const ProblemsHub = () => {
   const { lang, t } = useLanguage();
   const listId = useId();
   const pathname = "/tish-muammolari";
-  const meta = getSeoMeta(pathname, lang);
+  const meta = { title: t(PROBLEMS_HUB.seoTitle), description: t(PROBLEMS_HUB.description), keywords: t(PROBLEMS_HUB.keywords) };
   const breadcrumbs = [
     { name: t(navLabel("/")), path: "/" },
     { name: t(PROBLEMS_HUB.title), path: pathname },

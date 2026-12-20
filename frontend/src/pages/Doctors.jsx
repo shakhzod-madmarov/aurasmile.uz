@@ -41,7 +41,7 @@ export const Doctors = () => {
 
       <PageHeader
         breadcrumbs={breadcrumbs}
-        title={t({ uz: "Aura Smile shifokorlari", ru: "Врачи Aura Smile", en: "Aura Smile doctors" })}
+        title={t({ uz: "Jizzaxdagi Aura Smile tish shifokorlari", ru: "Стоматологи Aura Smile в Джизаке", en: "Aura Smile dentists in Jizzakh" })}
         lead={t({
           uz: "Har bir shifokor o'z yo'nalishida ishlaydi. Qabulga yozilsangiz, muammoingizga mos shifokorni klinika belgilaydi.",
           ru: "Каждый врач работает в своём направлении. Когда вы записываетесь, клиника сама подбирает врача под вашу проблему.",

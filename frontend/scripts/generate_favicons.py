@@ -69,7 +69,7 @@ def make_clinic_teal_fg(size: int) -> Image.Image:
     return make_diagonal_gradient(size, (62, 129, 127), (71, 141, 139), (83, 154, 151))
 
 
-def render_crest_alpha(crest_d: str, size: int = 512, scale: float = 1.12) -> Image.Image:
+def render_crest_alpha(crest_d: str, size: int = 512, scale: float = 1.0) -> Image.Image:
     offset_vb = 50.0 * (1.0 - scale)
     mask_svg = (
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
@@ -83,7 +83,7 @@ def render_crest_alpha(crest_d: str, size: int = 512, scale: float = 1.12) -> Im
     return Image.frombytes("RGBA", (pix.width, pix.height), pix.samples).split()[3]
 
 
-def render_crest_rgba(crest_d: str, size: int = 512, scale: float = 1.12) -> Image.Image:
+def render_crest_rgba(crest_d: str, size: int = 512, scale: float = 1.0) -> Image.Image:
     """
     Renders ONLY the free-floating Aura Smile tooth-and-profile silhouette on transparent
     background (zero square frame), centered cleanly at the specified SVG scale.
@@ -94,7 +94,7 @@ def render_crest_rgba(crest_d: str, size: int = 512, scale: float = 1.12) -> Ima
     return out
 
 
-def make_tile(crest_d: str, size: int = 512, scale: float = 1.12, rounded: bool = True) -> Image.Image:
+def make_tile(crest_d: str, size: int = 512, scale: float = 1.0, rounded: bool = True) -> Image.Image:
     """The brand tile: white tooth on the logo's teal. Rounded for browser icons, square for platforms."""
     teal = read_tile_color()
     ss = 4 if rounded else 1
@@ -120,34 +120,25 @@ def build_schema_brand_logo(crest_d: str):
     card = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
     crest_size = 368
-    crest = make_tile(crest_d, size=crest_size, scale=1.12, rounded=True)
+    crest = make_tile(crest_d, size=crest_size, scale=1.0, rounded=True)
     card.paste(crest, ((W - crest_size) // 2, 16), crest)
 
     draw = ImageDraw.Draw(card)
     f_title = load_font(68, rounded=True)
     title_text = "AURA SMILE"
     tw = draw.textlength(title_text, font=f_title)
-    draw.text(((W - tw) / 2, 404), title_text, font=f_title, fill=(69, 139, 137, 255))
+    draw.text(((W - tw) / 2, 404), title_text, font=f_title, fill=read_tile_color() + (255,))
 
     card.save(os.path.join(PUBLIC_DIR, "logo.png"), "PNG")
     card.save(os.path.join(PUBLIC_DIR, "logo.webp"), "WEBP", quality=92, method=6)
 
     teal_hex = "#%02X%02X%02X" % read_tile_color()
     svg_logo = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="crestFg" x1="12%" y1="10%" x2="88%" y2="90%">
-      <stop offset="0%" stop-color="#3E817F" />
-      <stop offset="55%" stop-color="#478D8B" />
-      <stop offset="100%" stop-color="#539A97" />
-    </linearGradient>
-  </defs>
   <svg x="72" y="16" width="368" height="368" viewBox="0 0 100 100">
     <rect width="100" height="100" rx="20" fill="{teal_hex}" />
-    <g transform="translate(-6, -6) scale(1.12)">
-      <path fill-rule="evenodd" d="{crest_d}" fill="#FFFFFF" />
-    </g>
+    <path fill-rule="evenodd" d="{crest_d}" fill="#FFFFFF" />
   </svg>
-  <text x="256" y="462" text-anchor="middle" font-family="'Arial Rounded MT Bold', Outfit, 'Segoe UI', sans-serif" font-weight="800" font-size="66" fill="#458B89" letter-spacing="1.5">AURA SMILE</text>
+  <text x="256" y="462" text-anchor="middle" font-family="'Arial Rounded MT Bold', Outfit, 'Segoe UI', sans-serif" font-weight="800" font-size="66" fill="{teal_hex}" letter-spacing="1.5">AURA SMILE</text>
 </svg>
 """
     with open(os.path.join(PUBLIC_DIR, "logo.svg"), "w", encoding="utf-8") as f:
@@ -172,7 +163,7 @@ def build_og_card(crest_d: str):
         b = int(244 * (1 - t) + 247 * t)
         draw.line([(x, 10), (x, H)], fill=(r, g, b))
 
-    tooth = make_tile(crest_d, size=86, scale=1.12, rounded=True)
+    tooth = make_tile(crest_d, size=86, scale=1.0, rounded=True)
     card.paste(tooth, (56, 50), tooth)
 
     f_logo = load_font(34, rounded=True)
@@ -220,33 +211,29 @@ def build_og_card(crest_d: str):
 
 
 def write_vector_svgs(crest_d: str):
-    """Writes transparent, theme-adaptive SVG tooth favicon (no enclosing square)."""
+    """Write the green favicon and a monochrome Safari mask."""
     teal = "#%02X%02X%02X" % read_tile_color()
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <rect width="100" height="100" rx="20" fill="{teal}" />
-  <g transform="translate(-6, -6) scale(1.12)">
-    <path fill-rule="evenodd" d="{crest_d}" fill="#FFFFFF" />
-  </g>
+  <path fill-rule="evenodd" d="{crest_d}" fill="#FFFFFF" />
 </svg>
 """
     with open(os.path.join(PUBLIC_DIR, "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(svg)
 
     safari_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <g transform="translate(-6, -6) scale(1.12)">
-    <path fill-rule="evenodd" d="{crest_d}" fill="#000000" />
-  </g>
+  <path fill-rule="evenodd" d="{crest_d}" fill="#000000" />
 </svg>
 """
     with open(os.path.join(PUBLIC_DIR, "safari-pinned-tab.svg"), "w", encoding="utf-8") as f:
         f.write(safari_svg)
 
 
-def main():
+def main(*, include_social_card=True):
     crest_d = read_crest_path()
 
-    # Pure transparent tooth emblem assets (zero square background)
-    tooth_512 = make_tile(crest_d, size=512, scale=1.12, rounded=True)
+    # Use the same green emblem in printed materials and browser icons.
+    tooth_512 = make_tile(crest_d, size=512, scale=1.0, rounded=True)
     tooth_512.save(os.path.join(ASSETS_DIR, "logo_emblem.webp"), "WEBP", quality=92, method=6)
     tooth_512.save(os.path.join(PUBLIC_DIR, "logo_emblem.png"), "PNG")
 
@@ -254,7 +241,7 @@ def main():
     apple_512 = make_solid_platform_badge(crest_d, size=512, scale=0.92)
     maskable_512 = make_solid_platform_badge(crest_d, size=512, scale=0.70)
 
-    tile_512 = make_tile(crest_d, size=512, scale=1.12, rounded=True)
+    tile_512 = make_tile(crest_d, size=512, scale=1.0, rounded=True)
     tile_sq_512 = make_tile(crest_d, size=512, scale=1.0, rounded=False)
 
     sizes = {
@@ -278,14 +265,16 @@ def main():
     tile_512.save(
         os.path.join(PUBLIC_DIR, "favicon.ico"),
         format="ICO",
-        sizes=[(16, 16), (32, 32), (48, 48)],
+        sizes=[(16, 16), (32, 32), (48, 48), (96, 96)],
     )
 
     write_vector_svgs(crest_d)
     build_schema_brand_logo(crest_d)
-    build_og_card(crest_d)
-    print("Generated free-floating transparent tooth Aura Smile logos, favicons, and OG card in public/.")
+    if include_social_card:
+        build_og_card(crest_d)
+    print("Generated Aura Smile logos and icons in public/.")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(include_social_card="--icons-only" not in sys.argv)

@@ -1,11 +1,10 @@
 import { createContext, useCallback, useContext, useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { DEFAULT_LANG, LANGS, langFromPath, localizePath } from "../utils/language";
+import { useLocation } from "react-router-dom";
+import { DEFAULT_LANG, LANGS, langFromPath } from "../utils/language";
 
 const LanguageContext = createContext({
   lang: DEFAULT_LANG,
   langs: LANGS,
-  setLang: () => {},
   t: (obj) => obj?.uz ?? "",
 });
 
@@ -14,18 +13,8 @@ const LanguageContext = createContext({
  */
 export const LanguageProvider = ({ children }) => {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const lang = useMemo(() => langFromPath(location.pathname), [location.pathname]);
-
-  const setLang = useCallback(
-    (nextLang) => {
-      if (!LANGS.includes(nextLang) || nextLang === lang) return;
-      const target = localizePath(location.pathname, nextLang);
-      navigate(`${target}${location.search || ""}${location.hash || ""}`);
-    },
-    [lang, location.hash, location.pathname, location.search, navigate],
-  );
 
   const t = useCallback(
     (localizedValue) => {
@@ -42,10 +31,9 @@ export const LanguageProvider = ({ children }) => {
     () => ({
       lang,
       langs: LANGS,
-      setLang,
       t,
     }),
-    [lang, setLang, t],
+    [lang, t],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

@@ -1,6 +1,6 @@
 import { useId } from "react";
-import { useParams } from "react-router-dom";
-import { ASSETS } from "../assets/assets";
+import { Link, useParams } from "react-router-dom";
+import { ASSETS, treatmentSrcSet } from "../assets/assets";
 import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { FaqAccordion } from "../components/FaqAccordion";
 import { DoctorsSection } from "../components/DoctorsSection";
@@ -8,10 +8,11 @@ import { InlineBookingSection } from "../components/InlineBookingSection";
 import { Seo } from "../components/Seo";
 import { ServiceCard } from "../components/ServiceCard";
 import { navLabel, UI_COPY } from "../constants/nav";
-import { getSeoMeta } from "../constants/seo";
+import { getSeoMeta, getServiceHeading } from "../constants/seo";
 import { getServiceBySlug, SERVICES } from "../constants/services";
 import { useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
+import { localizePath } from "../utils/language";
 import { buildDentistSchemaGraph } from "../utils/structuredData";
 import { NotFound } from "./NotFound";
 
@@ -73,19 +74,27 @@ export const ServiceDetail = () => {
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div>
               <h1 id={heroHeadingId} className="page-title">
-                {t(service.title)}
+                {getServiceHeading(service, lang)}
               </h1>
               <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">{t(service.overview)}</p>
-              <button
-                type="button"
-                onClick={() => openBooking({ serviceId: service.bookingId, source: "service-detail" })}
-                className="btn-aura-primary mt-6 text-base"
-              >
-                {t(UI_COPY.nav.bookBtn)}
-              </button>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <button
+                  type="button"
+                  onClick={() => openBooking({ serviceId: service.bookingId, source: "service-detail" })}
+                  className="btn-aura-primary text-base"
+                >
+                  {t(UI_COPY.nav.bookBtn)}
+                </button>
+                <Link to={localizePath("/xizmatlar#narxlar", lang)} className="link-action">
+                  {t({ uz: "Narx qanday belgilanadi?", ru: "Как узнать цену?", en: "How pricing works" })}
+                </Link>
+              </div>
             </div>
             <img
               src={ASSETS.treatments[service.imageKey]}
+              srcSet={treatmentSrcSet(service.imageKey)}
+              sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, calc(100vw - 32px)"
+              fetchPriority="high"
               alt={t(service.title)}
               width={1200}
               height={900}

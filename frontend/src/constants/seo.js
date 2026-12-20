@@ -1,6 +1,5 @@
 import { CLINIC } from "./clinic";
 import { SERVICES } from "./services";
-import { getProblemBySlug, PROBLEMS_HUB } from "./problems";
 import { STATIC_ROUTES } from "./siteConfig";
 import { localizePath } from "../utils/language";
 
@@ -19,31 +18,31 @@ const ALIAS_PATH_MAP = {
 export const PAGE_SEO = {
   "/": {
     title: {
-      uz: "Aura Smile — Jizzax 24/7 Stomatologiya | Implant, Breket, Vinir",
-      ru: "Aura Smile — Стоматология 24/7 в Джизаке | Импланты, брекеты",
-      en: "Aura Smile — 24/7 Dental Clinic in Jizzakh | Implants & Braces",
+      uz: "Aura Smile | Jizzaxda 24/7 stomatologiya",
+      ru: "Aura Smile | Круглосуточная стоматология в Джизаке",
+      en: "Aura Smile | 24/7 Dental Clinic in Jizzakh",
     },
     description: {
-      uz: "Jizzaxdagi 24/7 stomatologiya: tish og'rig'i, implant, breket, vinir, chistka. Toshkentda ishlagan shifokorlar, ayol shifokor ham bor. Gavhar ko'chasi 85.",
-      ru: "Стоматология 24/7 в Джизаке: острая боль, импланты, брекеты, виниры, чистка. Врачи с опытом в Ташкенте, есть женщина-врач. ул. Гавхар, 85.",
-      en: "24/7 dental clinic in Jizzakh, Uzbekistan: toothache, implants, braces, veneers, cleaning. Tashkent-trained dentists, including a female dentist. 85 Gavhar St.",
+      uz: "Aura Smile Jizzaxda kattalar va bolalarni tunu kun qabul qiladi. Tish davolash, implant, breket va oqartirish. Gavhar ko‘chasi, 85-uy. +998 95 338 99 88.",
+      ru: "Aura Smile в Джизаке принимает взрослых и детей 24/7. Лечение зубов, имплантация, брекеты и отбеливание. Ул. Гавхар, 85. +998 95 338 99 88.",
+      en: "Aura Smile is open 24/7 in Jizzakh for adults and children. Book a visit for toothache, implants, braces or whitening. 85 Gavhar Street. +998 95 338 99 88.",
     },
     keywords: {
-      uz: "stomatologiya Jizzax, jizzax stomatologiya, tish shifokori Jizzax, bolalar stomatologi Jizzax, 24/7 stomatolog, tunda tish og'rig'i, tishim ogriyapti, tish ogriq, tish davolash, kanal davolash, plomba, tish implanti, breket, elayner, vinir, sirkon toj, tish oqartirish Jizzax, chistka, ayol stomatolog Jizzax, Aura Smile, жиззах стоматология, тиш шифокори жиззах, тишим оғрияпти, болалар стоматологи жиззах, аёл стоматолог жиззах, Toshkent Samarqand Sirdaryo stomatologiya",
-      ru: "стоматология Джизак, круглосуточная стоматология Джизак, детская стоматология Джизак, стоматолог Джизак 24/7, болит зуб ночью Джизак, лечение зубов Джизак, лечение каналов, пломба, имплант зуба Джизак, брекеты Джизак, элайнеры, виниры Джизак, циркониевые коронки, отбеливание зубов Джизак, чистка зубов AirFlow Джизак, женщина стоматолог Джизак, Aura Smile, Аура Смайл Джизак",
-      en: "dentist Jizzakh, 24/7 emergency dentist Jizzakh, children's dentist Jizzakh, dental clinic Uzbekistan, toothache, root canal, fillings, dental implants Jizzakh, braces Jizzakh, aligners, veneers, zirconia crowns, teeth whitening Jizzakh, teeth cleaning AirFlow, female dentist Jizzakh, Aura Smile",
+      uz: "Aura Smile Jizzax, Jizzaxda stomatologiya, 24/7 tish shifokori, bolalar stomatologi",
+      ru: "Аура Смайл Джизак, круглосуточная стоматология в Джизаке, детский стоматолог",
+      en: "Aura Smile Jizzakh, 24-hour dentist in Jizzakh, family dental clinic",
     },
   },
   "/xizmatlar": {
     title: {
-      uz: "Xizmatlar — Implant, Breket, Tish Davolash, Vinirlar | Aura Smile Jizzax",
-      ru: "Услуги клиники Aura Smile в Джизаке — Импланты, брекеты, лечение, виниры",
-      en: "Dental Services in Jizzakh — Implants, Braces, Therapy & Hygiene | Aura Smile",
+      uz: "Jizzaxda stomatologiya xizmatlari va narxlar | Aura Smile",
+      ru: "Стоматология в Джизаке — услуги и цены | Aura Smile",
+      en: "Dental Treatments and Costs in Jizzakh | Aura Smile",
     },
     description: {
-      uz: "Aura Smile klinikasining 9 ta asosiy stomatologik yo'nalishi: implantatsiya, breket va elaynerlar, tish davolash, bolalar stomatologiyasi, plomba, sirkon va metalkeramika tojlar, vinirlar, oqartirish va chistka. Har bir xizmatni kim bajarishini ko'ring.",
-      ru: "9 направлений стоматологии Aura Smile в Джизаке: имплантация, брекеты и элайнеры, лечение и пломбы, детская стоматология, коронки, виниры, отбеливание и чистка — и кто из врачей это делает.",
-      en: "All 9 treatments at Aura Smile Jizzakh: implants, braces and aligners, fillings and root canals, children's dentistry, crowns, veneers, whitening and cleaning — and which doctor does each.",
+      uz: "Aura Smile klinikasida tish davolash, implant, breket, vinir, oqartirish va bolalar stomatologiyasi. Narx qanday belgilanishini bilib oling.",
+      ru: "Лечение зубов у взрослых и детей, имплантация, брекеты, виниры, отбеливание и чистка в Aura Smile. Этапы лечения и расчёт стоимости.",
+      en: "Explore nine treatments at Aura Smile in Jizzakh, including implants, braces, whitening and children’s dentistry. See how your dentist estimates the cost.",
     },
     keywords: {
       uz: "stomatologiya xizmatlari Jizzax, bolalar stomatologiyasi, tish og'rig'i davolash, kanal davolash, plomba, implant, breket, vinir, sirkon toj, metalkeramika, oqartirish, chistka, milk qonashi, tish toshi",
@@ -53,14 +52,14 @@ export const PAGE_SEO = {
   },
   "/shifokorlar": {
     title: {
-      uz: "Shifokorlar — Ortodont, Implantolog, Terapevt | Aura Smile Jizzax",
-      ru: "Врачи Aura Smile в Джизаке — ортодонт, имплантолог, терапевт",
-      en: "Our Dentists — Orthodontist, Implantologist, Hygienist | Aura Smile Jizzakh",
+      uz: "Jizzaxdagi tish shifokorlari | Aura Smile",
+      ru: "Стоматологи в Джизаке | Врачи Aura Smile",
+      en: "Dentists in Jizzakh | Meet the Aura Smile team",
     },
     description: {
-      uz: "Aura Smile shifokorlari: Abrorbek Usarov (ortoped-ortodont), Sardor Sharafiddinov (implantolog), ayol shifokor Malika Abduraximova (gigienist) va boshqalar. Ta'lim, tajriba, sertifikatlar.",
-      ru: "Врачи Aura Smile: Аброрбек Усаров (ортопед-ортодонт), Сардор Шарафиддинов (имплантолог), женщина-врач Малика Абдурахимова (гигиенист) и другие. Образование, опыт, сертификаты.",
-      en: "Meet Aura Smile's dentists: Abrorbek Usarov (orthodontist), Sardor Sharafiddinov (implantologist), female dentist Malika Abduraximova and more. Training and certificates.",
+      uz: "Jizzaxdagi Aura Smile klinikasi shifokorlari, jumladan ayol stomatolog Malika Abduraximova. Mutaxassislik, ish tajribasi va sertifikatlar.",
+      ru: "Врачи Aura Smile в Джизаке, в том числе женщина-стоматолог Малика Абдурахимова. Специализация, образование, опыт и сертификаты.",
+      en: "Meet the five dentists at Aura Smile in Jizzakh, including female dentist Malika Abduraximova. View their specialties, training and certificates.",
     },
     keywords: {
       uz: "Aura Smile shifokorlari, Abrorbek Usarov ortodont, Sardor Sharafiddinov implantolog, Malika Abduraximova ayol stomatolog, ayol tish shifokori Jizzax, Jizzax ortodont, Jizzax implantolog, jarroh stomatolog Jizzax, ortoped stomatolog, terapevt stomatolog, gigienist, Jizzax stomatolog sertifikat",
@@ -102,11 +101,28 @@ export const PAGE_SEO = {
       en: "Aura Smile clinic photos, dental rooms Jizzakh, dentist certificates",
     },
   },
+  "/jizzaxga-safar": {
+    title: {
+      uz: "Jizzaxga tish davolatish uchun safar | Aura Smile",
+      ru: "Лечение зубов в Джизаке для иногородних | Aura Smile",
+      en: "Visiting Jizzakh, Uzbekistan for dental care | Aura Smile",
+    },
+    description: {
+      uz: "Andijon va Farg‘ona vodiysidan, boshqa viloyatlar yoki chet eldan Aura Smile klinikasiga kelish yo‘li. Qabul vaqti, narx va takroriy tashriflarni kelishib oling.",
+      ru: "Как доехать до клиники Aura Smile из Андижана, Ферганской долины и других регионов. Что уточнить о цене и повторных приёмах перед поездкой в Джизак.",
+      en: "Plan a dental visit to Aura Smile in Jizzakh from Andijan, the Fergana Valley or abroad. Get directions, discuss costs and check follow-up dates before you travel.",
+    },
+    keywords: {
+      uz: "Jizzaxga tish davolatishga borish, Andijondan Jizzaxga, Vodiydan Aura Smile klinikasiga",
+      ru: "лечение зубов в Узбекистане, из Андижана в Джизак, стоматология для иногородних",
+      en: "dental care in Uzbekistan, directions to Aura Smile Jizzakh, visiting from Andijan",
+    },
+  },
   "/aloqa": {
     title: {
-      uz: "Manzil, Yandex Xarita va 24/7 aloqa — Aura Smile Jizzax",
-      ru: "Контакты, адрес и карта 24/7 — Aura Smile Джизак",
-      en: "Contact, Yandex Map & 24/7 Directions — Aura Smile Jizzakh",
+      uz: "Aura Smile Jizzax | Manzil, telefon va xarita",
+      ru: "Aura Smile в Джизаке | Адрес, телефон и карта",
+      en: "Contact Aura Smile in Jizzakh | Address, phone and map",
     },
     description: {
       uz: "Jizzax shahri, Toshloq MFY, Gavhar ko'chasi, 85-uy. Telefon (24/7): +998 (95) 338-99-88. Telegram @Jizzaxstoma va Instagram @aura_smile.uz.",
@@ -114,7 +130,7 @@ export const PAGE_SEO = {
       en: "85 Gavhar St, Tashlak MFY, Jizzakh. Phone 24/7: +998 (95) 338-99-88. Yandex map, Telegram and Instagram.",
     },
     keywords: {
-      uz: "Aura Smile manzil, Gavhar ko'chasi 85, Jizzax stomatologiya telefoni, Yandex xarita, Toshkentdan Jizzaxga, Andijondan Jizzaxga",
+      uz: "Aura Smile manzil, Gavhar ko'chasi 85, Jizzax stomatologiya telefoni, Aura Smile Jizzax xarita",
       ru: "адрес Aura Smile Джизак, ул Гавхар 85, телефон стоматологии Джизак, как доехать до Джизака",
       en: "Aura Smile address, 85 Gavhar Street Jizzakh, dental phone 24/7, how to get to Jizzakh",
     },
@@ -203,38 +219,19 @@ const SERVICE_KEYWORDS = {
   },
 };
 
+export const getServiceHeading = (service, lang) => ({
+  uz: `Jizzaxda ${service.title.uz[0].toLowerCase()}${service.title.uz.slice(1)}`,
+  ru: `${service.title.ru} в Джизаке`,
+  en: `${service.title.en} in Jizzakh`,
+})[lang];
+
 export const getSeoMeta = (cleanPathname = "/", lang = "uz") => {
-  if (cleanPathname === "/tish-muammolari") {
-    return {
-      title: PROBLEMS_HUB.seoTitle[lang] || PROBLEMS_HUB.seoTitle.uz,
-      description: PROBLEMS_HUB.description[lang] || PROBLEMS_HUB.description.uz,
-      keywords: PROBLEMS_HUB.keywords[lang] || PROBLEMS_HUB.keywords.uz,
-      canonicalPath: localizePath(cleanPathname, lang),
-      service: null,
-    };
-  }
-  if (cleanPathname.startsWith("/tish-muammolari/")) {
-    const problem = getProblemBySlug(cleanPathname.split("/").filter(Boolean)[1]);
-    if (problem) {
-      return {
-        title: problem.seoTitle[lang] || problem.seoTitle.uz,
-        description: problem.description[lang] || problem.description.uz,
-        keywords: problem.keywords[lang] || problem.keywords.uz,
-        canonicalPath: localizePath(cleanPathname, lang),
-        service: null,
-      };
-    }
-  }
   if (cleanPathname.startsWith("/xizmatlar/") || cleanPathname.startsWith("/services/")) {
     const slug = cleanPathname.split("/").filter(Boolean)[1];
     const svc = SERVICES.find((s) => s.slug === slug);
     if (svc) {
       return {
-        title: {
-          uz: `${svc.title.uz} Jizzaxda — Aura Smile stomatologiyasi, 24/7`,
-          ru: `${svc.title.ru} в Джизаке — стоматология Aura Smile, 24/7`,
-          en: `${svc.title.en} in Jizzakh — Aura Smile dental clinic, 24/7`,
-        }[lang] || `${svc.title.uz} Jizzaxda — Aura Smile`,
+        title: `${getServiceHeading(svc, lang)} | Aura Smile`,
         description: svc.shortDesc[lang] || svc.shortDesc.uz,
         keywords: [
           SERVICE_KEYWORDS[svc.slug]?.[lang] || SERVICE_KEYWORDS[svc.slug]?.uz,

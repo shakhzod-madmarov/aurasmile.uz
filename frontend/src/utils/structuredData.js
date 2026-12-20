@@ -59,14 +59,21 @@ export const buildDentistSchemaGraph = ({
     "@type": "WebSite",
     "@id": websiteId,
     name: CLINIC.brandName,
-    alternateName: CLINIC.legalName,
+    alternateName: ["Aura Smile Jizzax", "Аура Смайл Джизак", "aura-smile.uz"],
     url: `${CLINIC.siteUrl}/`,
     inLanguage: ["uz", "ru", "en"],
     publisher: { "@id": clinicId },
   };
 
+  const openingHours = {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "00:00",
+    closes: "23:59",
+  };
+
   const dentistEntity = {
-    "@type": ["Dentist", "DentalClinic", "MedicalClinic", "LocalBusiness"],
+    "@type": ["Dentist", "MedicalClinic"],
     "@id": clinicId,
     name: CLINIC.brandName,
     legalName: CLINIC.legalEntity,
@@ -88,22 +95,7 @@ export const buildDentistSchemaGraph = ({
     paymentAccepted: "Cash, Uzcard, Humo, Visa, Mastercard",
     isAcceptingNewPatients: true,
     openingHours: "Mo-Su 00:00-23:59",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: "00:00",
-        closes: "23:59",
-      },
-    ],
+    openingHoursSpecification: [openingHours],
     address: {
       "@type": "PostalAddress",
       streetAddress: addrParts.streetAddress[lang] || addrParts.streetAddress.uz,
@@ -118,71 +110,32 @@ export const buildDentistSchemaGraph = ({
       longitude: CLINIC.geo.lng,
     },
     areaServed: [
-      {
-        "@type": "City",
-        name: addrParts.locality[lang] || addrParts.locality.uz,
-        sameAs: "https://en.wikipedia.org/wiki/Jizzakh",
-      },
-      ...CLINIC.areaServed.map((name) => ({
-        "@type": "AdministrativeArea",
-        name,
-      })),
-      ...CLINIC.regionsServed.map((r) => ({
-        "@type": r.type,
-        name: r[lang] || r.uz,
-      })),
+      { "@type": "City", name: addrParts.locality[lang] },
+      { "@type": "AdministrativeArea", name: addrParts.region[lang] },
     ],
     medicalSpecialty: ["https://schema.org/Dentistry", "https://schema.org/Pediatric"],
-    knowsAbout: [
-      "Dental Implantology",
-      "Orthodontics",
-      "Endodontics",
-      "Prosthodontics",
-      "Porcelain Veneers",
-      "Teeth Whitening",
-      "AirFlow Dental Hygiene",
-      "Toothache treatment",
-      "Root canal treatment",
-      "Dental fillings",
-      "Zirconia crowns",
-      "Dental bridges",
-      "Aligners",
-      "Bleeding gums",
-      "Tartar removal",
-      "Emergency dentist 24/7",
-      "Pediatric dentistry",
-      "Children's toothache",
-    ],
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        telephone: CLINIC.phones[0].raw,
-        contactType: "customer service",
-        hoursAvailable: "Mo-Su 00:00-23:59",
-        areaServed: ["UZ", "TJ", "KZ", "KG", "TM", "AF"],
-        availableLanguage: ["Uzbek", "Russian", "English"],
-      },
-    ],
-    employee: DOCTORS.map((doc) => buildDoctorPerson(doc, lang)),
+    knowsAbout: SERVICES.map((svc) => svc.title[lang]),
+    contactPoint: CLINIC.phones.map((phone) => ({
+      "@type": "ContactPoint",
+      telephone: phone.raw,
+      name: phone.label[lang],
+      contactType: "customer service",
+      ...(phone.primary ? { hoursAvailable: openingHours } : {}),
+      availableLanguage: ["Uzbek", "Russian"],
+      url: toCanonicalUrl(CLINIC.siteUrl, "/aloqa", lang),
+    })),
+    ...(cleanRoute === "/shifokorlar" || cleanRoute === "/"
+      ? { employee: DOCTORS.map((doc) => buildDoctorPerson(doc, lang)) }
+      : {}),
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "24/7 Emergency Dental Care", value: true },
       { "@type": "LocationFeatureSpecification", name: "Digital dental X-ray", value: true },
       { "@type": "LocationFeatureSpecification", name: "Magnifying loupes for treatment", value: true },
       { "@type": "LocationFeatureSpecification", name: "Female dentist available", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Uzbek, Russian and English spoken", value: true },
       { "@type": "LocationFeatureSpecification", name: "Written Contract Warranty", value: true },
     ],
     hasMap: CLINIC.maps.yandexOrgUrl,
-    sameAs: [
-      CLINIC.social.telegram,
-      CLINIC.social.instagram,
-      CLINIC.social.orthodontistUrl,
-      CLINIC.maps.yandexOrgUrl,
-      CLINIC.maps.yandexShortUrl,
-      CLINIC.maps.yandexReviewsUrl,
-      CLINIC.maps.yandexHouseUrl,
-    ],
-    availableLanguage: ["Uzbek", "Russian", "English"],
+    sameAs: [CLINIC.social.telegram, CLINIC.social.instagram, CLINIC.maps.yandexOrgUrl],
   };
 
   if (includeCatalog) {
@@ -193,17 +146,20 @@ export const buildDentistSchemaGraph = ({
         ru: "Каталог стоматологических услуг Aura Smile",
         en: "Aura Smile Dental Service Catalog",
       }[lang],
-      itemListElement: SERVICES.map((svc, idx) => ({
-        "@type": "Offer",
-        position: idx + 1,
-        itemOffered: {
-          "@type": "MedicalProcedure",
-          name: svc.title[lang] || svc.title.uz,
-          description: svc.shortDesc[lang] || svc.shortDesc.uz,
-          url: toCanonicalUrl(CLINIC.siteUrl, `/xizmatlar/${svc.slug}`, lang),
-          procedureType: svc.schemaProcedureType || "NoninvasiveProcedure",
-        },
-      })),
+      itemListElement: SERVICES.map((svc) => {
+        const url = toCanonicalUrl(CLINIC.siteUrl, `/xizmatlar/${svc.slug}`, lang);
+        return {
+          "@type": "Offer",
+          url,
+          itemOffered: {
+            "@type": "Service",
+            "@id": `${url}#service`,
+            name: svc.title[lang],
+            provider: { "@id": clinicId },
+            url,
+          },
+        };
+      }),
     };
   }
 
@@ -215,6 +171,7 @@ export const buildDentistSchemaGraph = ({
     description: pageDescription,
     inLanguage: lang,
     dateModified: SITE_LASTMOD,
+    ...(cleanRoute === "/" || cleanRoute === "/aloqa" ? { mainEntity: { "@id": clinicId } } : {}),
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: `${CLINIC.siteUrl}/aurasmile_og.jpg`,
@@ -284,9 +241,7 @@ export const buildDentistSchemaGraph = ({
   if (condition) {
     webPageEntity.about = { "@id": `${canonicalUrl}#condition` };
     webPageEntity.mainEntity = { "@id": `${canonicalUrl}#condition` };
-    webPageEntity.audience = { "@type": "Patient" };
-    webPageEntity.lastReviewed = SITE_LASTMOD;
-    webPageEntity.reviewedBy = { "@id": clinicId };
+    webPageEntity.audience = { "@type": "MedicalAudience", audienceType: "Patients" };
     graph.push({
       "@type": "MedicalCondition",
       "@id": `${canonicalUrl}#condition`,
@@ -294,10 +249,9 @@ export const buildDentistSchemaGraph = ({
       description: condition.description[lang] || condition.description.uz,
       signOrSymptom: condition.signs.map((s) => ({ "@type": "MedicalSignOrSymptom", name: s[lang] || s.uz })),
       possibleTreatment: {
-        "@type": "MedicalProcedure",
+        "@type": "MedicalTherapy",
         name: condition.serviceTitle,
         url: toCanonicalUrl(CLINIC.siteUrl, `/xizmatlar/${condition.serviceSlug}`, lang),
-        provider: { "@id": clinicId },
       },
       relevantSpecialty: "https://schema.org/Dentistry",
     });
@@ -315,21 +269,16 @@ export const buildDentistSchemaGraph = ({
   }
 
   if (service) {
+    const serviceId = `${canonicalUrl}#service`;
+    webPageEntity.mainEntity = { "@id": serviceId };
     graph.push({
-      "@type": "MedicalProcedure",
-      "@id": `${canonicalUrl}#procedure`,
-      name: service.title[lang] || service.title.uz,
-      description: service.shortDesc[lang] || service.shortDesc.uz,
+      "@type": "Service",
+      "@id": serviceId,
+      name: service.title[lang],
+      description: service.shortDesc[lang],
       url: canonicalUrl,
-      procedureType: service.schemaProcedureType || "NoninvasiveProcedure",
-      relevantSpecialty: service.relevantSpecialty || "https://schema.org/Dentistry",
       provider: { "@id": clinicId },
-      offers: {
-        "@type": "Offer",
-        availability: "https://schema.org/InStock",
-        priceCurrency: "UZS",
-        url: canonicalUrl,
-      },
+      areaServed: dentistEntity.areaServed,
     });
   }
 
