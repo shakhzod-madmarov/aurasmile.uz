@@ -21,7 +21,24 @@ const searchEngineTags = () => ({
     if (/^\d+$/.test(metrika)) {
       tags.push({
         tag: "script",
-        children: `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=${metrika}","ym");ym(${metrika},"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});window.__ymId=${metrika};`,
+        // Queue the original visit and SPA hits immediately. Keep the analytics
+        // download out of the critical path, with a fallback for a slow load.
+        children: `(function (w, d, id) {
+  const ym = w.ym = w.ym || function () { (ym.a = ym.a || []).push(arguments); };
+  ym.l = Date.now();
+  w.__ymId = id;
+  ym(id, "init", {ssr:true, webvisor:true, clickmap:true, referrer:d.referrer, url:location.href, accurateTrackBounce:true, trackLinks:true});
+  function load() {
+    clearTimeout(timer);
+    w.removeEventListener("load", load);
+    const script = d.createElement("script");
+    script.async = true;
+    script.src = "https://mc.yandex.ru/metrika/tag.js?id=" + id;
+    d.head.appendChild(script);
+  }
+  const timer = setTimeout(load, 4000);
+  w.addEventListener("load", load, {once:true});
+})(window, document, ${metrika});`,
         injectTo: "head",
       });
       tags.push({
