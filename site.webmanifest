@@ -4,8 +4,8 @@
   "description": "Jizzax shahrida 24/7 ishlaydigan zamonaviy stomatologiya klinikasi.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFCF4",
-  "theme_color": "#478D8B",
+  "background_color": "#FFFFFF",
+  "theme_color": "#084638",
   "icons": [
     {
       "src": "/favicon-48x48.png",

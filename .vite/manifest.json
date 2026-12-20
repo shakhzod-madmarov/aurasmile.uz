@@ -1,20 +1,86 @@
 {
-  "_vendor-react-DhBTntNR.js": {
-    "file": "assets/vendor-react-DhBTntNR.js",
+  "_BreadcrumbNav-CTIC4Qf5.js": {
+    "file": "assets/BreadcrumbNav-CTIC4Qf5.js",
+    "name": "BreadcrumbNav",
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "index.html"
+    ]
+  },
+  "_CertificatesSection-De8JyTi0.js": {
+    "file": "assets/CertificatesSection-De8JyTi0.js",
+    "name": "CertificatesSection",
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "index.html"
+    ]
+  },
+  "_FilterPills-7jQH8H5X.js": {
+    "file": "assets/FilterPills-7jQH8H5X.js",
+    "name": "FilterPills",
+    "imports": [
+      "_vendor-react-CT2LTTIl.js"
+    ]
+  },
+  "_PageHeader-Ct7l0yc2.js": {
+    "file": "assets/PageHeader-Ct7l0yc2.js",
+    "name": "PageHeader",
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
+  },
+  "_problems-DORjh0JR.js": {
+    "file": "assets/problems-DORjh0JR.js",
+    "name": "problems"
+  },
+  "_vendor-react-CT2LTTIl.js": {
+    "file": "assets/vendor-react-CT2LTTIl.js",
     "name": "vendor-react"
   },
   "index.html": {
-    "file": "assets/index-Comp7l35.js",
+    "file": "assets/index-CNsjaQvp.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_vendor-react-DhBTntNR.js"
+      "_vendor-react-CT2LTTIl.js"
+    ],
+    "dynamicImports": [
+      "src/pages/About.jsx",
+      "src/pages/Booking.jsx",
+      "src/pages/VisitGuide.jsx",
+      "src/pages/Contact.jsx",
+      "src/pages/Doctors.jsx",
+      "src/pages/FeedbackGate.jsx",
+      "src/pages/Gallery.jsx",
+      "src/pages/ProblemDetail.jsx",
+      "src/pages/ProblemsHub.jsx",
+      "src/pages/ServiceDetail.jsx",
+      "src/pages/Services.jsx"
     ],
     "css": [
-      "assets/index-B2DTgUk4.css"
+      "assets/index-TP6_EEBK.css"
     ],
     "assets": [
+      "assets/braces-480-DWcxyyAR.webp",
+      "assets/braces-768-CAfd2Aqd.webp",
+      "assets/cleaning-480-Br4liWSR.webp",
+      "assets/cleaning-768-Cxwg2g9A.webp",
+      "assets/crowns-480-D4d1LZNz.webp",
+      "assets/crowns-768-BedmyINX.webp",
+      "assets/implant-480-CQrUwCEn.webp",
+      "assets/implant-768-Cqlj7cJ2.webp",
+      "assets/kids-480-DCAfMLDp.webp",
+      "assets/kids-768-NqhVhgz3.webp",
+      "assets/restoration-480-HrPONH4E.webp",
+      "assets/restoration-768-B83PmwmC.webp",
+      "assets/therapy-480-HPt1psZ2.webp",
+      "assets/therapy-768-BBp2P5r-.webp",
+      "assets/veneers-480-D67543i5.webp",
+      "assets/veneers-768-CRGq_zpc.webp",
+      "assets/whitening-480-giQ0ELmY.webp",
+      "assets/whitening-768-P_UEJDsA.webp",
       "assets/clinic_lobby-B_nX4H4c.webp",
       "assets/clinic_room_2-B0kB5dKa.webp",
       "assets/treatment_implant-DG0nqcuw.webp",
@@ -44,8 +110,63 @@
       "assets/poster_veneers-BI0w4-we.webp",
       "assets/poster_hygiene_probing-liptzys_.webp",
       "assets/poster_hygiene_airflow-BFcmYHGD.webp",
-      "assets/poster_smile_transformation-DUUz101D.webp"
+      "assets/poster_smile_transformation-DUUz101D.webp",
+      "assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
+      "assets/manrope-greek-wght-normal-DYTlBpHj.woff2",
+      "assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2",
+      "assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2",
+      "assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+      "assets/outfit-latin-ext-wght-normal-DdQaqQDo.woff2",
+      "assets/outfit-latin-wght-normal-Bc-8i84L.woff2",
+      "assets/playfair-display-cyrillic-wght-italic-D5dBZ3aJ.woff2",
+      "assets/playfair-display-vietnamese-wght-italic-DUEcMSM3.woff2",
+      "assets/playfair-display-latin-ext-wght-italic-ze_cPdSg.woff2",
+      "assets/playfair-display-latin-wght-italic-DmbndNpe.woff2"
     ]
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2": {
+    "file": "assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-greek-wght-normal.woff2": {
+    "file": "assets/manrope-greek-wght-normal-DYTlBpHj.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2": {
+    "file": "assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2": {
+    "file": "assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2": {
+    "file": "assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/outfit/files/outfit-latin-ext-wght-normal.woff2": {
+    "file": "assets/outfit-latin-ext-wght-normal-DdQaqQDo.woff2",
+    "src": "node_modules/@fontsource-variable/outfit/files/outfit-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2": {
+    "file": "assets/outfit-latin-wght-normal-Bc-8i84L.woff2",
+    "src": "node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/playfair-display/files/playfair-display-cyrillic-wght-italic.woff2": {
+    "file": "assets/playfair-display-cyrillic-wght-italic-D5dBZ3aJ.woff2",
+    "src": "node_modules/@fontsource-variable/playfair-display/files/playfair-display-cyrillic-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-ext-wght-italic.woff2": {
+    "file": "assets/playfair-display-latin-ext-wght-italic-ze_cPdSg.woff2",
+    "src": "node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2": {
+    "file": "assets/playfair-display-latin-wght-italic-DmbndNpe.woff2",
+    "src": "node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/playfair-display/files/playfair-display-vietnamese-wght-italic.woff2": {
+    "file": "assets/playfair-display-vietnamese-wght-italic-DUEcMSM3.woff2",
+    "src": "node_modules/@fontsource-variable/playfair-display/files/playfair-display-vietnamese-wght-italic.woff2"
   },
   "src/assets/clinic_lobby.webp": {
     "file": "assets/clinic_lobby-B_nX4H4c.webp",
@@ -139,6 +260,78 @@
     "file": "assets/poster_zirconia_metal-F8krTCJo.webp",
     "src": "src/assets/poster_zirconia_metal.webp"
   },
+  "src/assets/thumbnails/braces-480.webp": {
+    "file": "assets/braces-480-DWcxyyAR.webp",
+    "src": "src/assets/thumbnails/braces-480.webp"
+  },
+  "src/assets/thumbnails/braces-768.webp": {
+    "file": "assets/braces-768-CAfd2Aqd.webp",
+    "src": "src/assets/thumbnails/braces-768.webp"
+  },
+  "src/assets/thumbnails/cleaning-480.webp": {
+    "file": "assets/cleaning-480-Br4liWSR.webp",
+    "src": "src/assets/thumbnails/cleaning-480.webp"
+  },
+  "src/assets/thumbnails/cleaning-768.webp": {
+    "file": "assets/cleaning-768-Cxwg2g9A.webp",
+    "src": "src/assets/thumbnails/cleaning-768.webp"
+  },
+  "src/assets/thumbnails/crowns-480.webp": {
+    "file": "assets/crowns-480-D4d1LZNz.webp",
+    "src": "src/assets/thumbnails/crowns-480.webp"
+  },
+  "src/assets/thumbnails/crowns-768.webp": {
+    "file": "assets/crowns-768-BedmyINX.webp",
+    "src": "src/assets/thumbnails/crowns-768.webp"
+  },
+  "src/assets/thumbnails/implant-480.webp": {
+    "file": "assets/implant-480-CQrUwCEn.webp",
+    "src": "src/assets/thumbnails/implant-480.webp"
+  },
+  "src/assets/thumbnails/implant-768.webp": {
+    "file": "assets/implant-768-Cqlj7cJ2.webp",
+    "src": "src/assets/thumbnails/implant-768.webp"
+  },
+  "src/assets/thumbnails/kids-480.webp": {
+    "file": "assets/kids-480-DCAfMLDp.webp",
+    "src": "src/assets/thumbnails/kids-480.webp"
+  },
+  "src/assets/thumbnails/kids-768.webp": {
+    "file": "assets/kids-768-NqhVhgz3.webp",
+    "src": "src/assets/thumbnails/kids-768.webp"
+  },
+  "src/assets/thumbnails/restoration-480.webp": {
+    "file": "assets/restoration-480-HrPONH4E.webp",
+    "src": "src/assets/thumbnails/restoration-480.webp"
+  },
+  "src/assets/thumbnails/restoration-768.webp": {
+    "file": "assets/restoration-768-B83PmwmC.webp",
+    "src": "src/assets/thumbnails/restoration-768.webp"
+  },
+  "src/assets/thumbnails/therapy-480.webp": {
+    "file": "assets/therapy-480-HPt1psZ2.webp",
+    "src": "src/assets/thumbnails/therapy-480.webp"
+  },
+  "src/assets/thumbnails/therapy-768.webp": {
+    "file": "assets/therapy-768-BBp2P5r-.webp",
+    "src": "src/assets/thumbnails/therapy-768.webp"
+  },
+  "src/assets/thumbnails/veneers-480.webp": {
+    "file": "assets/veneers-480-D67543i5.webp",
+    "src": "src/assets/thumbnails/veneers-480.webp"
+  },
+  "src/assets/thumbnails/veneers-768.webp": {
+    "file": "assets/veneers-768-CRGq_zpc.webp",
+    "src": "src/assets/thumbnails/veneers-768.webp"
+  },
+  "src/assets/thumbnails/whitening-480.webp": {
+    "file": "assets/whitening-480-giQ0ELmY.webp",
+    "src": "src/assets/thumbnails/whitening-480.webp"
+  },
+  "src/assets/thumbnails/whitening-768.webp": {
+    "file": "assets/whitening-768-P_UEJDsA.webp",
+    "src": "src/assets/thumbnails/whitening-768.webp"
+  },
   "src/assets/treatment_braces.webp": {
     "file": "assets/treatment_braces-BFP6LLwP.webp",
     "src": "src/assets/treatment_braces.webp"
@@ -174,5 +367,140 @@
   "src/assets/treatment_whitening.webp": {
     "file": "assets/treatment_whitening-C3EZNCtm.webp",
     "src": "src/assets/treatment_whitening.webp"
+  },
+  "src/pages/About.jsx": {
+    "file": "assets/About-OLGQW1ge.js",
+    "name": "About",
+    "src": "src/pages/About.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "index.html",
+      "_PageHeader-Ct7l0yc2.js",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
+  },
+  "src/pages/Booking.jsx": {
+    "file": "assets/Booking-pFVZuk-R.js",
+    "name": "Booking",
+    "src": "src/pages/Booking.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "_BreadcrumbNav-CTIC4Qf5.js",
+      "index.html"
+    ]
+  },
+  "src/pages/Contact.jsx": {
+    "file": "assets/Contact-B_jtnsq5.js",
+    "name": "Contact",
+    "src": "src/pages/Contact.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "index.html",
+      "_PageHeader-Ct7l0yc2.js",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
+  },
+  "src/pages/Doctors.jsx": {
+    "file": "assets/Doctors-BX9TZ535.js",
+    "name": "Doctors",
+    "src": "src/pages/Doctors.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "_CertificatesSection-De8JyTi0.js",
+      "index.html",
+      "_PageHeader-Ct7l0yc2.js",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
+  },
+  "src/pages/FeedbackGate.jsx": {
+    "file": "assets/FeedbackGate-dlfJibWO.js",
+    "name": "FeedbackGate",
+    "src": "src/pages/FeedbackGate.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "_PageHeader-Ct7l0yc2.js",
+      "index.html",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
+  },
+  "src/pages/Gallery.jsx": {
+    "file": "assets/Gallery-9sn2u6Wg.js",
+    "name": "Gallery",
+    "src": "src/pages/Gallery.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "_CertificatesSection-De8JyTi0.js",
+      "_FilterPills-7jQH8H5X.js",
+      "index.html",
+      "_PageHeader-Ct7l0yc2.js",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
+  },
+  "src/pages/ProblemDetail.jsx": {
+    "file": "assets/ProblemDetail-CyEVeoXu.js",
+    "name": "ProblemDetail",
+    "src": "src/pages/ProblemDetail.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "_BreadcrumbNav-CTIC4Qf5.js",
+      "index.html",
+      "_problems-DORjh0JR.js"
+    ]
+  },
+  "src/pages/ProblemsHub.jsx": {
+    "file": "assets/ProblemsHub-BvwvMDr1.js",
+    "name": "ProblemsHub",
+    "src": "src/pages/ProblemsHub.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "index.html",
+      "_PageHeader-Ct7l0yc2.js",
+      "_problems-DORjh0JR.js",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
+  },
+  "src/pages/ServiceDetail.jsx": {
+    "file": "assets/ServiceDetail-Cv2HXl4L.js",
+    "name": "ServiceDetail",
+    "src": "src/pages/ServiceDetail.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "index.html",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
+  },
+  "src/pages/Services.jsx": {
+    "file": "assets/Services-COS0Ljki.js",
+    "name": "Services",
+    "src": "src/pages/Services.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "_FilterPills-7jQH8H5X.js",
+      "index.html",
+      "_PageHeader-Ct7l0yc2.js",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
+  },
+  "src/pages/VisitGuide.jsx": {
+    "file": "assets/VisitGuide-BOhFXkp_.js",
+    "name": "VisitGuide",
+    "src": "src/pages/VisitGuide.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-react-CT2LTTIl.js",
+      "index.html",
+      "_PageHeader-Ct7l0yc2.js",
+      "_BreadcrumbNav-CTIC4Qf5.js"
+    ]
   }
 }

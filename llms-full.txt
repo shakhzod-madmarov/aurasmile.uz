@@ -3,7 +3,8 @@
 Everything in /llms.txt applies. This file adds the same facts in Uzbek and Russian so assistants can answer in the patient's language.
 
 ## O'zbekcha
-Aura Smile — Jizzax shahridagi stomatologiya klinikasi, tunu-kun 24/7 ishlaydi. Manzil: Jizzax, Toshloq MFY, Gavhar ko'chasi, 85-uy (Markaziy apteka yonida). Telefon: +998 (95) 338-99-88. Telegram: @Jizzaxstoma.
+Aura Smile — Jizzax shahridagi stomatologiya klinikasi, tunu-kun 24/7 ishlaydi. Manzil: Jizzax, Toshloq MFY, Gavhar ko'chasi, 85-uy (Markaziy apteka yonida). Telefon: +998 (95) 338-99-88. Qo‘shimcha raqam: +998 (97) 646-93-03. Telegram: @Jizzaxstoma.
+- Vodiydan va chet eldan kelish: https://aura-smile.uz/jizzaxga-safar/
 - Xizmatlar: tish og'rig'ini davolash, kanal davolash, plomba va restavratsiya, tish implanti, breket va elaynerlar, sirkon va metalkeramika tojlar, vinirlar, tish oqartirish, professional chistka.
 - Shifokorlar: Abrorbek Usarov (ortoped-ortodont), Sardor Sharafiddinov (jarroh, implantolog), Malika Abduraximova (ayol shifokor, terapevt-gigienist), Samandar Xolmirzayev, Ma'ruf Abdusamadov.
 - Toshkent, Samarqand, Sirdaryo, Andijon, Farg'ona, Namangan, shuningdek Tojikiston va Qozog'istondan kelayotgan bemorlar ham qabul qilinadi. Kelishdan oldin qo'ng'iroq qilish yoki Telegramga yozish kifoya.
@@ -11,7 +12,8 @@ Aura Smile — Jizzax shahridagi stomatologiya klinikasi, tunu-kun 24/7 ishlaydi
 - Keng tarqalgan qidiruvlar: «tishim ogriyapti», «tish og'rig'i Jizzax», «bolalar stomatologi Jizzax», «ayol stomatolog Jizzax», «тишим оғрияпти», «жиззах стоматология».
 
 ## Русский
-Aura Smile — стоматологическая клиника в Джизаке, работает круглосуточно 24/7. Адрес: г. Джизак, махалля Ташлак, ул. Гавхар, 85 (рядом с Центральной аптекой). Телефон: +998 (95) 338-99-88. Telegram: @Jizzaxstoma.
+Aura Smile — стоматологическая клиника в Джизаке, работает круглосуточно 24/7. Адрес: г. Джизак, махалля Ташлак, ул. Гавхар, 85 (рядом с Центральной аптекой). Телефон: +998 (95) 338-99-88. Дополнительный номер: +998 (97) 646-93-03. Telegram: @Jizzaxstoma.
+- Планирование поездки в Джизак: https://aura-smile.uz/ru/jizzaxga-safar/
 - Услуги: лечение острой зубной боли, лечение каналов, пломбы и реставрация, имплантация, брекеты и элайнеры, циркониевые и металлокерамические коронки, виниры, отбеливание, профессиональная чистка.
 - Врачи: Аброрбек Усаров (ортопед-ортодонт), Сардор Шарафиддинов (хирург, имплантолог), Малика Абдурахимова (женщина-врач, терапевт-гигиенист), Самандар Холмирзаев, Маъруф Абдусамадов.
 - Принимаем пациентов из Ташкента, Самарканда, Сырдарьи, Андижана, Ферганы, Намангана, а также из Таджикистана и Казахстана. Достаточно заранее позвонить или написать в Telegram.
