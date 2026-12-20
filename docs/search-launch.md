@@ -1,6 +1,6 @@
 # Aura Smile search and launch checklist
 
-Checked on 19–20 December 2026. The production checks cover the public website and business listings. The measurements below are from local production builds. Search Console, Yandex Webmaster and private booking records were outside this audit.
+Checked on 19–20 December 2026. The production checks cover the public website and business listings. The comparison table uses local production builds. Yandex Webmaster was available. The signed-in Google account lacked Search Console access to the HTTPS property. No patient data was requested.
 
 ## 1. Check the domain after deployment
 
@@ -18,6 +18,8 @@ The existing deployment workflow runs on a push to `main`. Include the new thumb
 - Open the [96 px PNG](https://aura-smile.uz/favicon-96x96.png), [ICO](https://aura-smile.uz/favicon.ico) and [SVG](https://aura-smile.uz/favicon.svg) in a fresh browser profile. Expect the white tooth with a face silhouette on emerald green. Keep these URLs stable.
 - Check [robots.txt](https://aura-smile.uz/robots.txt) and the [sitemap](https://aura-smile.uz/sitemap.xml). The release has 27 routes in each of Uzbek, Russian and English. Test the homepage, contact and treatment pages in the [Rich Results Test](https://search.google.com/test/rich-results) and [Schema.org validator](https://validator.schema.org/).
 - Before release, run `npm ci`, `npm run lint`, `npm run build` and `npm run verify:seo` in `frontend`. The checks cover the generated files, internal links including fragments, unique titles and descriptions, language alternates, icon dimensions, sitemap URLs and the 404 page.
+
+The live scheduling service reported “Online booking is turned off.” Confirm whether the clinic wants online requests. If it does, enable them in FuTib Stomatolog and publish availability for the existing site. Verify the dates in [the booking page](https://aura-smile.uz/qabul/) before promoting online booking. Patients can use either phone number while slots are unavailable.
 
 ## 3. Request a fresh crawl
 
@@ -41,15 +43,15 @@ These are candidate searches based on the screenshots and clinic services. Searc
 | tish davolash narxlari Jizzax | [How treatment costs are determined](https://aura-smile.uz/xizmatlar/#narxlar) |
 | Аура Смайл Джизак · круглосуточная стоматология Джизак | [Russian homepage](https://aura-smile.uz/ru/) |
 | 24/7 dentist in Jizzakh | [English homepage](https://aura-smile.uz/en/) |
-| Andijondan Jizzaxga tish davolatishga · Vodiydan Aura Smile klinikasiga | [Yo‘l va qabul](https://aura-smile.uz/jizzaxga-safar/) |
+| Jizzax viloyati stomatologiya · Zomindan Jizzaxga tish davolatishga | [Yo‘l va qabul](https://aura-smile.uz/jizzaxga-safar/) |
 | лечение зубов в Джизаке для иногородних | [План поездки](https://aura-smile.uz/ru/jizzaxga-safar/) |
 | visiting Uzbekistan for dental care | [Travel and appointment guide](https://aura-smile.uz/en/jizzaxga-safar/) |
 
 ### Regional searches
 
-Keep one real clinic address in Jizzakh. Google considers relevance, distance and prominence for local results. A patient in Andijan looking for a nearby dentist has different needs from someone planning a visit to Jizzakh. The guide links to seven route planners and covers language, return visits and scheduling for people coming from elsewhere in Uzbekistan or from its [five neighboring countries](https://gov.uz/en/mfa/sections/view/14501). [Google local ranking guidance](https://support.google.com/business/answer/7091) · [Google search spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+Keep one real clinic address in Jizzakh. Google considers relevance, distance and prominence for local results. The clinic is in the city of Jizzakh, at 85 Gavhar Street in Toshloq. [Jizzakh Region](https://gov.uz/oz/jizzax/pages/about) borders Kazakhstan, Tajikistan and the Uzbek regions of Sirdaryo, Samarkand and Navoiy. The guide links to eight route planners and covers language, return visits and scheduling for people coming from elsewhere in Uzbekistan or from its [five neighboring countries](https://gov.uz/en/mfa/sections/view/14501). [Google local ranking guidance](https://support.google.com/business/answer/7091) · [Google search spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
 
-For national and international visibility, measure the three travel pages separately. Compare impressions from Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan and Afghanistan. Group Fergana Valley queries by place names in Uzbek, Russian and English. Ask reception to track which language visitors prefer and how they found the clinic, in aggregate. Prioritize further translations using actual enquiries and a fluent reviewer. Keep the appointment languages accurate.
+For national and international visibility, measure the three travel pages separately. Compare impressions from Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan and Afghanistan. Compare Jizzax, Жиззах, Джизак and Jizzakh searches for adults, children, pain, implants, whitening, orthodontics and visit planning. Prioritize the city, nearby districts and the two bordering countries. This prioritization is based on geography. Search demand is unverified. Ask reception to track which language visitors prefer and how they found the clinic, in aggregate. Prioritize further translations using actual enquiries and a fluent reviewer. Keep the appointment languages accurate.
 
 After four weeks, compare the latest 28 days with the previous 28 in both webmaster tools. Filter by Uzbekistan, device, page and language. Track branded and service searches separately. Record impressions, clicks, click-through rate and which URL appeared. Check real mobile Core Web Vitals when sufficient field data exists.
 

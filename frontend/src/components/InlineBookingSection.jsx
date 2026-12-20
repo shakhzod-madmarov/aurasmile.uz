@@ -125,7 +125,8 @@ export const InlineBookingSection = ({
   const visibleDays = showAllDays ? days : days.slice(0, DAYS_SHOWN);
   const times = days.find((d) => d.date === date)?.times || [];
   const chosenTime = times.includes(time) ? time : "";
-  const isClosed = availability !== null && !availability.open;
+  // Phone booking also works in the static HTML and while the schedule loads.
+  const showPhoneBooking = !availability?.open;
 
   const updatePatient = (key, value) => {
     setPatient((prev) => ({ ...prev, [key]: value }));
@@ -236,14 +237,20 @@ export const InlineBookingSection = ({
     </div>
   );
 
-  const renderClosed = () => (
+  const renderPhoneBooking = () => (
     <div className="mx-auto max-w-lg py-6 text-center">
-      <h3 className="font-display text-2xl font-bold text-brand-ink">{t(BOOKING_UI.closed.title)}</h3>
+      <p className="font-display text-xl font-bold text-brand-ink">{t(BOOKING_UI.closed.title)}</p>
       <p className="mt-3 text-base leading-relaxed text-ink-muted">{t(BOOKING_UI.closed.text)}</p>
-      <a href={PHONE.href} className="btn-aura-primary mt-6 text-base">
-        <PhoneIcon className="h-4 w-4" />
-        <span>{PHONE.display}</span>
-      </a>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        {CLINIC.phones.map((phone) => (
+          <a key={phone.raw} href={phone.href}
+            className={phone.primary ? "btn-aura-primary" : "btn-aura-secondary"}>
+            <PhoneIcon className="h-4 w-4" />
+            <span className="sr-only">{t(phone.label)}</span>
+            <span>{phone.display}</span>
+          </a>
+        ))}
+      </div>
     </div>
   );
 
@@ -386,14 +393,7 @@ export const InlineBookingSection = ({
         </div>
       </fieldset>
 
-      {availability === null ? (
-        <div role="status" className="space-y-3">
-          <p className="text-sm text-ink-muted">{t(BOOKING_UI.loading)}</p>
-          <div className="h-24 animate-pulse rounded-xl bg-surface-mist" />
-        </div>
-      ) : (
-        renderDaysAndTimes()
-      )}
+      {renderDaysAndTimes()}
 
       {renderPatientDetails()}
 
@@ -422,7 +422,7 @@ export const InlineBookingSection = ({
         <div className="sm:text-right">
           <button
             type="submit"
-            disabled={submitting || availability === null}
+            disabled={submitting}
             className="btn-aura-primary w-full text-base disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {submitting ? t(BOOKING_UI.submitting) : t(BOOKING_UI.submit)}
@@ -435,7 +435,7 @@ export const InlineBookingSection = ({
 
   let content = renderForm;
   if (receipt) content = renderSent;
-  else if (isClosed) content = renderClosed;
+  else if (showPhoneBooking) content = renderPhoneBooking;
 
   return (
     <section
@@ -450,12 +450,12 @@ export const InlineBookingSection = ({
           {t(BOOKING_UI.title)}
         </Heading>
         {receipt ? null : (
-          <p className="section-lead">{t(isClosed ? BOOKING_UI.closed.subtitle : BOOKING_UI.subtitle)}</p>
+          <p className="section-lead">{t(showPhoneBooking ? BOOKING_UI.closed.subtitle : BOOKING_UI.subtitle)}</p>
         )}
 
         <div className="mt-8 rounded-2xl border border-brand-teal/20 bg-white p-3 min-[380px]:p-5 shadow-card sm:p-8">{content()}</div>
 
-        {isClosed ? null : (
+        {showPhoneBooking ? null : (
           <p className="mt-5 text-sm text-ink-muted">
             {t(BOOKING_UI.urgent)}{" "}
             <a href={PHONE.href} className="whitespace-nowrap font-bold text-brand-tealDark hover:underline">

@@ -45,9 +45,9 @@ const REASONS = [
     id: "checked",
     title: { uz: "Natijani o'zingiz ham ko'rasiz", ru: "Результат видите и вы", en: "You see the result yourself" },
     desc: {
-      uz: "Shifokor ishini rentgen va suratda tekshiradi, ularni sizga ko'rsatib tushuntiradi.",
-      ru: "Врач проверяет работу на снимке и фото, показывает их вам и объясняет.",
-      en: "The doctor checks the work on an X-ray and photos, then shows them to you and explains.",
+      uz: "Jizzaxdagi klinikamizda raqamli rentgen va stomatologik lupalar bor. Shifokor rentgen va fotosuratlarni sizga ko‘rsatib, davolash natijasini tushuntiradi.",
+      ru: "В клинике в Джизаке есть цифровой рентген и стоматологические бинокуляры. Врач покажет вам снимки и фотографии и объяснит результат лечения.",
+      en: "Our Jizzakh clinic uses digital X-rays and magnifying loupes. Your dentist can show you the images and explain what changed during treatment.",
     },
   },
 ];

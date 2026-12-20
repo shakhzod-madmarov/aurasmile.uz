@@ -14,9 +14,9 @@ export const VisitGuideLink = () => {
         <span>
           <span className="block font-display text-lg font-bold sm:text-xl">{t(UI_COPY.visitGuide)}</span>
           <span className="mt-1 block text-sm leading-relaxed sm:text-base">{t({
-            uz: "Andijon, Farg‘ona vodiysi va boshqa hududlardan kelish yo‘llari. Safardan oldin nimalarni kelishib olish kerak?",
-            ru: "Маршруты из Андижана, Ферганской долины и других регионов. Что уточнить до поездки?",
-            en: "Find routes from Andijan, the Fergana Valley and other regions. See what to ask before travelling.",
+            uz: "G‘allaorol, Zomin va boshqa shaharlardan Jizzaxdagi klinikagacha yo‘lni ko‘ring. Qabul va takroriy tashriflarni oldindan rejalashtiring.",
+            ru: "Как доехать до клиники в Джизаке из Галляарала, Заамина и других городов. Что уточнить перед поездкой?",
+            en: "Find the clinic in Jizzakh from Gallaorol, Zaamin and other cities. Plan your first appointment and follow-up visits.",
           })}</span>
         </span>
         <span className="ml-auto text-2xl" aria-hidden="true">→</span>

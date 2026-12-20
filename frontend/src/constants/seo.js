@@ -108,14 +108,14 @@ export const PAGE_SEO = {
       en: "Visiting Jizzakh, Uzbekistan for dental care | Aura Smile",
     },
     description: {
-      uz: "Andijon va Farg‘ona vodiysidan, boshqa viloyatlar yoki chet eldan Aura Smile klinikasiga kelish yo‘li. Qabul vaqti, narx va takroriy tashriflarni kelishib oling.",
-      ru: "Как доехать до клиники Aura Smile из Андижана, Ферганской долины и других регионов. Что уточнить о цене и повторных приёмах перед поездкой в Джизак.",
-      en: "Plan a dental visit to Aura Smile in Jizzakh from Andijan, the Fergana Valley or abroad. Get directions, discuss costs and check follow-up dates before you travel.",
+      uz: "Jizzaxdagi Aura Smile klinikasiga G‘allaorol, Zomin va qo‘shni viloyatlardan qanday boriladi? Qabul vaqti, narx va takroriy tashriflarni kelishib oling.",
+      ru: "Как доехать до Aura Smile из Галляарала, Заамина и соседних областей. Что уточнить о цене и повторных приёмах перед поездкой в Джизак.",
+      en: "Plan a dental visit to Aura Smile in Jizzakh from nearby towns or abroad. Get directions, discuss costs and check follow-up dates before you travel.",
     },
     keywords: {
-      uz: "Jizzaxga tish davolatishga borish, Andijondan Jizzaxga, Vodiydan Aura Smile klinikasiga",
-      ru: "лечение зубов в Узбекистане, из Андижана в Джизак, стоматология для иногородних",
-      en: "dental care in Uzbekistan, directions to Aura Smile Jizzakh, visiting from Andijan",
+      uz: "Jizzaxga tish davolatishga borish, Jizzax viloyati stomatologiya, Gavhar ko‘chasi 85",
+      ru: "лечение зубов в Узбекистане, стоматология Джизакская область, стоматология для иногородних",
+      en: "dental care in Uzbekistan, directions to Aura Smile Jizzakh, dental clinic in Jizzakh Region",
     },
   },
   "/aloqa": {
@@ -137,19 +137,19 @@ export const PAGE_SEO = {
   },
   "/qabul": {
     title: {
-      uz: "Onlayn qabulga yozilish 24/7 — Aura Smile Jizzax",
-      ru: "Онлайн-запись на приём 24/7 — Aura Smile Джизак",
-      en: "Book Dental Appointment 24/7 — Aura Smile Jizzakh",
+      uz: "Jizzaxda stomatolog qabuliga yozilish | Aura Smile",
+      ru: "Запись к стоматологу в Джизаке | Aura Smile",
+      en: "Book a dental visit in Jizzakh | Aura Smile",
     },
     description: {
-      uz: "Qulay kun, soat va xizmatni tanlab Aura Smile klinikasiga onlayn yoziling. Tish qattiq og'risa, 24/7 qo'ng'iroq qiling: +998 (95) 338-99-88.",
-      ru: "Выберите услугу, дату и время для онлайн-записи в Aura Smile Джизак или свяжитесь с дежурным врачом 24/7.",
-      en: "Schedule your visit online at Aura Smile Jizzakh across all 9 treatments or call our 24/7 duty desk immediately.",
+      uz: "Aura Smile klinikasida qabul vaqtini kelishish uchun +998 95 338 99 88 yoki +998 97 646 93 03 raqamiga qo‘ng‘iroq qiling. Jizzax, Gavhar ko‘chasi, 85-uy.",
+      ru: "Согласуйте время приёма в Aura Smile по телефону +998 95 338 99 88 или +998 97 646 93 03. Клиника открыта круглосуточно в Джизаке, ул. Гавхар, 85.",
+      en: "Call Aura Smile on +998 95 338 99 88 or +998 97 646 93 03 to arrange your visit. We are open 24/7 at 85 Gavhar Street, Jizzakh.",
     },
     keywords: {
-      uz: "stomatologga yozilish Jizzax, onlayn qabul Aura Smile, tish shifokori navbat 24/7",
-      ru: "запись к стоматологу Джизак, онлайн приём Aura Smile",
-      en: "book dentist Jizzakh, online appointment Aura Smile",
+      uz: "stomatologga yozilish Jizzax, Aura Smile telefoni, tish shifokori navbat 24/7",
+      ru: "запись к стоматологу Джизак, телефон Aura Smile",
+      en: "book dentist Jizzakh, Aura Smile phone number",
     },
   },
   "/baho": {

@@ -185,24 +185,6 @@ export const buildDentistSchemaGraph = ({
     webPageEntity.breadcrumb = { "@id": `${canonicalUrl}#breadcrumb` };
   }
 
-  if (cleanRoute === "/qabul") {
-    webPageEntity.potentialAction = {
-      "@type": "ReserveAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: canonicalUrl,
-        actionPlatform: [
-          "http://schema.org/DesktopWebPlatform",
-          "http://schema.org/MobileWebPlatform",
-        ],
-      },
-      result: {
-        "@type": "Reservation",
-        name: pageTitle,
-      },
-    };
-  }
-
   const graph = [websiteEntity, dentistEntity, webPageEntity];
 
   if (hasMultiBreadcrumb) {

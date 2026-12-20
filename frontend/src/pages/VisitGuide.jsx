@@ -11,10 +11,11 @@ import { buildDentistSchemaGraph } from "../utils/structuredData";
 
 const pathname = "/jizzaxga-safar";
 const origins = [
-  { uz: "Andijon", ru: "Андижан", en: "Andijan" },
-  { uz: "Farg‘ona", ru: "Фергана", en: "Fergana" },
-  { uz: "Namangan", ru: "Наманган", en: "Namangan" },
-  { uz: "Qo‘qon", ru: "Коканд", en: "Kokand" },
+  { uz: "G‘allaorol", ru: "Галляарал", en: "Gallaorol", local: true },
+  { uz: "Zomin", ru: "Заамин", en: "Zaamin", local: true },
+  { uz: "Paxtakor", ru: "Пахтакор", en: "Pakhtakor", local: true },
+  { uz: "Dashtobod", ru: "Даштабад", en: "Dashtobod", local: true },
+  { uz: "Navoiy", ru: "Навои", en: "Navoi" },
   { uz: "Toshkent", ru: "Ташкент", en: "Tashkent" },
   { uz: "Samarqand", ru: "Самарканд", en: "Samarkand" },
   { uz: "Guliston", ru: "Гулистан", en: "Gulistan" },
@@ -23,7 +24,7 @@ const origins = [
 function directions(city) {
   const params = new URLSearchParams({
     api: "1",
-    origin: city.en + ", Uzbekistan",
+    origin: city.en + (city.local ? ", Jizzakh Region, Uzbekistan" : ", Uzbekistan"),
     destination: CLINIC.geo.lat + "," + CLINIC.geo.lng,
   });
   return "https://www.google.com/maps/dir/?" + params.toString();
@@ -76,12 +77,12 @@ export default function VisitGuide() {
         <article className="space-y-10 lg:col-span-2">
           <section>
             <h2 className="section-title">{t({
-              uz: "Farg‘ona vodiysi va boshqa viloyatlardan",
-              ru: "Из Ферганской долины и других регионов",
-              en: "From the Fergana Valley and other regions",
+              uz: "Jizzax viloyati va qo‘shni viloyatlardan kelish",
+              ru: "Из Джизакской области и соседних регионов",
+              en: "Directions from Jizzakh Region and nearby cities",
             })}</h2>
             <p className="section-lead">{t({
-              uz: "Vodiydan yoki boshqa viloyatdan kelsangiz, shahringizni tanlang. Google Maps klinikagacha bo‘lgan yo‘lni ko‘rsatadi. Vokzaldan taksida kelsangiz, haydovchiga Gavhar ko‘chasi, 85-uy manzilini ko‘rsating.",
+              uz: "Quyidagi ro‘yxatdan yo‘lga chiqadigan shahringizni tanlang. Google Maps klinikagacha bo‘lgan yo‘lni ko‘rsatadi. Vokzaldan taksida kelsangiz, haydovchiga Gavhar ko‘chasi, 85-uy manzilini ko‘rsating.",
               ru: "Выберите город отправления, чтобы посмотреть маршрут до клиники в Google Картах. Если берёте такси от вокзала, покажите водителю адрес — улица Гавхар, 85.",
               en: "Select a starting city to see the route to the clinic on Google Maps. If you take a taxi from the station, show the driver the address, Gavhar ko‘chasi 85.",
             })}</p>
@@ -98,9 +99,9 @@ export default function VisitGuide() {
           <section>
             <h2 className="section-title">{t({ uz: "Chet eldan kelish", ru: "Если вы едете из-за рубежа", en: "Visiting from abroad" })}</h2>
             <p className="section-lead">{t({
-              uz: "Qozog‘iston, Qirg‘iziston, Tojikiston, Turkmaniston, Afg‘oniston yoki boshqa davlatdan kelayotgan bo‘lsangiz, qabul vaqtini O‘zbekiston vaqti bilan tasdiqlang. Qabul o‘zbek va rus tillarida. Tarjimon kerak bo‘lsa, oldindan ayting.",
-              ru: "Если вы едете из Казахстана, Кыргызстана, Таджикистана, Туркменистана, Афганистана или другой страны, уточните время записи по местному времени Узбекистана. Приём ведётся на узбекском и русском языках. Заранее сообщите, если вам нужен переводчик.",
-              en: "If you are coming from Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Afghanistan or elsewhere, confirm the appointment in Uzbekistan local time. Consultations are in Uzbek and Russian. Let us know in advance if you need an interpreter.",
+              uz: "Jizzax viloyati Qozog‘iston va Tojikiston bilan chegaradosh. Shu ikki davlatdan, Qirg‘iziston, Turkmaniston, Afg‘oniston yoki boshqa mamlakatlardan kelayotgan bo‘lsangiz, qabul vaqtini O‘zbekiston vaqti bilan tasdiqlang. Qabul o‘zbek va rus tillarida. Tarjimon kerak bo‘lsa, oldindan ayting.",
+              ru: "Джизакская область граничит с Казахстаном и Таджикистаном. Если вы едете из этих стран, Кыргызстана, Туркменистана, Афганистана или из другой страны, уточните время приёма по времени Узбекистана. Приём ведётся на узбекском и русском языках. Заранее сообщите, если вам нужен переводчик.",
+              en: "Jizzakh Region borders Kazakhstan and Tajikistan. Whether you’re travelling from either country, Kyrgyzstan, Turkmenistan, Afghanistan or elsewhere, confirm your appointment in Uzbekistan local time. Consultations are in Uzbek and Russian. Let us know in advance if you need an interpreter.",
             })}</p>
           </section>
           <section>

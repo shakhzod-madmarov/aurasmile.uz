@@ -28,7 +28,6 @@ export const BOOKING_UI = {
     },
   },
   moreDays: { uz: "Keyingi kunlarni ko'rsatish", ru: "Показать ещё дни", en: "Show more days" },
-  loading: { uz: "Bo'sh vaqtlar yuklanmoqda", ru: "Загружаем свободное время", en: "Loading free times" },
   chosen: { uz: "Tanlangan vaqt", ru: "Выбранное время", en: "Your time" },
   notChosen: { uz: "Vaqt hali tanlanmagan", ru: "Время ещё не выбрано", en: "No time chosen yet" },
   submit: { uz: "Qabulga yozilish", ru: "Записаться", en: "Book a visit" },
@@ -50,14 +49,14 @@ export const BOOKING_UI = {
       en: "Call us and we'll find a day and time that suits you.",
     },
     title: {
-      uz: "Hozir telefon orqali yozamiz",
-      ru: "Сейчас записываем по телефону",
-      en: "We're booking by phone right now",
+      uz: "Aura Smile qabulxonasi",
+      ru: "Регистратура Aura Smile",
+      en: "Aura Smile reception",
     },
     text: {
-      uz: "Saytda bo'sh vaqtlar hozircha ochilmagan. Qo'ng'iroq qilganda bemorning ismi, tug'ilgan sanasi va telefon raqamini ayting.",
-      ru: "Свободное время на сайте пока не открыто. По телефону назовите имя пациента, дату рождения и номер телефона.",
-      en: "Free times aren't open on the site yet. When you call, have the patient's name, date of birth and phone number ready.",
+      uz: "Asosiy raqamga tunu kun qo‘ng‘iroq qilishingiz mumkin. Agar liniya band bo‘lsa, ikkinchi raqamni sinab ko‘ring.",
+      ru: "По основному номеру можно звонить круглосуточно. Если линия занята, попробуйте второй номер.",
+      en: "Call the main number any time, day or night. If the line is busy, try our second number.",
     },
   },
   sent: {
