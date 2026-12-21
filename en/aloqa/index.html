@@ -64,24 +64,36 @@
 
 
     <!-- Baseline LocalBusiness / DentalClinic Schema -->
-<script type="module" crossorigin src="/assets/index-DbeU2m17.js"></script>
+<script type="module" crossorigin src="/assets/index-CDNwiHy6.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-CT2LTTIl.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-qSIDfgKG.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-C2iKnifb.css">
     <script>(function (w, d, id) {
-  const ym = w.ym = w.ym || function () { (ym.a = ym.a || []).push(arguments); };
+  var ym = w.ym = w.ym || function () { (ym.a = ym.a || []).push(arguments); };
   ym.l = Date.now();
   w.__ymId = id;
-  ym(id, "init", {ssr:true, webvisor:true, clickmap:true, referrer:d.referrer, url:location.href, accurateTrackBounce:true, trackLinks:true});
-  function load() {
+  ym(id, "init", {ssr:true, clickmap:true, referrer:d.referrer, url:location.href, accurateTrackBounce:true, trackLinks:true});
+  var loaded = false, timer = 0;
+  var events = ["pointerdown", "keydown", "touchstart", "scroll"];
+  function cleanup() {
     clearTimeout(timer);
-    w.removeEventListener("load", load);
-    const script = d.createElement("script");
+    w.removeEventListener("load", schedule);
+    events.forEach(function (ev) { w.removeEventListener(ev, load, true); });
+  }
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    cleanup();
+    var script = d.createElement("script");
     script.async = true;
     script.src = "https://mc.yandex.ru/metrika/tag.js?id=" + id;
     d.head.appendChild(script);
   }
-  const timer = setTimeout(load, 4000);
-  w.addEventListener("load", load, {once:true});
+  function schedule() {
+    if (!loaded && !timer) timer = setTimeout(load, 5500);
+  }
+  events.forEach(function (ev) { w.addEventListener(ev, load, {once:true, passive:true, capture:true}); });
+  if (d.readyState === "complete") schedule();
+  else w.addEventListener("load", schedule, {once:true});
 })(window, document, 115180749);</script>
       <script id="seo-schema-json" type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aura-smile.uz/#website","name":"Aura Smile","alternateName":["Aura Smile Jizzax","Аура Смайл Джизак","aura-smile.uz"],"url":"https://aura-smile.uz/","inLanguage":["uz","ru","en"],"publisher":{"@id":"https://aura-smile.uz/#clinic"}},{"@type":["Dentist","MedicalClinic"],"@id":"https://aura-smile.uz/#clinic","name":"Aura Smile","legalName":"\"AURA SMILE\" MChJ","alternateName":["Aura Smile Stomatologiya Klinikasi","Aura Smile Jizzax","Стоматология Aura Smile Джизак","Аура Смайл Джизак","Аура Смайл Жиззах","Aura Smile 24/7"],"description":"A 24-hour dental clinic in Jizzakh. Implants, braces, veneers, dental treatment and cleaning. The price goes into a contract before treatment starts, and the team includes a female dentist.","slogan":"Accurate diagnosis — half the cure","url":"https://aura-smile.uz/","image":["https://aura-smile.uz/aurasmile_og.jpg","https://aura-smile.uz/photos/aura-smile-jizzax-qabulxona-1280.webp","https://aura-smile.uz/photos/aura-smile-jizzax-stomatologik-kreslo-1280.webp","https://aura-smile.uz/photos/aura-smile-jizzax-davolash-kabineti-680.webp","https://aura-smile.uz/photos/aura-smile-jizzax-klinika-fasadi-681.webp","https://aura-smile.uz/photos/aura-smile-jizzax-shifokorlar-jamoasi-954.webp"],"photo":[{"@type":"ImageObject","url":"https://aura-smile.uz/photos/aura-smile-jizzax-qabulxona-1280.webp"},{"@type":"ImageObject","url":"https://aura-smile.uz/photos/aura-smile-jizzax-stomatologik-kreslo-1280.webp"},{"@type":"ImageObject","url":"https://aura-smile.uz/photos/aura-smile-jizzax-davolash-kabineti-680.webp"},{"@type":"ImageObject","url":"https://aura-smile.uz/photos/aura-smile-jizzax-klinika-fasadi-681.webp"},{"@type":"ImageObject","url":"https://aura-smile.uz/photos/aura-smile-jizzax-shifokorlar-jamoasi-954.webp"}],"logo":{"@type":"ImageObject","url":"https://aura-smile.uz/logo.png","width":512,"height":512},"telephone":"+998953389988","priceRange":"$$","currenciesAccepted":"UZS","paymentAccepted":"Cash, Uzcard, Humo, Visa, Mastercard","isAcceptingNewPatients":true,"openingHours":"Mo-Su 00:00-23:59","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],"address":{"@type":"PostalAddress","streetAddress":"85 Gavhar St, Tashlak MFY","addressLocality":"Jizzakh","addressRegion":"Jizzakh Region","postalCode":"130100","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":40.129108,"longitude":67.827889},"areaServed":[{"@type":"City","name":"Jizzakh"},{"@type":"AdministrativeArea","name":"Jizzakh Region"}],"medicalSpecialty":["https://schema.org/Dentistry","https://schema.org/Pediatric"],"knowsAbout":["Dental implants","Braces and aligners","Fillings and root canal treatment","Children's dentistry","Tooth restoration","Metal-ceramic and zirconia crowns","Veneers","Teeth whitening","Professional cleaning (AirFlow)"],"contactPoint":[{"@type":"ContactPoint","telephone":"+998953389988","name":"Reception, 24/7","contactType":"customer service","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"availableLanguage":["Uzbek","Russian"],"url":"https://aura-smile.uz/en/aloqa/"},{"@type":"ContactPoint","telephone":"+998976469303","name":"Second phone number","contactType":"customer service","availableLanguage":["Uzbek","Russian"],"url":"https://aura-smile.uz/en/aloqa/"}],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"24/7 Emergency Dental Care","value":true},{"@type":"LocationFeatureSpecification","name":"Digital dental X-ray","value":true},{"@type":"LocationFeatureSpecification","name":"Magnifying loupes for treatment","value":true},{"@type":"LocationFeatureSpecification","name":"Female dentist available","value":true},{"@type":"LocationFeatureSpecification","name":"Written Contract Warranty","value":true}],"hasMap":"https://yandex.uz/maps/org/aura_smile/157173425288/","sameAs":["https://t.me/Jizzaxstoma","https://www.instagram.com/aura_smile.uz/","https://yandex.uz/maps/org/aura_smile/157173425288/"]},{"@type":"ContactPage","@id":"https://aura-smile.uz/en/aloqa/#webpage","url":"https://aura-smile.uz/en/aloqa/","name":"Contact Aura Smile in Jizzakh | Address, phone and map","description":"85 Gavhar St, Tashlak MFY, Jizzakh. Phone 24/7: +998 (95) 338-99-88. Yandex map, Telegram and Instagram.","inLanguage":"en","dateModified":"2026-12-20","mainEntity":{"@id":"https://aura-smile.uz/#clinic"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://aura-smile.uz/aurasmile_og.jpg"},"isPartOf":{"@id":"https://aura-smile.uz/#website"},"about":{"@id":"https://aura-smile.uz/#clinic"},"breadcrumb":{"@id":"https://aura-smile.uz/en/aloqa/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://aura-smile.uz/en/aloqa/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aura-smile.uz/en/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://aura-smile.uz/en/aloqa/"}]}]}
