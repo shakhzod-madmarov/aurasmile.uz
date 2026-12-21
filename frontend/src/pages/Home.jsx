@@ -196,13 +196,19 @@ export const Home = () => {
         </div>
       </section>
 
-      <SymptomIndex />
-      <DoctorsSection compact />
+      <SymptomIndex className="aura-cv-section" />
+      <DoctorsSection compact className="aura-cv-section" />
 
-      <ClinicTourShowcase />
+      <div className="aura-cv-section">
+        <ClinicTourShowcase />
+      </div>
       <InlineBookingSection />
-      <PatientCareGuides />
-      <FaqAccordion />
+      <div className="aura-cv-section">
+        <PatientCareGuides />
+      </div>
+      <div className="aura-cv-section">
+        <FaqAccordion />
+      </div>
     </>
   );
 };

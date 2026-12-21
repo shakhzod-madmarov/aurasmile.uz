@@ -108,10 +108,6 @@
     letter-spacing: -0.025em;
   }
 
-  h1 {
-    text-wrap: balance;
-  }
-
   :focus-visible {
     outline: 2px solid #478d8b;
     outline-offset: 2px;
@@ -353,6 +349,15 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Skip layout/paint for offscreen below-the-fold static sections; mobile >= 1280px prevents any overlap. */
+.aura-cv-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 1280px;
+}
+@media (min-width: 48rem) {
+  .aura-cv-section { contain-intrinsic-block-size: auto 760px; }
 }
 
 /* Reserve the measured space for nine treatment cards before the grid comes into view. */

@@ -1,4 +1,4 @@
-import { ASSETS } from "../assets/assets";
+import { POSTER_ASSETS } from "../assets/posters";
 
 /**
  * Titles of the 19 pages of the Aura Smile catalog (shared across Gallery & ServiceDetail).
@@ -6,7 +6,7 @@ import { ASSETS } from "../assets/assets";
 export const CATALOG_POSTER_BY_KEY = {
   catalogCover: {
     key: "catalogCover",
-    src: ASSETS.posters.catalogCover,
+    src: POSTER_ASSETS.catalogCover,
     cat: "standards",
     title: {
       uz: "Aura Smile rasmiy katalogi",
@@ -16,7 +16,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   mission: {
     key: "mission",
-    src: ASSETS.posters.mission,
+    src: POSTER_ASSETS.mission,
     cat: "standards",
     title: {
       uz: "Bizning maqsadimiz",
@@ -26,7 +26,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   sterile: {
     key: "sterile",
-    src: ASSETS.posters.sterile,
+    src: POSTER_ASSETS.sterile,
     cat: "standards",
     title: {
       uz: "Har bir yo'nalishga o'z shifokori va shaxsiy steril paket",
@@ -36,7 +36,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   qualityLoupes: {
     key: "qualityLoupes",
-    src: ASSETS.posters.qualityLoupes,
+    src: POSTER_ASSETS.qualityLoupes,
     cat: "standards",
     title: {
       uz: "Kariesni to'liq tozalash: bo'yoq va lupa",
@@ -46,7 +46,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   databaseRestoration: {
     key: "databaseRestoration",
-    src: ASSETS.posters.databaseRestoration,
+    src: POSTER_ASSETS.databaseRestoration,
     cat: "standards",
     title: {
       uz: "Oddiy plomba va tabiiy shakldagi plomba",
@@ -56,7 +56,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   consultation: {
     key: "consultation",
-    src: ASSETS.posters.consultation,
+    src: POSTER_ASSETS.consultation,
     cat: "standards",
     title: {
       uz: "Davolashdan keyin ham aloqadamiz",
@@ -66,7 +66,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   warrantyContract: {
     key: "warrantyContract",
-    src: ASSETS.posters.warrantyContract,
+    src: POSTER_ASSETS.warrantyContract,
     cat: "standards",
     title: {
       uz: "Rasmiy shartnoma va kafolat",
@@ -76,7 +76,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   bracesDiagnostics: {
     key: "bracesDiagnostics",
-    src: ASSETS.posters.bracesDiagnostics,
+    src: POSTER_ASSETS.bracesDiagnostics,
     cat: "ortho-implant",
     title: {
       uz: "Breketdan oldin: rentgen va aniq hisob",
@@ -86,7 +86,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   bracesProgress: {
     key: "bracesProgress",
-    src: ASSETS.posters.bracesProgress,
+    src: POSTER_ASSETS.bracesProgress,
     cat: "ortho-implant",
     title: {
       uz: "Breket natijasi: 2 va 3 oydan keyin",
@@ -96,7 +96,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   endoKofferdam: {
     key: "endoKofferdam",
-    src: ASSETS.posters.endoKofferdam,
+    src: POSTER_ASSETS.endoKofferdam,
     cat: "endo-crowns",
     title: {
       uz: "Kanal davolash: tish so'lakdan himoyalanadi",
@@ -106,7 +106,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   endoActivator: {
     key: "endoActivator",
-    src: ASSETS.posters.endoActivator,
+    src: POSTER_ASSETS.endoActivator,
     cat: "endo-crowns",
     title: {
       uz: "Kanallarni chuqur tozalash va rentgen nazorati",
@@ -116,7 +116,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   implant3d: {
     key: "implant3d",
-    src: ASSETS.posters.implant3d,
+    src: POSTER_ASSETS.implant3d,
     cat: "ortho-implant",
     title: {
       uz: "Implant: rentgendagi reja va har 6 oyda ko'rik",
@@ -126,7 +126,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   bridgePrep: {
     key: "bridgePrep",
-    src: ASSETS.posters.bridgePrep,
+    src: POSTER_ASSETS.bridgePrep,
     cat: "endo-crowns",
     title: {
       uz: "Ko'prik: tishlar kam charxlanadi",
@@ -136,7 +136,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   crownFit: {
     key: "crownFit",
-    src: ASSETS.posters.crownFit,
+    src: POSTER_ASSETS.crownFit,
     cat: "endo-crowns",
     title: {
       uz: "Toj milkka zich o'tiradi, milk sog'lom qoladi",
@@ -146,7 +146,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   zirconiaMetal: {
     key: "zirconiaMetal",
-    src: ASSETS.posters.zirconiaMetal,
+    src: POSTER_ASSETS.zirconiaMetal,
     cat: "endo-crowns",
     title: {
       uz: "Metalkeramika va sirkon: farqi nimada",
@@ -156,7 +156,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   veneers: {
     key: "veneers",
-    src: ASSETS.posters.veneers,
+    src: POSTER_ASSETS.veneers,
     cat: "hygiene-esthetics",
     title: {
       uz: "Vinirlar: tish juda oz charxlanadi",
@@ -166,7 +166,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   hygieneProbing: {
     key: "hygieneProbing",
-    src: ASSETS.posters.hygieneProbing,
+    src: POSTER_ASSETS.hygieneProbing,
     cat: "hygiene-esthetics",
     title: {
       uz: "Chistkadan oldin milk tekshiruvi",
@@ -176,7 +176,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   hygieneAirflow: {
     key: "hygieneAirflow",
-    src: ASSETS.posters.hygieneAirflow,
+    src: POSTER_ASSETS.hygieneAirflow,
     cat: "hygiene-esthetics",
     title: {
       uz: "AirFlow chistka va silliqlash",
@@ -186,7 +186,7 @@ export const CATALOG_POSTER_BY_KEY = {
   },
   smileTransformation: {
     key: "smileTransformation",
-    src: ASSETS.posters.smileTransformation,
+    src: POSTER_ASSETS.smileTransformation,
     cat: "hygiene-esthetics",
     title: {
       uz: "Sog'lom va ishonchli tabassum",

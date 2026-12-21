@@ -175,6 +175,11 @@ const run = async () => {
   }
   const templateHtml = fs.readFileSync(path.join(DIST_DIR, "index.html"), "utf8");
   const { render } = await import(pathToFileURL(SSR_ENTRY).href);
+  const builtAssets = fs.existsSync(path.join(DIST_DIR, "assets"))
+    ? fs.readdirSync(path.join(DIST_DIR, "assets"))
+    : [];
+  const playfairLatin = builtAssets.find((f) => /^playfair-display-latin-wght-italic-.*\.woff2$/.test(f));
+  const playfairCyr = builtAssets.find((f) => /^playfair-display-cyrillic-wght-italic-.*\.woff2$/.test(f));
 
   for (const route of ALL_LOCALIZED_ROUTES) {
     const { html, seo } = await render(new URL(route.canonicalUrl).pathname);
@@ -186,14 +191,24 @@ const run = async () => {
       throw new Error(`Missing <h1> inside static <main> on route ${route.urlPath}`);
     }
 
-    const withBody = templateHtml.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
+    // Deduplicate React 19's hoisted hero image preload inside `#root`; keep a single <head> preload instead.
+    const dedupedHtml = html.replace(
+      /<link\s+rel="preload"\s+as="image"\s+href="\/aura_clinic_hero_poster\.webp"[^>]*\/?>/gi,
+      "",
+    );
+    const withBody = templateHtml.replace('<div id="root"></div>', () => `<div id="root">${dedupedHtml}</div>`);
     let finalHtml = applySeoHead(withBody, seo, route.lang);
     if (route.urlPath === "/" || route.urlPath === "/ru/" || route.urlPath === "/en/") {
-      finalHtml = finalHtml.replace(
-        /<title>/i,
-        () =>
-          '<link rel="preload" as="image" href="/aura_clinic_hero_poster.webp" fetchpriority="high" />\n    <title>',
-      );
+      const heroFont = route.urlPath === "/ru/" ? playfairCyr : playfairLatin;
+      const preloads = [
+        heroFont
+          ? `<link rel="preload" href="/assets/${heroFont}" as="font" type="font/woff2" crossorigin />`
+          : "",
+        '<link rel="preload" as="image" href="/aura_clinic_hero_poster.webp" fetchpriority="high" />',
+      ]
+        .filter(Boolean)
+        .join("\n    ");
+      finalHtml = finalHtml.replace(/<title>/i, () => `${preloads}\n    <title>`);
     }
 
     const outPath =
