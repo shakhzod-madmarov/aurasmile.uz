@@ -410,9 +410,9 @@ export const PROBLEMS = [
     urgent: false,
     title: L("Sovuq-issiqqa sezuvchanlik", "Чувствительность зубов", "Sensitive teeth"),
     seoTitle: L(
-      "Tish sovuq-issiqdan zirqiraydi: sababi va davolash | Aura Smile Jizzax",
-      "Зубы реагируют на холодное и горячее: причины и лечение | Aura Smile Джизак",
-      "Teeth sensitive to cold and hot: causes and treatment | Aura Smile Jizzakh"
+      "Tish sovuq-issiqqa sezuvchanligi: davolash | Aura Smile Jizzax",
+      "Чувствительность зубов: причины и лечение | Aura Smile",
+      "Teeth sensitive to cold and hot: treatment | Aura Smile"
     ),
     description: L(
       "Sovuq suv yoki shirinlikdan tish qisqa zirqiraydimi? Sabablari: karies, emal yupqalashuvi, milk tushishi. Qanday davolanadi va uyda nima qilish mumkin. Aura Smile, Jizzax.",
@@ -550,9 +550,9 @@ export const PROBLEMS = [
     urgent: false,
     title: L("Og'izdan noxush hid", "Неприятный запах изо рта", "Bad breath"),
     seoTitle: L(
-      "Og'izdan noxush hid: sababi va qanday yo'qotiladi | Aura Smile Jizzax",
-      "Неприятный запах изо рта: причины и как избавиться | Aura Smile Джизак",
-      "Bad breath: causes and how to get rid of it | Aura Smile Jizzakh"
+      "Og'izdan noxush hid: sababi va davolash | Aura Smile Jizzax",
+      "Неприятный запах изо рта: причины и лечение | Aura Smile",
+      "Bad breath causes & treatment | Aura Smile Jizzakh"
     ),
     description: L(
       "Og'izdan doimiy noxush hid ko'pincha tish toshi, milk yallig'lanishi yoki karies sababli bo'ladi. Professional chistka va davolash bilan qanday yo'qotiladi. Aura Smile, Jizzax.",

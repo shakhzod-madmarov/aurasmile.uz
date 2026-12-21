@@ -86,7 +86,7 @@ export const PAGE_SEO = {
   },
   "/galereya": {
     title: {
-      uz: "Klinika rasmlari va shifokorlar sertifikatlari — Aura Smile Jizzax",
+      uz: "Klinika suratlari va sertifikatlar — Aura Smile Jizzax",
       ru: "Фото клиники и сертификаты врачей — Aura Smile Джизак",
       en: "Clinic Photos & Doctors' Certificates — Aura Smile Jizzakh",
     },

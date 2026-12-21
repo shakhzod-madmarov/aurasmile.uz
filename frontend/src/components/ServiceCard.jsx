@@ -17,7 +17,7 @@ export const ServiceCard = ({ service, bookingSource }) => {
         src={ASSETS.treatments[service.imageKey]}
         srcSet={treatmentSrcSet(service.imageKey)}
         sizes="(min-width: 1280px) 392px, (min-width: 1024px) 31vw, (min-width: 640px) 47vw, calc(100vw - 32px)"
-        alt=""
+        alt={t(service.imageAlt)}
         width={1200}
         height={900}
         loading="lazy"

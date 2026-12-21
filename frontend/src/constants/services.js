@@ -14,6 +14,11 @@ export const SERVICES = [
     bookingId: "implantatsiya",
     category: "surgery",
     imageKey: "implant",
+    imageAlt: {
+      uz: "Titan tish implanti va toj tuzilishi — Aura Smile Jizzax",
+      ru: "Зубной титановый имплант с коронкой — Aura Smile Джизак",
+      en: "Titanium dental implant and crown illustration — Aura Smile Jizzakh",
+    },
     shortTitle: { uz: "Implant", ru: "Имплантация", en: "Implants" },
     title: {
       uz: "Tish implantatsiyasi",
@@ -89,6 +94,11 @@ export const SERVICES = [
     bookingId: "breketlar",
     category: "ortho",
     imageKey: "braces",
+    imageAlt: {
+      uz: "Tishlarni tekislovchi breket tizimi — Aura Smile Jizzax",
+      ru: "Ортодонтическая брекет-система на зубах — Aura Smile Джизак",
+      en: "Dental braces system for bite alignment — Aura Smile Jizzakh",
+    },
     shortTitle: { uz: "Breket", ru: "Брекеты", en: "Braces" },
     title: {
       uz: "Breket va elaynerlar",
@@ -164,6 +174,11 @@ export const SERVICES = [
     bookingId: "tish-davolash",
     category: "therapy",
     imageKey: "therapy",
+    imageAlt: {
+      uz: "Zamonaviy stomatologik davolash jarayoni — Aura Smile Jizzax",
+      ru: "Современное лечение зубов и каналов — Aura Smile Джизак",
+      en: "Modern dental and root canal treatment — Aura Smile Jizzakh",
+    },
     shortTitle: { uz: "Davolash", ru: "Лечение", en: "Treatment" },
     title: {
       uz: "Tish va kanal davolash",
@@ -239,6 +254,11 @@ export const SERVICES = [
     bookingId: "bolalar-stomatologiyasi",
     category: "kids",
     imageKey: "kids",
+    imageAlt: {
+      uz: "Bola uchun yumshoq tish ko‘rigi — Aura Smile Jizzax",
+      ru: "Бережный осмотр ребёнка у детского стоматолога — Aura Smile Джизак",
+      en: "Gentle dental check-up for children — Aura Smile Jizzakh",
+    },
     shortTitle: { uz: "Bolalar", ru: "Детям", en: "Children" },
     title: {
       uz: "Bolalar stomatologiyasi",
@@ -343,6 +363,11 @@ export const SERVICES = [
     bookingId: "restavratsiya-plomba",
     category: "therapy",
     imageKey: "restoration",
+    imageAlt: {
+      uz: "Tish rangiga mos kompozit plomba va tiklash — Aura Smile Jizzax",
+      ru: "Эстетическая композитная реставрация зуба — Aura Smile Джизак",
+      en: "Tooth-coloured composite restoration and filling — Aura Smile Jizzakh",
+    },
     shortTitle: { uz: "Plomba", ru: "Пломбы", en: "Fillings" },
     title: {
       uz: "Plomba va restavratsiya",
@@ -410,6 +435,11 @@ export const SERVICES = [
     bookingId: "metalkeramika-sirkon",
     category: "prosthetics",
     imageKey: "crowns",
+    imageAlt: {
+      uz: "Sirkon va metalkeramika tish toji — Aura Smile Jizzax",
+      ru: "Циркониевая и металлокерамическая коронка — Aura Smile Джизак",
+      en: "Zirconia and metal-ceramic dental crown — Aura Smile Jizzakh",
+    },
     shortTitle: { uz: "Toj va ko'prik", ru: "Коронки", en: "Crowns" },
     title: {
       uz: "Metalkeramika va sirkon tojlar",
@@ -485,6 +515,11 @@ export const SERVICES = [
     bookingId: "vinirlar",
     category: "aesthetics",
     imageKey: "veneers",
+    imageAlt: {
+      uz: "Tabassum estetikasi uchun yupqa vinir qoplamalar — Aura Smile Jizzax",
+      ru: "Тонкие керамические виниры на передних зубах — Aura Smile Джизак",
+      en: "Thin aesthetic veneers for front teeth — Aura Smile Jizzakh",
+    },
     shortTitle: { uz: "Vinir", ru: "Виниры", en: "Veneers" },
     title: {
       uz: "Vinirlar",
@@ -552,6 +587,11 @@ export const SERVICES = [
     bookingId: "oqartirish",
     category: "aesthetics",
     imageKey: "whitening",
+    imageAlt: {
+      uz: "Klinikada tish emalini xavfsiz oqartirish — Aura Smile Jizzax",
+      ru: "Бережное клиническое отбеливание зубов — Aura Smile Джизак",
+      en: "Enamel-safe clinical teeth whitening — Aura Smile Jizzakh",
+    },
     shortTitle: { uz: "Oqartirish", ru: "Отбеливание", en: "Whitening" },
     title: {
       uz: "Tish oqartirish",
@@ -627,6 +667,11 @@ export const SERVICES = [
     bookingId: "chistka",
     category: "aesthetics",
     imageKey: "cleaning",
+    imageAlt: {
+      uz: "AirFlow va ultratovushli tish tozalash — Aura Smile Jizzax",
+      ru: "Профессиональная чистка зубов AirFlow и ультразвук — Aura Smile Джизак",
+      en: "AirFlow and ultrasonic teeth cleaning — Aura Smile Jizzakh",
+    },
     shortTitle: { uz: "Chistka", ru: "Чистка", en: "Cleaning" },
     title: {
       uz: "Professional chistka (AirFlow)",
