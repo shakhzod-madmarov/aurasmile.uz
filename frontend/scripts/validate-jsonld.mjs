@@ -53,7 +53,10 @@ for (const file of htmlFiles) {
   if (/<meta name="(?:robots|googlebot|yandex)" content="[^"]*noindex/i.test(content)) {
     throw new Error(`Indexing disabled on sitemap route ${rel}`);
   }
-  if (!content.includes('rel="icon" href="/favicon-96x96.png"')) {
+  if (
+    !content.includes('rel="icon" href="/favicon-96x96.png"') ||
+    !content.includes('rel="icon" href="/favicon-120x120.png"')
+  ) {
     throw new Error(`Missing search favicon in ${rel}`);
   }
   if (route.basePath !== "/" && content.includes("/aura_clinic_hero_poster.webp")) {
