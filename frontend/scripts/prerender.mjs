@@ -187,7 +187,14 @@ const run = async () => {
     }
 
     const withBody = templateHtml.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
-    const finalHtml = applySeoHead(withBody, seo, route.lang);
+    let finalHtml = applySeoHead(withBody, seo, route.lang);
+    if (route.urlPath === "/" || route.urlPath === "/ru/" || route.urlPath === "/en/") {
+      finalHtml = finalHtml.replace(
+        /<title>/i,
+        () =>
+          '<link rel="preload" as="image" href="/aura_clinic_hero_poster.webp" fetchpriority="high" />\n    <title>',
+      );
+    }
 
     const outPath =
       route.urlPath === "/"

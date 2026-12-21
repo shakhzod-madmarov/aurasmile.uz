@@ -355,13 +355,11 @@
   scrollbar-width: none;
 }
 
-.aura-cv-section {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 680px;
-}
-
 /* Reserve the measured space for nine treatment cards before the grid comes into view. */
-.home-services { contain-intrinsic-block-size: auto calc(2300px + 565vw); }
+.home-services {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(2300px + 565vw);
+}
 @media (min-width: 40rem) {
   .home-services { contain-intrinsic-block-size: auto calc(1350px + 150vw); }
 }

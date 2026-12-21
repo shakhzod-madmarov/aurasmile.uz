@@ -178,7 +178,7 @@ export const Home = () => {
 
       <WhyAuraSmileSection />
 
-      <section aria-labelledby={servicesHeadingId} className="home-services aura-cv-section bg-surface-mist py-14 sm:py-20">
+      <section aria-labelledby={servicesHeadingId} className="home-services bg-surface-mist py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
             <h2 id={servicesHeadingId} className="section-title">
@@ -196,21 +196,13 @@ export const Home = () => {
         </div>
       </section>
 
-      <SymptomIndex className="aura-cv-section" />
-      <DoctorsSection compact className="aura-cv-section" />
+      <SymptomIndex />
+      <DoctorsSection compact />
 
-      <div className="aura-cv-section">
-        <ClinicTourShowcase />
-      </div>
-      <div className="aura-cv-section">
-        <InlineBookingSection />
-      </div>
-      <div className="aura-cv-section">
-        <PatientCareGuides />
-      </div>
-      <div className="aura-cv-section">
-        <FaqAccordion />
-      </div>
+      <ClinicTourShowcase />
+      <InlineBookingSection />
+      <PatientCareGuides />
+      <FaqAccordion />
     </>
   );
 };

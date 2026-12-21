@@ -85,11 +85,9 @@ export const InlineBookingSection = ({
   }, [applySchedule]);
 
   useEffect(() => {
-    // Seed client schedule immediately without network wait so the planner renders cleanly,
-    // then upgrade to live FuTib times when /qabul/ opens or when scrolled near on other pages.
-    applySchedule(getFallbackAvailability());
-
-    if (!window.IntersectionObserver || Heading === "h1") {
+    const isDirectBooking = Heading === "h1" || window.location.hash === "#uchrashuv-vaqti";
+    if (!window.IntersectionObserver || isDirectBooking) {
+      applySchedule(getFallbackAvailability());
       loadAvailability();
       return;
     }
@@ -97,10 +95,11 @@ export const InlineBookingSection = ({
       ([entry]) => {
         if (entry.isIntersecting) {
           observer.disconnect();
+          applySchedule(getFallbackAvailability());
           loadAvailability();
         }
       },
-      { rootMargin: "600px 0px" },
+      { rootMargin: "900px 0px" },
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
