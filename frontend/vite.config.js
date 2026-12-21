@@ -21,23 +21,35 @@ const searchEngineTags = () => ({
     if (/^\d+$/.test(metrika)) {
       tags.push({
         tag: "script",
-        // Queue the original visit and SPA hits immediately. Keep the analytics
-        // download out of the critical path, with a fallback for a slow load.
+        // Queue initial visit and SPA hits immediately; defer script download until first
+        // interaction or idle after load so analytics never blocks initial mobile rendering.
         children: `(function (w, d, id) {
-  const ym = w.ym = w.ym || function () { (ym.a = ym.a || []).push(arguments); };
+  var ym = w.ym = w.ym || function () { (ym.a = ym.a || []).push(arguments); };
   ym.l = Date.now();
   w.__ymId = id;
-  ym(id, "init", {ssr:true, webvisor:true, clickmap:true, referrer:d.referrer, url:location.href, accurateTrackBounce:true, trackLinks:true});
-  function load() {
+  ym(id, "init", {ssr:true, clickmap:true, referrer:d.referrer, url:location.href, accurateTrackBounce:true, trackLinks:true});
+  var loaded = false, timer = 0;
+  var events = ["pointerdown", "keydown", "touchstart", "scroll"];
+  function cleanup() {
     clearTimeout(timer);
-    w.removeEventListener("load", load);
-    const script = d.createElement("script");
+    w.removeEventListener("load", schedule);
+    events.forEach(function (ev) { w.removeEventListener(ev, load, true); });
+  }
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    cleanup();
+    var script = d.createElement("script");
     script.async = true;
     script.src = "https://mc.yandex.ru/metrika/tag.js?id=" + id;
     d.head.appendChild(script);
   }
-  const timer = setTimeout(load, 4000);
-  w.addEventListener("load", load, {once:true});
+  function schedule() {
+    if (!loaded && !timer) timer = setTimeout(load, 5500);
+  }
+  events.forEach(function (ev) { w.addEventListener(ev, load, {once:true, passive:true, capture:true}); });
+  if (d.readyState === "complete") schedule();
+  else w.addEventListener("load", schedule, {once:true});
 })(window, document, ${metrika});`,
         injectTo: "head",
       });
@@ -67,6 +79,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     port: 5173,
   },
   build: {
+    assetsInlineLimit: 0,
     manifest: !isSsrBuild,
     sourcemap: false,
     ...(isSsrBuild

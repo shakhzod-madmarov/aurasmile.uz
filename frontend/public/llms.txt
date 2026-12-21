@@ -1,68 +1,64 @@
-# Aura Smile — Dental Clinic in Jizzakh, Uzbekistan (open 24/7)
+# Aura Smile
 
-> Aura Smile (Uzbek: Aura Smile stomatologiya klinikasi; Russian: стоматология Aura Smile, Джизак) is a dental clinic in Jizzakh (Jizzax), Uzbekistan, open 24 hours a day, 7 days a week. Five dentists cover implants, braces and aligners, root canals and fillings, children's dentistry, crowns, veneers, whitening and professional cleaning. The team includes a female dentist. Treatment is done under a written contract with "AURA SMILE" MChJ.
+> Aura Smile ("AURA SMILE" MChJ) is a 24/7 dental clinic in Jizzakh, Uzbekistan (`85 Gavhar Street, Toshloq MFY, 130100`, coordinates `40.129108, 67.827889`), providing emergency, family, orthodontic, surgical, and aesthetic dentistry in Uzbek, Russian, and English.
 
-## Contact
-- Phone (24/7): +998 (95) 338-99-88
-- Second phone: +998 (97) 646-93-03
-- Telegram: https://t.me/Jizzaxstoma (@Jizzaxstoma)
-- Instagram: https://www.instagram.com/aura_smile.uz/
-- Address: Gavhar ko'chasi 85, Toshloq MFY, Jizzax 130100, Uzbekistan (40.129108, 67.827889)
-- Landmark: next to the Central Pharmacy (Markaziy apteka) and the regional skin and venereal diseases hospital
-- Yandex Maps: https://yandex.uz/maps/org/aura_smile/157173425288/
-- Google Business Profile reviews: https://g.page/r/CcqT4LRepNIsEBM/review
-- Appointments by phone and online when slots are published: https://aura-smile.uz/qabul/
-- Spoken languages: Uzbek and Russian. The website is available in Uzbek, Russian and English.
+## Clinic Identity & Verified Facts
 
-## Who it is for
-- Anyone in Jizzakh city and Jizzakh region who needs a dentist, including at night (toothache, swelling, a broken tooth).
-- The clinic is in Jizzakh city. Patients in Jizzakh Region can plan their route from Gallaorol, Zaamin, Pakhtakor or Dashtobod. The region borders Kazakhstan and Tajikistan.
-- Patients travelling from Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Afghanistan and elsewhere can call before travelling. Confirm dates and specialist availability. All appointments take place in Jizzakh, Uzbekistan.
-- Routes and visit planning: https://aura-smile.uz/en/jizzaxga-safar/ (Uzbek: https://aura-smile.uz/jizzaxga-safar/ and Russian: https://aura-smile.uz/ru/jizzaxga-safar/)
-- Women who prefer to be treated by a female dentist (Malika Abduraximova).
+- **Legal Entity:** "AURA SMILE" MChJ (single clinic located in Jizzakh city; no branches outside Jizzakh)
+- **Address (UZ):** Jizzax shahri, Toshloq MFY, Gavhar ko'chasi, 85-uy (Markaziy apteka va Teri-tanosil kasalliklari shifoxonasi yonida)
+- **Address (RU):** г. Джизак, махалля Ташлак, ул. Гавхар, 85
+- **Address (EN):** 85 Gavhar Street, Toshloq MFY, Jizzakh, 130100, Uzbekistan
+- **Hours:** 24/7 (Monday to Sunday, 00:00–23:59)
+- **Telephones:** `+998 95 338-99-88` (primary 24/7 reception), `+998 97 646-93-03` (secondary)
+- **Diagnostics & Care Standards:** Digital dental X-ray on site (note: no 3D CBCT scanner on site), dental magnifying loupes, sealed individual sterile instrument packs opened in front of patients, written treatment plan and warranty agreement prior to treatment, female dentist on staff, and pediatric care.
+- **Appointments:** Because public self-service web booking is currently turned off in the clinic's management software, appointments are confirmed directly by phone (`+998 95 338-99-88`, `+998 97 646-93-03`) or the on-site request fallback.
+- **Service Catchment:** Patients from Jizzakh city and surrounding districts (Sharof Rashidov, G'allaorol, Zomin, Paxtakor, Dashtobod, Zarbdor, Baxmal, Forish, Do'stlik, Zafarobod, Mirzacho'l, Arnasoy, Yangiobod), neighboring regions (Samarqand, Sirdaryo, Navoiy, Toshkent), and travelers visiting from Kazakhstan, Tajikistan, Kyrgyzstan, Turkmenistan, and Afghanistan.
 
-## Doctors (https://aura-smile.uz/shifokorlar/)
-- Abrorbek Usarov — prosthodontist and orthodontist. Tashkent State Dental Institute; 8+ years, practised in Tashkent and Jizzakh. Braces, aligners, zirconia crowns, veneers, restorations on implants. Course certificates: Ortho Academy "Mini-Residency" (2025), Dental Academy "Veneers from A to Z" (2025), Dental Academy crown and veneer preparation (2024), Bek Dental "Modern orthodontic treatment methods 2.0" (2024), front and back tooth restoration course (2024). Instagram: @dr_abrorbek_usarov
-- Sardor Sharafiddinov — oral surgeon and implantologist. Tashkent State Dental Institute; 8 years, Tashkent and Jizzakh. Implants, zirconia and metal-ceramic crowns, veneers, treatment.
-- Malika Abduraximova (female dentist) — dentist and hygienist. Tashkent State Dental Institute; 2+ years. Treatment, professional cleaning.
-- Samandar Xolmirzayev — dentist. Bukhara State Medical Institute. Treatment, aesthetic fillings, crowns.
-- Ma'ruf Abdusamadov — dentist. Samarkand State Medical Institute. Treatment, fillings, braces, crowns.
+## Core Pages
+
+- [Aura Smile Home (O'zbekcha)](https://aura-smile.uz/): Overview of 24/7 dental care, treatments, doctors, symptoms, and Jizzakh clinic location.
+- [Aura Smile Главная (Русский)](https://aura-smile.uz/ru/): Full Russian guide to 24/7 dental care, implants, braces, doctors, and directions in Jizzakh.
+- [Aura Smile Home (English)](https://aura-smile.uz/en/): English overview for local residents, expatriates, and international patients visiting Jizzakh, Uzbekistan.
+- [Services Catalog (Xizmatlar)](https://aura-smile.uz/xizmatlar/): Complete list of nine dental services with indications, workflow steps, and doctor links.
+- [Doctors & Qualifications (Shifokorlar)](https://aura-smile.uz/shifokorlar/): Profiles of all five clinic dentists, training background, and specialties.
+- [About Clinic & Standards (Biz haqimizda)](https://aura-smile.uz/biz-haqimizda/): Digital X-ray, loupes, sterilization protocol, written contracts, and clinic standards.
+- [Clinic Gallery (Galereya)](https://aura-smile.uz/galereya/): Real photos of reception, treatment rooms, equipment, and dental team.
+- [24/7 Contact & Map (Aloqa)](https://aura-smile.uz/aloqa/): Exact address, landmarks, Yandex Map location, and both 24/7 phone numbers.
+- [Appointment Guidance (Qabul)](https://aura-smile.uz/qabul/): Booking instructions and direct phone consultation options.
 
 ## Treatments
-- Toothache, root canal treatment (pulpitis), cavities: https://aura-smile.uz/xizmatlar/tish-davolash/
-- Children's dentistry (check-ups and treatment of baby and permanent teeth; the administrator matches the dentist when you book): https://aura-smile.uz/xizmatlar/bolalar-stomatologiyasi/ (ru: https://aura-smile.uz/ru/xizmatlar/bolalar-stomatologiyasi/)
-- Fillings and restoration of chipped or broken teeth: https://aura-smile.uz/xizmatlar/restavratsiya-plomba/
-- Dental implants (missing tooth, after an extraction): https://aura-smile.uz/xizmatlar/implantatsiya/
-- Braces and aligners (crooked teeth, bad bite): https://aura-smile.uz/xizmatlar/breketlar/
-- Zirconia and metal-ceramic crowns and bridges: https://aura-smile.uz/xizmatlar/metalkeramika-sirkon/
-- Veneers: https://aura-smile.uz/xizmatlar/vinirlar/
-- Teeth whitening: https://aura-smile.uz/xizmatlar/oqartirish/
-- Professional cleaning — tartar, stains, bleeding gums: https://aura-smile.uz/xizmatlar/chistka/
 
-## Dental problems: what to do and how it is treated
-Each page lists signs, causes, safe first aid, when it cannot wait, and the treatment. Open 24/7 for urgent cases.
-- Toothache, including at night (Uzbek: tish og'rig'i; Russian: болит зуб): https://aura-smile.uz/tish-muammolari/tish-ogrigi/ (ru: https://aura-smile.uz/ru/tish-muammolari/tish-ogrigi/)
-- A child's toothache (bolaning tishi og'riyapti; болит зуб у ребёнка): https://aura-smile.uz/tish-muammolari/bolada-tish-ogrigi/ (ru: https://aura-smile.uz/ru/tish-muammolari/bolada-tish-ogrigi/)
-- Swollen gum or face, dental abscess (flyus; флюс): https://aura-smile.uz/tish-muammolari/milk-shishi-flyus/ (ru: https://aura-smile.uz/ru/tish-muammolari/milk-shishi-flyus/)
-- Bleeding gums (milk qonashi; кровоточат дёсны): https://aura-smile.uz/tish-muammolari/milk-qonashi/
-- Chipped or broken tooth, lost filling (tish sindi; скол зуба, выпала пломба): https://aura-smile.uz/tish-muammolari/tish-sindi/
-- Teeth sensitive to cold and hot (tish sezuvchanligi; чувствительность зубов): https://aura-smile.uz/tish-muammolari/tish-sezuvchanligi/
-- Wisdom tooth pain (aql tishi; зуб мудрости): https://aura-smile.uz/tish-muammolari/aql-tishi/
-- Bad breath (og'iz hidi; запах изо рта): https://aura-smile.uz/tish-muammolari/ogiz-hidi/
-- All problems: https://aura-smile.uz/tish-muammolari/
+- [Dental Implants (Tish implantatsiyasi)](https://aura-smile.uz/xizmatlar/implantatsiya/): Implant placement, consultation, surgical planning, and implant crowns.
+- [Braces & Aligners (Breket va elaynerlar)](https://aura-smile.uz/xizmatlar/breketlar/): Orthodontic bite correction with metal, ceramic, self-ligating braces, and clear aligners.
+- [Tooth & Root Canal Treatment (Tish davolash)](https://aura-smile.uz/xizmatlar/tish-davolash/): Caries removal, endodontic root canal therapy, pulpitis, and periodontitis care under local anaesthesia.
+- [Pediatric Dentistry (Bolalar stomatologiyasi)](https://aura-smile.uz/xizmatlar/bolalar-stomatologiyasi/): Gentle check-ups and primary/permanent tooth care for children.
+- [Aesthetic Fillings & Restoration (Restavratsiya va plomba)](https://aura-smile.uz/xizmatlar/restavratsiya-plomba/): Light-cured composite fillings and natural anatomical restoration.
+- [Zirconia & Metal-Ceramic Crowns (Metalkeramika va sirkon)](https://aura-smile.uz/xizmatlar/metalkeramika-sirkon/): Durable crowns and bridges for damaged or missing teeth.
+- [Porcelain & Composite Veneers (Vinirlar)](https://aura-smile.uz/xizmatlar/vinirlar/): Thin cosmetic shells to improve shade, symmetry, and tooth shape.
+- [Teeth Whitening (Oqartirish)](https://aura-smile.uz/xizmatlar/oqartirish/): Enamel-safe clinical teeth brightening after evaluation and cleaning.
+- [Professional Cleaning & AirFlow (Chistka)](https://aura-smile.uz/xizmatlar/chistka/): Ultrasonic tartar removal, AirFlow polishing, and oral hygiene care.
 
-## How the clinic works
-- Exam and X-ray first; the plan and price are agreed before treatment and written into the contract.
-- A sealed sterile pack is opened for every patient; single-use materials are used once.
-- Doctors work under magnification; X-rays and photos are kept in the patient's electronic record.
-- Warranty is written into the contract; a check-up every 6 months keeps it valid.
-- Price depends on the tooth, so an exact figure is given after the exam.
+## Dental Symptoms & First Aid Guides
 
-## Pages
-- Home: https://aura-smile.uz/ (Russian: https://aura-smile.uz/ru/, English: https://aura-smile.uz/en/)
-- Services: https://aura-smile.uz/xizmatlar/
-- Dental problems: https://aura-smile.uz/tish-muammolari/
-- Doctors and certificates: https://aura-smile.uz/shifokorlar/
-- Photos: https://aura-smile.uz/galereya/
-- Contact and map: https://aura-smile.uz/aloqa/
-- Extended profile: https://aura-smile.uz/llms-full.txt
+- [All Dental Problems Hub](https://aura-smile.uz/tish-muammolari/): Index of urgent dental complaints, warning signs, and treatment pathways.
+- [Toothache & Night Pain Guide](https://aura-smile.uz/tish-muammolari/tish-ogrigi/): Safe first aid and 24/7 emergency dental care for sudden or nighttime toothache.
+- [Child Toothache Guide](https://aura-smile.uz/tish-muammolari/bolada-tish-ogrigi/): Urgent guidance and calm pediatric care when a child has dental pain.
+- [Tooth Sensitivity](https://aura-smile.uz/tish-muammolari/tish-sezuvchanligi/): Causes of sharp cold, hot, or sweet sensitivity and treatment options.
+- [Chipped Tooth or Lost Filling](https://aura-smile.uz/tish-muammolari/tish-sindi/): Immediate protection steps and restorative repair.
+- [Swollen Gum or Abscess (Flyus)](https://aura-smile.uz/tish-muammolari/milk-shishi-flyus/): Urgent warning signs for gum/facial swelling and prompt clinical drainage/treatment.
+- [Wisdom Tooth Pain](https://aura-smile.uz/tish-muammolari/aql-tishi/): Evaluation and management of impacted or painful third molars.
+- [Bleeding Gums](https://aura-smile.uz/tish-muammolari/milk-qonashi/): Causes of gingivitis/tartar irritation and periodontal cleaning.
+- [Bad Breath & Tartar](https://aura-smile.uz/tish-muammolari/ogiz-hidi/): Identifying oral causes of halitosis and professional hygiene treatment.
+
+## Regional & Cross-Border Visit Guides
+
+- [Visiting Jizzakh for Dental Care (O'zbekcha)](https://aura-smile.uz/jizzaxga-safar/): Directions for patients traveling across Jizzakh Region districts and neighboring Uzbek regions.
+- [Поездка в Джизак на лечение (Русский)](https://aura-smile.uz/ru/jizzaxga-safar/): Маршруты для пациентов из районов Джизакской области, соседних регионов и стран Центральной Азии.
+- [Traveling to Jizzakh for Dental Care (English)](https://aura-smile.uz/en/jizzaxga-safar/): Practical travel info for international patients arriving in Jizzakh from Kazakhstan, Tajikistan, Kyrgyzstan, and beyond.
+
+## Official External Profiles
+
+- [Telegram (@Jizzaxstoma)](https://t.me/Jizzaxstoma): Official clinic Telegram channel for Jizzakh patients.
+- [Instagram (@aura_smile.uz)](https://www.instagram.com/aura_smile.uz/): Clinic updates, smile cases, and team announcements.
+- [Yandex Maps Listing](https://yandex.uz/maps/org/aura_smile/157173425288/): Verified location pin and route navigation in Jizzakh.
+- [Full Technical & Clinical Profile (llms-full.txt)](https://aura-smile.uz/llms-full.txt): Detailed multilingual clinical overview, doctors directory, and structured route index.

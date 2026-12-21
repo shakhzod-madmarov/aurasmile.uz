@@ -25,9 +25,9 @@ export const PROBLEMS = [
       "Toothache, especially at night: causes, what to do right now and when it can't wait. Aura Smile in Jizzakh is open 24/7: +998 (95) 338-99-88."
     ),
     keywords: L(
-      "tishim ogriyapti, tishim og'riyapti, tish ogriyapti, tish og'rig'i, tish og'riyapti nima qilish kerak, tunda tish og'rig'i, tish zirqirayapti, pulpit, navbatchi stomatolog Jizzax, 24 soat stomatolog Jizzax, тишим оғрияпти, тиш оғрияпти, тиш оғриғи жиззах",
-      "болит зуб что делать, зубная боль ночью, острая зубная боль, пульпит, дежурный стоматолог Джизак, круглосуточная стоматология Джизак",
-      "toothache what to do, toothache at night, severe tooth pain, pulpitis, emergency dentist Jizzakh, 24 hour dentist Jizzakh"
+      "tishim ogriyapti, tishim og'riyapti, tishim ogriyapti nima qilay, tish ogriyapti, tish og'rig'i, tish og'rig'ini davolash, tunda tish og'rig'i, tish nervini olish, kanal davolash, tish chirishi, karies davolash, navbatchi stomatolog Jizzax, 24/7 stomatologiya Jizzax, тишим оғрияпти, тиш оғриғи жиззах",
+      "болит зуб что делать, зубная боль ночью, острая зубная боль, лечение нерва, лечение каналов, пульпит, дежурный стоматолог Джизак, круглосуточная стоматология Джизак",
+      "toothache what to do, toothache at night, severe tooth pain, root canal treatment Jizzakh, emergency dentist Uzbekistan, 24 hour dentist Jizzakh"
     ),
     intro: L(
       "Jizzaxdagi Aura Smile klinikasida tish og‘rig‘i bilan kechasi ham murojaat qilishingiz mumkin. Qabulxonaga qo‘ng‘iroq qilib, og‘riq qachon boshlanganini va qaysi tishingiz og‘riyotganini ayting.",
@@ -623,9 +623,9 @@ export const PROBLEMS_HUB = {
     "Toothache, a child's toothache, abscess, bleeding gums, broken teeth, sensitivity, wisdom teeth and bad breath: signs, first aid and treatment. Aura Smile in Jizzakh, open 24/7."
   ),
   keywords: L(
-    "tish og'rig'i, bolada tish og'rig'i, tish muammolari, flyus, milk qonashi, tish sindi, aql tishi, og'iz hidi, stomatolog Jizzax",
-    "зубная боль, зубная боль у ребёнка, проблемы с зубами, флюс, кровоточат дёсны, скол зуба, зуб мудрости, запах изо рта, стоматолог Джизак",
-    "toothache, child toothache, dental problems, abscess, bleeding gums, broken tooth, wisdom tooth, bad breath, dentist Jizzakh"
+    "tish og'rig'i, bolada tish og'rig'i, tish muammolari, flyus, milk qonashi, milk shishishi, tish sindi, aql tishi og'rig'i, og'izdan yomon hid kelishi, tish sezuvchanligi, karies davolash, stomatolog Jizzax, 24/7 stomatologiya Jizzax",
+    "зубная боль, зубная боль у ребёнка, проблемы с зубами, флюс, кровоточат дёсны, опухла десна, скол зуба, зуб мудрости, запах изо рта, чувствительность зубов, стоматолог Джизак 24/7",
+    "toothache, child toothache, dental problems, abscess swelling, bleeding gums, broken tooth, wisdom tooth pain, bad breath, emergency dentist Uzbekistan, dentist Jizzakh"
   ),
   lead: L(
     "Muammoingizni tanlang: belgilari, hozir nima qilish mumkinligi va qanday davolanishini ko'rasiz. Shoshilinch holatda kechasi ham qo'ng'iroq qiling.",

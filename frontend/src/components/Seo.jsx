@@ -11,6 +11,10 @@ const LOCALE_BY_LANG = {
 
 const RICH_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
+// SSR prerendered pages already ship matching <head> metadata and JSON-LD.
+// Skipping redundant DOM rewrites on initial mount avoids hydration layout work.
+let isInitialClientMount = true;
+
 const upsertMeta = (attrName, attrValue, content) => {
   if (!content) return;
   let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
@@ -78,6 +82,15 @@ export const Seo = ({
 
   useEffect(() => {
     if (isPrerendering || typeof document === "undefined") return;
+
+    if (isInitialClientMount) {
+      isInitialClientMount = false;
+      const canonicalHref = document.head.querySelector('link[rel="canonical"]')?.getAttribute("href");
+      const hasSchema = Boolean(document.getElementById("seo-schema-json"));
+      if (!noindex && canonicalHref === canonicalUrl && document.documentElement.lang === lang && (!schemaJson || hasSchema)) {
+        return;
+      }
+    }
 
     document.documentElement.lang = lang;
     document.title = title;
