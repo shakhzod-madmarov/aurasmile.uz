@@ -11,7 +11,7 @@
 - **Hours:** 24/7 (Monday to Sunday, 00:00–23:59)
 - **Telephones:** `+998 95 338-99-88` (primary 24/7 reception), `+998 97 646-93-03` (secondary)
 - **Diagnostics & Care Standards:** Digital dental X-ray on site (note: no 3D CBCT scanner on site), dental magnifying loupes, sealed individual sterile instrument packs opened in front of patients, written treatment plan and warranty agreement prior to treatment, female dentist on staff, and pediatric care.
-- **Appointments:** Because public self-service web booking is currently turned off in the clinic's management software, appointments are confirmed directly by phone (`+998 95 338-99-88`, `+998 97 646-93-03`) or the on-site request fallback.
+- **Appointments:** Patients can book available time slots online at [https://aura-smile.uz/qabul/](https://aura-smile.uz/qabul/) (synced with the clinic's scheduling system) or call 24/7 directly (`+998 95 338-99-88`, `+998 97 646-93-03`).
 - **Service Catchment:** Patients from Jizzakh city and surrounding districts (Sharof Rashidov, G'allaorol, Zomin, Paxtakor, Dashtobod, Zarbdor, Baxmal, Forish, Do'stlik, Zafarobod, Mirzacho'l, Arnasoy, Yangiobod), neighboring regions (Samarqand, Sirdaryo, Navoiy, Toshkent), and travelers visiting from Kazakhstan, Tajikistan, Kyrgyzstan, Turkmenistan, and Afghanistan.
 
 ## Core Pages

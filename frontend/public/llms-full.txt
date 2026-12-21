@@ -22,7 +22,7 @@
 - **Magnification & Precision:** Dental magnifying loupes are used during restorative, endodontic, and aesthetic procedures.
 - **Infection Control:** Individual sealed sterile instrument packs are opened in the patient's presence; single-use disposables are never reused.
 - **Pricing & Written Agreement:** Exact treatment pricing depends on clinical exam and digital X-ray findings; prices are not fixed blindly online. Before work begins, the dentist presents a treatment plan and price, which is recorded together with warranty terms in an official written contract with `"AURA SMILE" MChJ`.
-- **Booking Workflow:** Self-service automated online slot booking is currently turned off in the clinic management software; patients schedule consultations immediately by calling `+998 95 338-99-88` or `+998 97 646-93-03`, or via the [booking guidance page](https://aura-smile.uz/qabul/).
+- **Booking Workflow:** Live online appointment slot booking is active at [aura-smile.uz/qabul](https://aura-smile.uz/qabul/) (synced directly with the clinic's scheduling system, with direct fallback by phone at `+998 95 338-99-88` or `+998 97 646-93-03` 24/7).
 
 ## 3. Doctors Directory
 

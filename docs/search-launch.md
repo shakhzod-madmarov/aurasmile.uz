@@ -16,10 +16,10 @@ The existing deployment workflow runs on a push to `main`. Include the new thumb
 
 - Confirm the green header, language links, phone, booking form, video controls and mobile menu on the published site. Confirm the clinic's booking software is publishing real appointment times.
 - Open the [96 px PNG](https://aura-smile.uz/favicon-96x96.png), [ICO](https://aura-smile.uz/favicon.ico) and [SVG](https://aura-smile.uz/favicon.svg) in a fresh browser profile. Expect the white tooth with a face silhouette on emerald green. Keep these URLs stable.
-- Check [robots.txt](https://aura-smile.uz/robots.txt) and the [sitemap](https://aura-smile.uz/sitemap.xml). The release has 27 routes in each of Uzbek, Russian and English. Test the homepage, contact and treatment pages in the [Rich Results Test](https://search.google.com/test/rich-results) and [Schema.org validator](https://validator.schema.org/).
+- Check [robots.txt](https://aura-smile.uz/robots.txt) and the [sitemap](https://aura-smile.uz/sitemap.xml). The release has 26 routes in each of Uzbek, Russian and English (78 total URLs). Test the homepage, contact and treatment pages in the [Rich Results Test](https://search.google.com/test/rich-results) and [Schema.org validator](https://validator.schema.org/).
 - Before release, run `npm ci`, `npm run lint`, `npm run build` and `npm run verify:seo` in `frontend`. The checks cover the generated files, internal links including fragments, unique titles and descriptions, language alternates, icon dimensions, sitemap URLs and the 404 page.
 
-The live scheduling service reported “Online booking is turned off.” Confirm whether the clinic wants online requests. If it does, enable them in FuTib Stomatolog and publish availability for the existing site. Verify the dates in [the booking page](https://aura-smile.uz/qabul/) before promoting online booking. Patients can use either phone number while slots are unavailable.
+Online appointment slots from FuTib Stomatolog (`aura-smile.uz`) are published and active on [the booking page](https://aura-smile.uz/qabul/), with both clinic telephone numbers (`+998 95 338 99 88` and `+998 97 646 93 03`) shown alongside as 24/7 fallback.
 
 ## 3. Request a fresh crawl
 
@@ -43,9 +43,9 @@ These are candidate searches based on the screenshots and clinic services. Searc
 | tish davolash narxlari Jizzax | [How treatment costs are determined](https://aura-smile.uz/xizmatlar/#narxlar) |
 | Аура Смайл Джизак · круглосуточная стоматология Джизак | [Russian homepage](https://aura-smile.uz/ru/) |
 | 24/7 dentist in Jizzakh | [English homepage](https://aura-smile.uz/en/) |
-| Jizzax viloyati stomatologiya · Zomindan Jizzaxga tish davolatishga | [Yo‘l va qabul](https://aura-smile.uz/jizzaxga-safar/) |
-| лечение зубов в Джизаке для иногородних | [План поездки](https://aura-smile.uz/ru/jizzaxga-safar/) |
-| visiting Uzbekistan for dental care | [Travel and appointment guide](https://aura-smile.uz/en/jizzaxga-safar/) |
+| Jizzax viloyati stomatologiya · Zomindan Jizzaxga tish davolatishga | [Aloqa va xarita](https://aura-smile.uz/aloqa/) |
+| лечение зубов в Джизаке для иногородних | [Контакты и схема проезда](https://aura-smile.uz/ru/aloqa/) |
+| visiting Uzbekistan for dental care | [Contact & Jizzakh map](https://aura-smile.uz/en/aloqa/) |
 
 ### Regional searches
 
