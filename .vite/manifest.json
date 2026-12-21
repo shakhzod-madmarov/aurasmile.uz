@@ -1,14 +1,14 @@
 {
-  "_BreadcrumbNav-BSiUvhKS.js": {
-    "file": "assets/BreadcrumbNav-BSiUvhKS.js",
+  "_BreadcrumbNav-Ddwb5wsJ.js": {
+    "file": "assets/BreadcrumbNav-Ddwb5wsJ.js",
     "name": "BreadcrumbNav",
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html"
     ]
   },
-  "_CertificatesSection-D85QknV6.js": {
-    "file": "assets/CertificatesSection-D85QknV6.js",
+  "_CertificatesSection-CY07EG75.js": {
+    "file": "assets/CertificatesSection-CY07EG75.js",
     "name": "CertificatesSection",
     "imports": [
       "_vendor-react-CT2LTTIl.js",
@@ -22,12 +22,12 @@
       "_vendor-react-CT2LTTIl.js"
     ]
   },
-  "_PageHeader-BDviHa3R.js": {
-    "file": "assets/PageHeader-BDviHa3R.js",
+  "_PageHeader-DQu-vGSv.js": {
+    "file": "assets/PageHeader-DQu-vGSv.js",
     "name": "PageHeader",
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_BreadcrumbNav-BSiUvhKS.js"
+      "_BreadcrumbNav-Ddwb5wsJ.js"
     ]
   },
   "_problems-EosIVp5c.js": {
@@ -39,7 +39,7 @@
     "name": "vendor-react"
   },
   "index.html": {
-    "file": "assets/index-REqxwjRS.js",
+    "file": "assets/index-XoqyK8B3.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -49,7 +49,6 @@
     "dynamicImports": [
       "src/pages/About.jsx",
       "src/pages/Booking.jsx",
-      "src/pages/VisitGuide.jsx",
       "src/pages/Contact.jsx",
       "src/pages/Doctors.jsx",
       "src/pages/FeedbackGate.jsx",
@@ -60,7 +59,7 @@
       "src/pages/Services.jsx"
     ],
     "css": [
-      "assets/index-CezuDCy1.css"
+      "assets/index-qdySRstd.css"
     ],
     "assets": [
       "assets/braces-480-DWcxyyAR.webp",
@@ -359,117 +358,117 @@
     "src": "src/assets/treatment_whitening.webp"
   },
   "src/pages/About.jsx": {
-    "file": "assets/About-DmZHnQXl.js",
+    "file": "assets/About-dEFONqwi.js",
     "name": "About",
     "src": "src/pages/About.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html",
-      "_PageHeader-BDviHa3R.js",
-      "_BreadcrumbNav-BSiUvhKS.js"
+      "_PageHeader-DQu-vGSv.js",
+      "_BreadcrumbNav-Ddwb5wsJ.js"
     ]
   },
   "src/pages/Booking.jsx": {
-    "file": "assets/Booking-BfNHnCZC.js",
+    "file": "assets/Booking-lV3Mdyqw.js",
     "name": "Booking",
     "src": "src/pages/Booking.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_BreadcrumbNav-BSiUvhKS.js",
+      "_BreadcrumbNav-Ddwb5wsJ.js",
       "index.html"
     ]
   },
   "src/pages/Contact.jsx": {
-    "file": "assets/Contact-BZdmrkX0.js",
+    "file": "assets/Contact-DNszqXve.js",
     "name": "Contact",
     "src": "src/pages/Contact.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html",
-      "_PageHeader-BDviHa3R.js",
-      "_BreadcrumbNav-BSiUvhKS.js"
+      "_PageHeader-DQu-vGSv.js",
+      "_BreadcrumbNav-Ddwb5wsJ.js"
     ]
   },
   "src/pages/Doctors.jsx": {
-    "file": "assets/Doctors-gOt2s-lL.js",
+    "file": "assets/Doctors-HRRTSYCt.js",
     "name": "Doctors",
     "src": "src/pages/Doctors.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_CertificatesSection-D85QknV6.js",
+      "_CertificatesSection-CY07EG75.js",
       "index.html",
-      "_PageHeader-BDviHa3R.js",
-      "_BreadcrumbNav-BSiUvhKS.js"
+      "_PageHeader-DQu-vGSv.js",
+      "_BreadcrumbNav-Ddwb5wsJ.js"
     ]
   },
   "src/pages/FeedbackGate.jsx": {
-    "file": "assets/FeedbackGate-D1KslBPb.js",
+    "file": "assets/FeedbackGate-BIJxfkxz.js",
     "name": "FeedbackGate",
     "src": "src/pages/FeedbackGate.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_PageHeader-BDviHa3R.js",
+      "_PageHeader-DQu-vGSv.js",
       "index.html",
-      "_BreadcrumbNav-BSiUvhKS.js"
+      "_BreadcrumbNav-Ddwb5wsJ.js"
     ]
   },
   "src/pages/Gallery.jsx": {
-    "file": "assets/Gallery--DF2wOhE.js",
+    "file": "assets/Gallery-D1g2zk3H.js",
     "name": "Gallery",
     "src": "src/pages/Gallery.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_CertificatesSection-D85QknV6.js",
+      "_CertificatesSection-CY07EG75.js",
       "_FilterPills-7jQH8H5X.js",
       "index.html",
-      "_PageHeader-BDviHa3R.js",
-      "_BreadcrumbNav-BSiUvhKS.js"
+      "_PageHeader-DQu-vGSv.js",
+      "_BreadcrumbNav-Ddwb5wsJ.js"
     ]
   },
   "src/pages/ProblemDetail.jsx": {
-    "file": "assets/ProblemDetail-_wtMLTUs.js",
+    "file": "assets/ProblemDetail-DQ0M6lUm.js",
     "name": "ProblemDetail",
     "src": "src/pages/ProblemDetail.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_BreadcrumbNav-BSiUvhKS.js",
+      "_BreadcrumbNav-Ddwb5wsJ.js",
       "index.html",
       "_problems-EosIVp5c.js"
     ]
   },
   "src/pages/ProblemsHub.jsx": {
-    "file": "assets/ProblemsHub-DLRYyG3X.js",
+    "file": "assets/ProblemsHub-CWI8p7KF.js",
     "name": "ProblemsHub",
     "src": "src/pages/ProblemsHub.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html",
-      "_PageHeader-BDviHa3R.js",
+      "_PageHeader-DQu-vGSv.js",
       "_problems-EosIVp5c.js",
-      "_BreadcrumbNav-BSiUvhKS.js"
+      "_BreadcrumbNav-Ddwb5wsJ.js"
     ]
   },
   "src/pages/ServiceDetail.jsx": {
-    "file": "assets/ServiceDetail-BCp1AOct.js",
+    "file": "assets/ServiceDetail-YmHJr-RA.js",
     "name": "ServiceDetail",
     "src": "src/pages/ServiceDetail.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html",
-      "_BreadcrumbNav-BSiUvhKS.js"
+      "_BreadcrumbNav-Ddwb5wsJ.js"
     ]
   },
   "src/pages/Services.jsx": {
-    "file": "assets/Services-DHkBfMOj.js",
+    "file": "assets/Services-CZYCM272.js",
     "name": "Services",
     "src": "src/pages/Services.jsx",
     "isDynamicEntry": true,
@@ -477,20 +476,8 @@
       "_vendor-react-CT2LTTIl.js",
       "_FilterPills-7jQH8H5X.js",
       "index.html",
-      "_PageHeader-BDviHa3R.js",
-      "_BreadcrumbNav-BSiUvhKS.js"
-    ]
-  },
-  "src/pages/VisitGuide.jsx": {
-    "file": "assets/VisitGuide-DNkYskrB.js",
-    "name": "VisitGuide",
-    "src": "src/pages/VisitGuide.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_vendor-react-CT2LTTIl.js",
-      "index.html",
-      "_PageHeader-BDviHa3R.js",
-      "_BreadcrumbNav-BSiUvhKS.js"
+      "_PageHeader-DQu-vGSv.js",
+      "_BreadcrumbNav-Ddwb5wsJ.js"
     ]
   }
 }

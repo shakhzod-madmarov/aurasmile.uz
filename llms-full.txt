@@ -37,7 +37,7 @@
 Aura Smile operates **only in Jizzakh city** (no external clinics elsewhere). Its 24/7 schedule serves:
 - **Jizzakh Region:** Jizzax shahri, Sharof Rashidov, G'allaorol, Zomin, Paxtakor, Dashtobod, Zarbdor, Baxmal, Forish, Do'stlik, Zafarobod, Mirzacho'l, Arnasoy, Yangiobod.
 - **Neighboring Uzbek Regions:** Samarqand, Sirdaryo, Navoiy, Toshkent (approx. 1.5–2.5 hours by highway or rail).
-- **International Travelers:** Convenient access via Uzbekistan rail/highway corridors for visitors arriving from Kazakhstan, Tajikistan, Kyrgyzstan, Turkmenistan, and Afghanistan. See [Jizzakh Travel Guide](https://aura-smile.uz/en/jizzaxga-safar/).
+- **International Travelers:** Convenient access via Uzbekistan rail/highway corridors for visitors arriving from Kazakhstan, Tajikistan, Kyrgyzstan, Turkmenistan, and Afghanistan. See [Contact & Map](https://aura-smile.uz/en/aloqa/).
 
 ## 5. Complete URL Index
 
@@ -45,4 +45,4 @@ Aura Smile operates **only in Jizzakh city** (no external clinics elsewhere). It
 - [Services (UZ)](https://aura-smile.uz/xizmatlar/) | [RU](https://aura-smile.uz/ru/xizmatlar/) | [EN](https://aura-smile.uz/en/xizmatlar/)
 - [Implants](https://aura-smile.uz/xizmatlar/implantatsiya/) | [Braces](https://aura-smile.uz/xizmatlar/breketlar/) | [Treatment](https://aura-smile.uz/xizmatlar/tish-davolash/) | [Pediatric](https://aura-smile.uz/xizmatlar/bolalar-stomatologiyasi/) | [Fillings](https://aura-smile.uz/xizmatlar/restavratsiya-plomba/) | [Crowns](https://aura-smile.uz/xizmatlar/metalkeramika-sirkon/) | [Veneers](https://aura-smile.uz/xizmatlar/vinirlar/) | [Whitening](https://aura-smile.uz/xizmatlar/oqartirish/) | [Cleaning](https://aura-smile.uz/xizmatlar/chistka/)
 - [Dental Problems Hub](https://aura-smile.uz/tish-muammolari/) | [Toothache](https://aura-smile.uz/tish-muammolari/tish-ogrigi/) | [Child Toothache](https://aura-smile.uz/tish-muammolari/bolada-tish-ogrigi/) | [Sensitivity](https://aura-smile.uz/tish-muammolari/tish-sezuvchanligi/) | [Broken Tooth](https://aura-smile.uz/tish-muammolari/tish-sindi/) | [Abscess/Swelling](https://aura-smile.uz/tish-muammolari/milk-shishi-flyus/) | [Wisdom Tooth](https://aura-smile.uz/tish-muammolari/aql-tishi/) | [Bleeding Gums](https://aura-smile.uz/tish-muammolari/milk-qonashi/) | [Bad Breath](https://aura-smile.uz/tish-muammolari/ogiz-hidi/)
-- [Doctors](https://aura-smile.uz/shifokorlar/) | [About](https://aura-smile.uz/biz-haqimizda/) | [Gallery](https://aura-smile.uz/galereya/) | [Contact](https://aura-smile.uz/aloqa/) | [Appointment](https://aura-smile.uz/qabul/) | [Visit Guide](https://aura-smile.uz/jizzaxga-safar/)
+- [Doctors](https://aura-smile.uz/shifokorlar/) | [About](https://aura-smile.uz/biz-haqimizda/) | [Gallery](https://aura-smile.uz/galereya/) | [Contact](https://aura-smile.uz/aloqa/) | [Appointment](https://aura-smile.uz/qabul/)
