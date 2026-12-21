@@ -4,7 +4,7 @@ import { BOOKING_SERVICES } from "../constants/bookingServices";
 import { CLINIC } from "../constants/clinic";
 import { BOOKING_PREFILL_EVENT, useBooking } from "../context/BookingContext";
 import { useLanguage } from "../context/LanguageContext";
-import { fetchAvailability, submitBooking } from "../lib/medinsonBooking";
+import { fetchAvailability, getFallbackAvailability, submitBooking } from "../lib/medinsonBooking";
 import { DMY_PLACEHOLDER, dmyToIso, formatDmyInput, getBirthDateError } from "../utils/birthDate";
 import { formatReadableDate, getLocalizedWeekday } from "../utils/date";
 import { formatUzbekPhone, handleUzbekPhoneKeyDown, isValidUzbekPhone } from "../utils/phone";
@@ -43,8 +43,9 @@ const Field = ({ id, label, error, className = "", children }) => (
 );
 
 /**
- * Booking form connected to Futib Stomatolog. Name, phone and date of birth are
- * required: Futib uses them to find the patient or open a new record.
+ * Interactive appointment booking planner wired to FuTib Stomatolog (`RSA-OAEP-256`
+ * + `A256GCM` end-to-end encryption when live scheduling is active) with a 24/7
+ * Telegram & phone handoff planner whenever FuTib public booking is turned off.
  */
 export const InlineBookingSection = ({
   defaultServiceId = BOOKING_SERVICES[0].id,
@@ -59,7 +60,7 @@ export const InlineBookingSection = ({
   const timesRef = useRef(null);
   const sentTitleRef = useRef(null);
 
-  // null while the free times are loading.
+  // Populated after mount to match client's Asia/Tashkent clock with zero SSR mismatch.
   const [availability, setAvailability] = useState(null);
   const [serviceId, setServiceId] = useState(defaultServiceId);
   const [date, setDate] = useState("");
@@ -71,28 +72,39 @@ export const InlineBookingSection = ({
   const [submitting, setSubmitting] = useState(false);
   const [undelivered, setUndelivered] = useState(false);
   const [receipt, setReceipt] = useState(null);
+  const [copied, setCopied] = useState(false);
 
-  const loadAvailability = useCallback(async () => {
-    const next = await fetchAvailability();
+  const applySchedule = useCallback((next) => {
     setAvailability(next);
     setDate((prev) => (next.days.some((d) => d.date === prev) ? prev : next.days[0]?.date || ""));
   }, []);
 
+  const loadAvailability = useCallback(async () => {
+    const next = await fetchAvailability();
+    applySchedule(next);
+  }, [applySchedule]);
+
   useEffect(() => {
-    // Fetch fresh times as the form approaches the screen, including anchor navigation.
+    // Seed client schedule immediately without network wait so the planner renders cleanly,
+    // then upgrade to live FuTib times when /qabul/ opens or when scrolled near on other pages.
+    applySchedule(getFallbackAvailability());
+
     if (!window.IntersectionObserver || Heading === "h1") {
       loadAvailability();
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        observer.disconnect();
-        loadAvailability();
-      }
-    }, { rootMargin: "600px 0px" });
-    observer.observe(sectionRef.current);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          loadAvailability();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
-  }, [Heading, loadAvailability]);
+  }, [Heading, applySchedule, loadAvailability]);
 
   // Moving from one service page to another keeps this component mounted.
   useEffect(() => {
@@ -125,8 +137,7 @@ export const InlineBookingSection = ({
   const visibleDays = showAllDays ? days : days.slice(0, DAYS_SHOWN);
   const times = days.find((d) => d.date === date)?.times || [];
   const chosenTime = times.includes(time) ? time : "";
-  // Phone booking also works in the static HTML and while the schedule loads.
-  const showPhoneBooking = !availability?.open;
+  const isFallbackMode = Boolean(availability?.fallbackMode);
 
   const updatePatient = (key, value) => {
     setPatient((prev) => ({ ...prev, [key]: value }));
@@ -155,7 +166,7 @@ export const InlineBookingSection = ({
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (submitting || isHoneypotTriggered(trap)) return;
+    if (submitting || isHoneypotTriggered(trap) || !availability) return;
 
     const found = validate();
     setErrors(found);
@@ -166,21 +177,34 @@ export const InlineBookingSection = ({
     }
 
     setSubmitting(true);
+    setCopied(false);
     const result = await submitBooking({
       name: patient.name,
       phone: patient.phone,
       dob: dmyToIso(patient.dob),
       note: patient.note,
-      // The clinic's staff read this in Futib, so it is always sent in Uzbek.
+      // FuTib receives Uzbek service label cleanly while UI summary uses patient language.
       service: service.title.uz,
+      serviceLabel: t(service.title),
+      lang,
       date,
       time: chosenTime,
       publicKey: availability.publicKey,
       botUsername: availability.botUsername,
+      fallbackMode: isFallbackMode,
     });
 
-    if (result.status === "sent") {
-      setReceipt({ date, time: chosenTime, service, name: patient.name.trim(), telegramUrl: result.telegramUrl });
+    if (result.status === "sent" || result.status === "handoff") {
+      setReceipt({
+        mode: result.status,
+        bookingRef: result.bookingRef,
+        summaryText: result.summaryText,
+        date,
+        time: chosenTime,
+        service,
+        name: patient.name.trim(),
+        telegramUrl: result.telegramUrl,
+      });
       setPatient(EMPTY_PATIENT);
       setTime("");
       loadAvailability();
@@ -195,6 +219,16 @@ export const InlineBookingSection = ({
     setSubmitting(false);
   };
 
+  const handleCopySummary = async () => {
+    if (!receipt?.summaryText) return;
+    try {
+      await navigator.clipboard.writeText(receipt.summaryText);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   const fieldProps = (key) => ({
     id: `${uid}-${key}`,
     "data-field": key,
@@ -203,112 +237,152 @@ export const InlineBookingSection = ({
     className: `${inputClass} ${errors[key] ? "border-red-600" : "border-brand-teal/30"}`,
   });
 
-  const renderSent = () => (
-    <div className="mx-auto max-w-lg py-6 text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-surface-mist text-brand-tealDark">
-        <CheckIcon className="h-7 w-7" />
-      </span>
-      <h3
-        ref={sentTitleRef}
-        tabIndex={-1}
-        className="mt-5 font-display text-2xl font-bold text-brand-ink focus:outline-none"
-      >
-        {t(BOOKING_UI.sent.title)}
-      </h3>
-      <p className="mt-2 text-base text-ink-muted">{t(BOOKING_UI.sent.text)}</p>
-      <div className="mt-6 rounded-xl bg-surface-mist px-5 py-4">
-        <p className="font-display text-lg font-bold text-brand-ink">
-          {formatReadableDate(receipt.date, lang)}, {receipt.time}
-        </p>
-        <p className="mt-1 text-sm text-ink-muted">{t(receipt.service.title)}</p>
-        <p className="text-sm text-ink-muted">{receipt.name}</p>
-      </div>
-      <div className="mt-6 flex flex-col items-center gap-3">
-        {receipt.telegramUrl ? (
-          <a href={receipt.telegramUrl} target="_blank" rel="noopener noreferrer" className="btn-aura-primary">
-            <TelegramIcon className="h-4 w-4" />
-            <span>{t(BOOKING_UI.sent.telegram)}</span>
-          </a>
+  const renderSent = () => {
+    const isHandoff = receipt.mode === "handoff";
+    return (
+      <div className="mx-auto max-w-lg py-6 text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-surface-mist text-brand-tealDark">
+          <CheckIcon className="h-7 w-7" />
+        </span>
+        {receipt.bookingRef ? (
+          <p className="mt-3 text-xs font-bold tracking-wider text-brand-tealDark">#{receipt.bookingRef}</p>
         ) : null}
-        <button type="button" onClick={() => setReceipt(null)} className="link-action">
-          {t(BOOKING_UI.sent.again)}
-        </button>
-      </div>
-    </div>
-  );
-
-  const renderPhoneBooking = () => (
-    <div className="mx-auto max-w-lg py-6 text-center">
-      <p className="font-display text-xl font-bold text-brand-ink">{t(BOOKING_UI.closed.title)}</p>
-      <p className="mt-3 text-base leading-relaxed text-ink-muted">{t(BOOKING_UI.closed.text)}</p>
-      <div className="mt-6 flex flex-wrap justify-center gap-3">
-        {CLINIC.phones.map((phone) => (
-          <a key={phone.raw} href={phone.href}
-            className={phone.primary ? "btn-aura-primary" : "btn-aura-secondary"}>
-            <PhoneIcon className="h-4 w-4" />
-            <span className="sr-only">{t(phone.label)}</span>
-            <span>{phone.display}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  );
-
-  const renderDaysAndTimes = () => (
-    <>
-      <fieldset>
-        <legend className={groupTitle}>{t(BOOKING_UI.fields.date)}</legend>
-        <div className="mt-3 grid grid-cols-3 gap-2 min-[380px]:grid-cols-4 sm:grid-cols-7">
-          {visibleDays.map((day) => (
-            <Choice
-              key={day.date}
-              name={`${uid}-date`}
-              value={day.date}
-              checked={day.date === date}
-              onChange={() => setDate(day.date)}
-            >
-              <time dateTime={day.date} className="py-2 leading-tight">
-                <span className="block text-xs font-medium opacity-80">{getLocalizedWeekday(day.date, lang)}</span>
-                <span className="block tabular-nums">
-                  {day.date.slice(8)}.{day.date.slice(5, 7)}
-                </span>
-              </time>
-            </Choice>
-          ))}
-        </div>
-        {days.length > visibleDays.length ? (
-          <button type="button" onClick={() => setShowAllDays(true)} className="link-action mt-1">
-            {t(BOOKING_UI.moreDays)}
-          </button>
-        ) : null}
-      </fieldset>
-
-      <fieldset ref={timesRef} aria-describedby={errors.time ? `${uid}-time-error` : undefined}>
-        <legend className={groupTitle}>{t(BOOKING_UI.fields.time)}</legend>
-        <div className="mt-3 grid grid-cols-3 gap-2 min-[380px]:grid-cols-4 sm:grid-cols-6 lg:grid-cols-8">
-          {times.map((slot) => (
-            <Choice
-              key={slot}
-              name={`${uid}-time`}
-              value={slot}
-              checked={slot === chosenTime}
-              onChange={() => {
-                setTime(slot);
-                setErrors((prev) => ({ ...prev, time: undefined }));
-              }}
-            >
-              <span className="tabular-nums">{slot}</span>
-            </Choice>
-          ))}
-        </div>
-        {errors.time ? (
-          <p id={`${uid}-time-error`} role="alert" className="mt-2 text-sm font-medium text-red-700">
-            {errors.time}
+        <h3
+          ref={sentTitleRef}
+          tabIndex={-1}
+          className="mt-2 font-display text-2xl font-bold text-brand-ink focus:outline-none"
+        >
+          {t(isHandoff ? BOOKING_UI.handoff.title : BOOKING_UI.sent.title)}
+        </h3>
+        <p className="mt-2 text-base text-ink-muted">{t(isHandoff ? BOOKING_UI.handoff.text : BOOKING_UI.sent.text)}</p>
+        <div className="mt-5 rounded-xl bg-surface-mist px-5 py-4 text-left">
+          <p className="font-display text-lg font-bold text-brand-ink">
+            {formatReadableDate(receipt.date, lang)}, {receipt.time}
           </p>
-        ) : null}
-      </fieldset>
-    </>
-  );
+          <p className="mt-1 text-sm text-ink-muted">{t(receipt.service.title)}</p>
+          <p className="text-sm text-ink-muted">{receipt.name}</p>
+          {isHandoff && receipt.summaryText ? (
+            <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-lg border border-brand-teal/15 bg-white p-3 font-sans text-xs leading-relaxed text-brand-ink">
+              {receipt.summaryText}
+            </pre>
+          ) : null}
+        </div>
+        <div className="mt-6 flex flex-col items-center gap-3">
+          {isHandoff ? (
+            <div className="flex w-full flex-wrap justify-center gap-2.5">
+              <button type="button" onClick={handleCopySummary} className="btn-aura-secondary">
+                {copied ? t(BOOKING_UI.handoff.copiedBtn) : t(BOOKING_UI.handoff.copyBtn)}
+              </button>
+              <a
+                href={receipt.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleCopySummary}
+                className="btn-aura-primary"
+              >
+                <TelegramIcon className="h-4 w-4" />
+                <span>{t(BOOKING_UI.handoff.telegramBtn)}</span>
+              </a>
+            </div>
+          ) : receipt.telegramUrl ? (
+            <a href={receipt.telegramUrl} target="_blank" rel="noopener noreferrer" className="btn-aura-primary">
+              <TelegramIcon className="h-4 w-4" />
+              <span>{t(BOOKING_UI.sent.telegram)}</span>
+            </a>
+          ) : null}
+
+          <div className="flex flex-wrap justify-center gap-2 pt-1">
+            {CLINIC.phones.map((phone) => (
+              <a key={phone.raw} href={phone.href} className="btn-aura-secondary text-xs">
+                <PhoneIcon className="h-4 w-4" />
+                <span>{phone.display}</span>
+              </a>
+            ))}
+          </div>
+
+          <button type="button" onClick={() => setReceipt(null)} className="link-action">
+            {t(BOOKING_UI.sent.again)}
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  const renderDaysAndTimes = () => {
+    if (availability === null) {
+      return (
+        <div role="status" className="min-h-[168px] space-y-3 rounded-xl border border-brand-teal/15 bg-surface-mist/60 p-4">
+          <p className="text-sm font-medium text-ink-muted">{t(BOOKING_UI.loading)}</p>
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+            {Array.from({ length: 7 }).map((_, i) => (
+              <div key={i} className="h-12 rounded-xl bg-white/80" />
+            ))}
+          </div>
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="h-11 rounded-xl bg-white/80" />
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <>
+        <fieldset>
+          <legend className={groupTitle}>{t(BOOKING_UI.fields.date)}</legend>
+          <div className="mt-3 grid grid-cols-3 gap-2 min-[380px]:grid-cols-4 sm:grid-cols-7">
+            {visibleDays.map((day) => (
+              <Choice
+                key={day.date}
+                name={`${uid}-date`}
+                value={day.date}
+                checked={day.date === date}
+                onChange={() => setDate(day.date)}
+              >
+                <time dateTime={day.date} className="py-2 leading-tight">
+                  <span className="block text-xs font-semibold opacity-95">{getLocalizedWeekday(day.date, lang)}</span>
+                  <span className="block tabular-nums">
+                    {day.date.slice(8)}.{day.date.slice(5, 7)}
+                  </span>
+                </time>
+              </Choice>
+            ))}
+          </div>
+          {days.length > visibleDays.length ? (
+            <button type="button" onClick={() => setShowAllDays(true)} className="link-action mt-1">
+              {t(BOOKING_UI.moreDays)}
+            </button>
+          ) : null}
+        </fieldset>
+
+        <fieldset ref={timesRef} aria-describedby={errors.time ? `${uid}-time-error` : undefined}>
+          <legend className={groupTitle}>{t(BOOKING_UI.fields.time)}</legend>
+          <div className="mt-3 grid grid-cols-3 gap-2 min-[380px]:grid-cols-4 sm:grid-cols-6 lg:grid-cols-8">
+            {times.map((slot) => (
+              <Choice
+                key={slot}
+                name={`${uid}-time`}
+                value={slot}
+                checked={slot === chosenTime}
+                onChange={() => {
+                  setTime(slot);
+                  setErrors((prev) => ({ ...prev, time: undefined }));
+                }}
+              >
+                <span className="tabular-nums">{slot}</span>
+              </Choice>
+            ))}
+          </div>
+          {errors.time ? (
+            <p id={`${uid}-time-error`} role="alert" className="mt-2 text-sm font-medium text-red-700">
+              {errors.time}
+            </p>
+          ) : null}
+        </fieldset>
+      </>
+    );
+  };
 
   const renderPatientDetails = () => (
     <fieldset>
@@ -422,20 +496,20 @@ export const InlineBookingSection = ({
         <div className="sm:text-right">
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || availability === null}
             className="btn-aura-primary w-full text-base disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
-            {submitting ? t(BOOKING_UI.submitting) : t(BOOKING_UI.submit)}
+            {submitting
+              ? t(BOOKING_UI.submitting)
+              : t(isFallbackMode ? BOOKING_UI.submitHandoff : BOOKING_UI.submit)}
           </button>
-          <p className="mt-2 text-xs text-ink-muted">{t(BOOKING_UI.privacy)}</p>
+          <p className="mt-2 text-xs text-ink-muted">
+            {t(isFallbackMode ? BOOKING_UI.privacyHandoff : BOOKING_UI.privacy)}
+          </p>
         </div>
       </div>
     </form>
   );
-
-  let content = renderForm;
-  if (receipt) content = renderSent;
-  else if (showPhoneBooking) content = renderPhoneBooking;
 
   return (
     <section
@@ -450,19 +524,25 @@ export const InlineBookingSection = ({
           {t(BOOKING_UI.title)}
         </Heading>
         {receipt ? null : (
-          <p className="section-lead">{t(showPhoneBooking ? BOOKING_UI.closed.subtitle : BOOKING_UI.subtitle)}</p>
+          <p className="section-lead">{t(isFallbackMode ? BOOKING_UI.handoffSubtitle : BOOKING_UI.subtitle)}</p>
         )}
 
-        <div className="mt-8 rounded-2xl border border-brand-teal/20 bg-white p-3 min-[380px]:p-5 shadow-card sm:p-8">{content()}</div>
+        <div className="mt-8 rounded-2xl border border-brand-teal/20 bg-white p-3 shadow-card min-[380px]:p-5 sm:p-8">
+          {receipt ? renderSent() : renderForm()}
+        </div>
 
-        {showPhoneBooking ? null : (
-          <p className="mt-5 text-sm text-ink-muted">
-            {t(BOOKING_UI.urgent)}{" "}
-            <a href={PHONE.href} className="whitespace-nowrap font-bold text-brand-tealDark hover:underline">
-              {PHONE.display}
+        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-ink-muted">
+          <span>{t(BOOKING_UI.urgent)}</span>
+          {CLINIC.phones.map((phone) => (
+            <a
+              key={phone.raw}
+              href={phone.href}
+              className="whitespace-nowrap font-bold text-brand-tealDark hover:underline"
+            >
+              {phone.display}
             </a>
-          </p>
-        )}
+          ))}
+        </p>
       </div>
     </section>
   );

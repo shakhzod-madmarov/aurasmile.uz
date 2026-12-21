@@ -5,6 +5,16 @@ export const BOOKING_UI = {
     ru: "Выберите услугу, день и время. Администратор перезвонит, подтвердит запись и подберёт вам врача.",
     en: "Choose a treatment, day and time. Our administrator will call to confirm and match you with the right doctor.",
   },
+  handoffSubtitle: {
+    uz: "Xizmat, qulay kun va vaqtni tanlab so‘rov tayyorlang — Telegram (@Jizzaxstoma) yoki 24/7 telefon orqali tasdiqlab beramiz.",
+    ru: "Выберите услугу, день и время и оформите заявку — подтвердим удобный приём через Telegram (@Jizzaxstoma) или по телефону 24/7.",
+    en: "Choose a treatment, day and time to prepare your visit request — confirm directly via Telegram (@Jizzaxstoma) or our 24/7 phones.",
+  },
+  loading: {
+    uz: "Bo'sh vaqtlar yuklanmoqda…",
+    ru: "Загружаем свободное время…",
+    en: "Loading available times…",
+  },
   fields: {
     service: { uz: "Xizmat", ru: "Услуга", en: "Treatment" },
     date: { uz: "Kun", ru: "День", en: "Day" },
@@ -31,11 +41,17 @@ export const BOOKING_UI = {
   chosen: { uz: "Tanlangan vaqt", ru: "Выбранное время", en: "Your time" },
   notChosen: { uz: "Vaqt hali tanlanmagan", ru: "Время ещё не выбрано", en: "No time chosen yet" },
   submit: { uz: "Qabulga yozilish", ru: "Записаться", en: "Book a visit" },
+  submitHandoff: { uz: "Qabulga so'rov tayyorlash", ru: "Сформировать заявку", en: "Prepare appointment request" },
   submitting: { uz: "Yuborilmoqda…", ru: "Отправляем…", en: "Sending…" },
   privacy: {
     uz: "Ma'lumotlaringiz faqat klinikaga boradi.",
     ru: "Ваши данные получает только клиника.",
     en: "Your details go only to the clinic.",
+  },
+  privacyHandoff: {
+    uz: "So'rov matni faqat Telegram (@Jizzaxstoma) yoki qo'ng'iroq orqali tasdiqlash uchun tayyorlanadi.",
+    ru: "Готовая заявка остаётся у вас для подтверждения в Telegram (@Jizzaxstoma) или по телефону.",
+    en: "Your request summary stays in your browser so you can send it on Telegram (@Jizzaxstoma) or confirm by call.",
   },
   urgent: {
     uz: "Tish qattiq og'riyaptimi? Navbat kutmang, qo'ng'iroq qiling. Kechasi ham ishlaymiz:",
@@ -76,6 +92,21 @@ export const BOOKING_UI = {
       en: "Get a reminder on Telegram",
     },
     again: { uz: "Yana bir kishini yozish", ru: "Записать ещё одного человека", en: "Book for someone else" },
+  },
+  handoff: {
+    title: {
+      uz: "So'rovingiz tayyor — vaqtni tasdiqlang",
+      ru: "Заявка готова — подтвердите время",
+      en: "Request prepared — confirm your slot",
+    },
+    text: {
+      uz: "Avtomatik onlayn jadval hozircha yopiq, shuning uchun tayyor so‘rov matnini nusxalab Telegram (@Jizzaxstoma) ga yuboring yoki 24/7 raqamlarimizga qo‘ng‘iroq qiling.",
+      ru: "Автоматическая онлайн-синхронизация расписания сейчас отключена — скопируйте текст заявки в Telegram (@Jizzaxstoma) или позвоните по круглосуточным номерам.",
+      en: "Automatic online calendar sync is currently off, so copy your prepared summary to Telegram (@Jizzaxstoma) or call our 24/7 reception below.",
+    },
+    copyBtn: { uz: "Matnni nusxalash", ru: "Скопировать заявку", en: "Copy summary" },
+    copiedBtn: { uz: "Nusxalandi!", ru: "Скопировано!", en: "Copied!" },
+    telegramBtn: { uz: "Telegramga o'tish (@Jizzaxstoma)", ru: "Открыть Telegram (@Jizzaxstoma)", en: "Open Telegram (@Jizzaxstoma)" },
   },
   undelivered: {
     uz: "So'rov klinikaga yetib borganini tasdiqlay olmadik. Qo'ng'iroq qiling, vaqtni telefonda belgilaymiz:",
