@@ -46,9 +46,9 @@ export const About = () => {
         breadcrumbs={breadcrumbs}
         title={t({ uz: "Aura Smile klinikasi haqida", ru: "О клинике Aura Smile", en: "About Aura Smile" })}
         lead={t({
-          uz: "Jizzax shahri, Gavhar ko'chasi 85-uydagi stomatologiya klinikasi. Og'riqni vaqtincha bosmaymiz, uning sababini topib davolaymiz.",
-          ru: "Стоматологическая клиника в Джизаке, улица Гавхар, 85. Мы не заглушаем боль на время, а находим причину и лечим её.",
-          en: "A dental clinic at 85 Gavhar Street, Jizzakh. We don't just numb the pain. We find the cause and treat it.",
+          uz: "Jizzax shahri, Gavhar ko'chasi 85-uydagi zamonaviy stomatologiya klinikasi. Zamonaviy Yevropa va Yaponiya mahsulotlari hamda standartlari asosida funksional va estetik xizmatlar ko'rsatamiz.",
+          ru: "Современная стоматологическая клиника в Джизаке, ул. Гавхар, 85. Оказываем функциональные и эстетические услуги по современным европейским и японским стандартам.",
+          en: "A modern dental clinic at 85 Gavhar Street, Jizzakh delivering functional and aesthetic care with modern European and Japanese materials and clinical standards.",
         })}
       />
 
@@ -69,6 +69,15 @@ export const About = () => {
             className="w-full rounded-2xl object-cover"
           />
           <div>
+            <div className="mb-7 rounded-2xl border border-brand-teal/25 bg-surface-mist p-5 sm:p-6">
+              <p className="text-base font-medium leading-relaxed text-brand-ink">
+                {t({
+                  uz: "Zamonaviy Yevropa va Yaponiya mahsulotlari hamda standartlari bilan funksional va estetik xizmatlar ko'rsatamiz: ortopedik va ortodontik davolash, breket va elaynerlar, metallokeramika va sirkon tojlar, vinir, implant hamda tish restavratsiyasi. Har bir bemor go'zal tabassumga va davolashdan mamnun bo'lishga loyiq.",
+                  ru: "Оказываем функциональные и эстетические услуги на основе современных европейских и японских материалов и стандартов: ортопедия и ортодонтия, брекеты и элайнеры, металлокерамические и циркониевые коронки, виниры, имплантация и художественная реставрация зубов. Каждый пациент достоин красивой улыбки и удовлетворённости результатом лечения.",
+                  en: "We provide functional and aesthetic dental services using modern European and Japanese materials and standards: prosthodontics and orthodontics, braces and aligners, metal-ceramic and zirconia crowns, veneers, implants, and tooth restoration. Every patient deserves a beautiful smile and satisfaction with their care.",
+                })}
+              </p>
+            </div>
             <h2 id={standardsHeadingId} className="section-title">
               {t({ uz: "Biz qanday ishlaymiz", ru: "Как мы работаем", en: "How we work" })}
             </h2>

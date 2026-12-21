@@ -13,6 +13,7 @@ import { SymptomIndex } from "../components/SymptomIndex";
 import { WhyAuraSmileSection } from "../components/WhyAuraSmileSection";
 import { A11Y_LABELS } from "../constants/a11yLabels";
 import { CLINIC } from "../constants/clinic";
+import { DOCTORS } from "../constants/doctors";
 import { CLINIC_FAQS } from "../constants/faq";
 import { UI_COPY } from "../constants/nav";
 import { getSeoMeta } from "../constants/seo";
@@ -26,6 +27,23 @@ export const Home = () => {
   const { lang, t } = useLanguage();
   const { openBooking } = useBooking();
   const meta = getSeoMeta("/", lang);
+  const heroStats = {
+    uz: [
+      { value: "24/7", label: "Tunu-kun qabul", accent: "text-[#9df0cd]" },
+      { value: "8+", label: "Yillik tajriba", accent: "text-[#F5C857]" },
+      { value: String(DOCTORS.length), label: "Shifokor", accent: "text-white" },
+    ],
+    ru: [
+      { value: "24/7", label: "Круглосуточно", accent: "text-[#9df0cd]" },
+      { value: "8+", label: "Лет опыта", accent: "text-[#F5C857]" },
+      { value: String(DOCTORS.length), label: "Врачей", accent: "text-white" },
+    ],
+    en: [
+      { value: "24/7", label: "Open daily", accent: "text-[#9df0cd]" },
+      { value: "8+", label: "Years' experience", accent: "text-[#F5C857]" },
+      { value: String(DOCTORS.length), label: "Dentists", accent: "text-white" },
+    ],
+  }[lang];
   const servicesHeadingId = useId();
   const dialogRef = useRef(null);
   const videoRef = useRef(null);
@@ -84,29 +102,50 @@ export const Home = () => {
 
         <div className="hero-inner mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="hero-copy">
-            <Link to={localizePath("/aloqa", lang)}
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-100 hover:underline">
-              <MapPinIcon className="h-[18px] w-[18px] shrink-0 text-[#9df0cd]" />
-              {t(CLINIC.addressParts.streetAddress)}
-            </Link>
-            <h1 id="clinic-heading" className="mt-3 font-display font-bold leading-[1.08] tracking-tight">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#9df0cd]/35 bg-[#042a23]/80 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-50 sm:text-xs">
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#9df0cd]" />
+                <span>{t(UI_COPY.hero.pill)}</span>
+              </span>
+              <Link to={localizePath("/aloqa", lang)}
+                className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-emerald-100 hover:underline sm:text-sm">
+                <MapPinIcon className="h-4 w-4 shrink-0 text-[#9df0cd]" />
+                {t(CLINIC.addressParts.streetAddress)}
+              </Link>
+            </div>
+            <h1 id="clinic-heading" className="mt-3 font-display font-bold leading-[1.1] tracking-tight">
               {t(UI_COPY.hero.titlePart1)}{" "}
               <span className="font-editorial block text-[#9df0cd]">{t(UI_COPY.hero.titleHighlight)}</span>
+              <span className="hero-subtitle mt-2 block font-display font-semibold tracking-normal text-[#FFEE91]">
+                {t(UI_COPY.hero.titlePart2)}
+              </span>
             </h1>
-            <p className="mt-6 max-w-lg text-[0.96rem] leading-relaxed text-emerald-50/90 sm:text-[1.0625rem]">
+            <p className="mt-4 max-w-lg text-[0.95rem] leading-relaxed text-emerald-50/90 sm:mt-5 sm:text-[1.03rem]">
               {t(UI_COPY.hero.lead)}
             </p>
-            <div className="hero-actions mt-7 flex flex-wrap items-center gap-3">
+            <div className="hero-actions mt-6 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => openBooking({ source: "hero" })}
-                className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-[#9df0cd] px-6 text-sm font-extrabold text-[#073d31] transition-colors hover:bg-[#cafbe4]">
-                {t(UI_COPY.nav.bookBtn)}
+                className="inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-[#9df0cd] px-6 text-sm font-extrabold text-[#073d31] transition-colors hover:bg-[#cafbe4]">
+                {t(UI_COPY.hero.ctaPrimary)}
                 <span aria-hidden="true" className="text-lg">→</span>
               </button>
               <a href={CLINIC.phones[0].href}
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/40 px-5 text-sm font-bold hover:bg-white/10">
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/40 px-5 text-sm font-bold hover:bg-white/10">
                 <PhoneIcon className="h-4 w-4 text-[#9df0cd]" />
                 {CLINIC.phones[0].display}
               </a>
+            </div>
+            <div className="mt-6 grid max-w-md grid-cols-3 gap-2 sm:gap-3">
+              {heroStats.map((st) => (
+                <div key={st.label} className="rounded-xl border border-white/15 bg-[#042a23]/80 px-2.5 py-2.5 sm:px-3.5 sm:py-3">
+                  <span className={`block font-display text-lg font-extrabold leading-none sm:text-2xl ${st.accent}`}>
+                    {st.value}
+                  </span>
+                  <span className="mt-1 block text-[11px] font-semibold leading-tight text-emerald-50/90 sm:text-xs">
+                    {st.label}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>

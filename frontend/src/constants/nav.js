@@ -11,20 +11,35 @@ export const UI_COPY = {
     bookBtn: { uz: "Qabulga yozilish", ru: "Записаться", en: "Book a visit" },
   },
   hero: {
+    pill: {
+      uz: "Jizzax • 24/7 stomatologiya klinikasi",
+      ru: "Джизак • стоматология 24/7",
+      en: "Jizzakh • 24/7 dental clinic",
+    },
     titlePart1: {
-      uz: "Jizzaxda 24/7",
-      ru: "Стоматология",
-      en: "24/7 dental clinic",
+      uz: "Har bir ishda",
+      ru: "В каждой работе —",
+      en: "In every case —",
     },
     titleHighlight: {
-      uz: "stomatologiya",
-      ru: "в Джизаке 24/7",
-      en: "in Jizzakh",
+      uz: "mas'uliyat va mukammallik",
+      ru: "ответственность и безупречность",
+      en: "responsibility & excellence",
+    },
+    titlePart2: {
+      uz: "Jizzaxda Toshkent darajasidagi stomatologiya",
+      ru: "стоматология ташкентского уровня в Джизаке",
+      en: "Tashkent-level dentistry in Jizzakh",
+    },
+    ctaPrimary: {
+      uz: "24/7 Qabulga yozilish",
+      ru: "Записаться 24/7",
+      en: "Book Appointment 24/7",
     },
     lead: {
-      uz: "Aura Smile klinikasida kattalar va bolalarni tunu kun qabul qilamiz. Ko‘rikdan so‘ng shifokor davolash rejasini tushuntiradi va narxni siz bilan kelishadi.",
-      ru: "В Aura Smile круглосуточно принимаем взрослых и детей. После осмотра врач объяснит план лечения и согласует с вами стоимость.",
-      en: "Aura Smile welcomes adults and children around the clock. After your exam, your dentist will explain the treatment plan and agree on the cost with you.",
+      uz: "Toshkentda o'qigan va ishlagan shifokorlar, jamoada ayol shifokor ham bor. Rasmiy shartnoma va har bosqichda nazorat. Implant, breket, vinir, davolash va chistka — tunu-kun 24/7.",
+      ru: "Врачи, учившиеся и работавшие в Ташкенте, в команде есть и женщина-врач. Официальный договор и контроль на каждом этапе. Импланты, брекеты, виниры, лечение и чистка — 24/7.",
+      en: "Doctors trained and experienced in Tashkent, including a female dentist. An official contract and checks at every step. Implants, braces, veneers, fillings and cleaning, open 24/7.",
     },
     tour: {
       uz: "Klinika bo‘ylab sayohat",
