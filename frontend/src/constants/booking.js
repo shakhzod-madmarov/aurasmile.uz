@@ -48,11 +48,6 @@ export const BOOKING_UI = {
     ru: "Ваши данные получает только клиника.",
     en: "Your details go only to the clinic.",
   },
-  privacyHandoff: {
-    uz: "So'rov matni faqat Telegram (@Jizzaxstoma) yoki qo'ng'iroq orqali tasdiqlash uchun tayyorlanadi.",
-    ru: "Готовая заявка остаётся у вас для подтверждения в Telegram (@Jizzaxstoma) или по телефону.",
-    en: "Your request summary stays in your browser so you can send it on Telegram (@Jizzaxstoma) or confirm by call.",
-  },
   urgent: {
     uz: "Tish qattiq og'riyaptimi? Navbat kutmang, qo'ng'iroq qiling. Kechasi ham ishlaymiz:",
     ru: "Сильно болит зуб? Не ждите записи, звоните. Мы работаем и ночью:",

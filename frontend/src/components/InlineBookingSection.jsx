@@ -504,7 +504,7 @@ export const InlineBookingSection = ({
               : t(isFallbackMode ? BOOKING_UI.submitHandoff : BOOKING_UI.submit)}
           </button>
           <p className="mt-2 text-xs text-ink-muted">
-            {t(isFallbackMode ? BOOKING_UI.privacyHandoff : BOOKING_UI.privacy)}
+            {t(BOOKING_UI.privacy)}
           </p>
         </div>
       </div>
