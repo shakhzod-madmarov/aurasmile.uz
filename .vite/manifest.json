@@ -1,14 +1,14 @@
 {
-  "_BreadcrumbNav-CrizKidj.js": {
-    "file": "assets/BreadcrumbNav-CrizKidj.js",
+  "_BreadcrumbNav-DX7LvxHG.js": {
+    "file": "assets/BreadcrumbNav-DX7LvxHG.js",
     "name": "BreadcrumbNav",
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html"
     ]
   },
-  "_CertificatesSection-CRpOEaRD.js": {
-    "file": "assets/CertificatesSection-CRpOEaRD.js",
+  "_CertificatesSection-DzLkb8qz.js": {
+    "file": "assets/CertificatesSection-DzLkb8qz.js",
     "name": "CertificatesSection",
     "imports": [
       "_vendor-react-CT2LTTIl.js",
@@ -22,12 +22,12 @@
       "_vendor-react-CT2LTTIl.js"
     ]
   },
-  "_PageHeader-6rhrdc4s.js": {
-    "file": "assets/PageHeader-6rhrdc4s.js",
+  "_PageHeader-CNIiomr8.js": {
+    "file": "assets/PageHeader-CNIiomr8.js",
     "name": "PageHeader",
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_BreadcrumbNav-CrizKidj.js"
+      "_BreadcrumbNav-DX7LvxHG.js"
     ]
   },
   "_problems-EosIVp5c.js": {
@@ -39,7 +39,7 @@
     "name": "vendor-react"
   },
   "index.html": {
-    "file": "assets/index-BmTfUyY-.js",
+    "file": "assets/index-CSnYyWBR.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -59,7 +59,7 @@
       "src/pages/Services.jsx"
     ],
     "css": [
-      "assets/index-BA_Mk8Yt.css"
+      "assets/index-B2Vv853H.css"
     ],
     "assets": [
       "assets/braces-480-DWcxyyAR.webp",
@@ -358,117 +358,117 @@
     "src": "src/assets/treatment_whitening.webp"
   },
   "src/pages/About.jsx": {
-    "file": "assets/About-DyyiCwie.js",
+    "file": "assets/About-D6UTKy4r.js",
     "name": "About",
     "src": "src/pages/About.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html",
-      "_PageHeader-6rhrdc4s.js",
-      "_BreadcrumbNav-CrizKidj.js"
+      "_PageHeader-CNIiomr8.js",
+      "_BreadcrumbNav-DX7LvxHG.js"
     ]
   },
   "src/pages/Booking.jsx": {
-    "file": "assets/Booking-BDjeAqzg.js",
+    "file": "assets/Booking-D8Xt22mc.js",
     "name": "Booking",
     "src": "src/pages/Booking.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_BreadcrumbNav-CrizKidj.js",
+      "_BreadcrumbNav-DX7LvxHG.js",
       "index.html"
     ]
   },
   "src/pages/Contact.jsx": {
-    "file": "assets/Contact-DW2g0LC7.js",
+    "file": "assets/Contact-CCY-pN-t.js",
     "name": "Contact",
     "src": "src/pages/Contact.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html",
-      "_PageHeader-6rhrdc4s.js",
-      "_BreadcrumbNav-CrizKidj.js"
+      "_PageHeader-CNIiomr8.js",
+      "_BreadcrumbNav-DX7LvxHG.js"
     ]
   },
   "src/pages/Doctors.jsx": {
-    "file": "assets/Doctors-DOlp_QGk.js",
+    "file": "assets/Doctors-3fQN60_z.js",
     "name": "Doctors",
     "src": "src/pages/Doctors.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_CertificatesSection-CRpOEaRD.js",
+      "_CertificatesSection-DzLkb8qz.js",
       "index.html",
-      "_PageHeader-6rhrdc4s.js",
-      "_BreadcrumbNav-CrizKidj.js"
+      "_PageHeader-CNIiomr8.js",
+      "_BreadcrumbNav-DX7LvxHG.js"
     ]
   },
   "src/pages/FeedbackGate.jsx": {
-    "file": "assets/FeedbackGate-Dtb3YlCr.js",
+    "file": "assets/FeedbackGate-BduWTXLX.js",
     "name": "FeedbackGate",
     "src": "src/pages/FeedbackGate.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_PageHeader-6rhrdc4s.js",
+      "_PageHeader-CNIiomr8.js",
       "index.html",
-      "_BreadcrumbNav-CrizKidj.js"
+      "_BreadcrumbNav-DX7LvxHG.js"
     ]
   },
   "src/pages/Gallery.jsx": {
-    "file": "assets/Gallery-B7sx6Ghl.js",
+    "file": "assets/Gallery-B_oqJd34.js",
     "name": "Gallery",
     "src": "src/pages/Gallery.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_CertificatesSection-CRpOEaRD.js",
+      "_CertificatesSection-DzLkb8qz.js",
       "_FilterPills-7jQH8H5X.js",
       "index.html",
-      "_PageHeader-6rhrdc4s.js",
-      "_BreadcrumbNav-CrizKidj.js"
+      "_PageHeader-CNIiomr8.js",
+      "_BreadcrumbNav-DX7LvxHG.js"
     ]
   },
   "src/pages/ProblemDetail.jsx": {
-    "file": "assets/ProblemDetail-Nk4lVAGR.js",
+    "file": "assets/ProblemDetail-BY4_4Zeh.js",
     "name": "ProblemDetail",
     "src": "src/pages/ProblemDetail.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
-      "_BreadcrumbNav-CrizKidj.js",
+      "_BreadcrumbNav-DX7LvxHG.js",
       "index.html",
       "_problems-EosIVp5c.js"
     ]
   },
   "src/pages/ProblemsHub.jsx": {
-    "file": "assets/ProblemsHub-BNOCzzPa.js",
+    "file": "assets/ProblemsHub-ByXeom_c.js",
     "name": "ProblemsHub",
     "src": "src/pages/ProblemsHub.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html",
-      "_PageHeader-6rhrdc4s.js",
+      "_PageHeader-CNIiomr8.js",
       "_problems-EosIVp5c.js",
-      "_BreadcrumbNav-CrizKidj.js"
+      "_BreadcrumbNav-DX7LvxHG.js"
     ]
   },
   "src/pages/ServiceDetail.jsx": {
-    "file": "assets/ServiceDetail-B1bnwQMY.js",
+    "file": "assets/ServiceDetail-DejzWvNo.js",
     "name": "ServiceDetail",
     "src": "src/pages/ServiceDetail.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-CT2LTTIl.js",
       "index.html",
-      "_BreadcrumbNav-CrizKidj.js"
+      "_BreadcrumbNav-DX7LvxHG.js"
     ]
   },
   "src/pages/Services.jsx": {
-    "file": "assets/Services-BqN3RG4n.js",
+    "file": "assets/Services-ByDqcYVO.js",
     "name": "Services",
     "src": "src/pages/Services.jsx",
     "isDynamicEntry": true,
@@ -476,8 +476,8 @@
       "_vendor-react-CT2LTTIl.js",
       "_FilterPills-7jQH8H5X.js",
       "index.html",
-      "_PageHeader-6rhrdc4s.js",
-      "_BreadcrumbNav-CrizKidj.js"
+      "_PageHeader-CNIiomr8.js",
+      "_BreadcrumbNav-DX7LvxHG.js"
     ]
   }
 }
