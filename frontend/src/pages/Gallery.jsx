@@ -53,8 +53,23 @@ export const Gallery = () => {
   ];
   const items =
     tab === "clinic"
-      ? CLINIC_ROOMS.map((room) => ({ key: room.id, src: room.image, title: t(room.title), alt: t(room.desc) }))
-      : visiblePosters.map((poster) => ({ key: poster.key, src: poster.src, title: t(poster.title), alt: t(poster.title) }));
+      ? CLINIC_ROOMS.map((room) => ({
+          key: room.id,
+          src: room.image,
+          srcSet: room.srcSet,
+          width: room.width,
+          height: room.height,
+          title: t(room.title),
+          alt: t(room.desc),
+        }))
+      : visiblePosters.map((poster) => ({
+          key: poster.key,
+          src: poster.src,
+          width: 1080,
+          height: 1532,
+          title: t(poster.title),
+          alt: t(poster.title),
+        }));
 
   return (
     <>
@@ -104,7 +119,15 @@ export const Gallery = () => {
               >
                 <img
                   src={item.src}
+                  srcSet={item.srcSet}
+                  sizes={
+                    tab === "clinic" && index === 0
+                      ? "(min-width: 1024px) 48vw, 96vw"
+                      : "(min-width: 1024px) 23vw, 46vw"
+                  }
                   alt={item.alt}
+                  width={item.width}
+                  height={item.height}
                   loading="lazy"
                   decoding="async"
                   className={`w-full rounded-2xl bg-surface-mist ${

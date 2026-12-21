@@ -152,7 +152,7 @@ export const Home = () => {
           aria-label={t(UI_COPY.hero.tour)} className="m-auto w-[94vw] max-w-4xl rounded-xl bg-[#092f28] text-white backdrop:bg-black/80">
           <form method="dialog" className="flex items-center justify-between gap-3 px-4 py-1 font-bold">
             {t(UI_COPY.hero.tour)}
-            <button className="grid h-11 w-11 place-items-center" aria-label={t(A11Y_LABELS.close)}>
+            <button type="submit" className="grid h-11 w-11 place-items-center" aria-label={t(A11Y_LABELS.close)}>
               <CloseIcon />
             </button>
           </form>

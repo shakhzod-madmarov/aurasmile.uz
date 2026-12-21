@@ -70,8 +70,11 @@ for (const file of htmlFiles) {
     .filter((url) => url.origin === SITE_URL);
   links.set(canonical, targets);
 
-  for (const [tag] of content.matchAll(/<img\b[^>]*>/gi)) {
-    if (!/\salt="/i.test(tag)) throw new Error(`Missing image alt in ${rel}`);
+  for (const [tag] of content.replace(/<noscript>[\s\S]*?<\/noscript>/gi, "").matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\salt="[^"]+"/i.test(tag)) throw new Error(`Missing or empty image alt in ${rel}`);
+    if (!/\swidth="\d+"/i.test(tag) || !/\sheight="\d+"/i.test(tag)) {
+      throw new Error(`Missing image dimensions in ${rel}: ${tag.slice(0, 120)}`);
+    }
     const src = tag.match(/\ssrc="(\/[^"]+)"/i)?.[1];
     if (src) checkAsset(src);
     const srcSet = tag.match(/\ssrcset="([^"]+)"/i)?.[1];
