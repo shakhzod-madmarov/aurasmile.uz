@@ -12,7 +12,6 @@ import { DEFAULT_LANG, LANGS } from "./utils/language";
 
 const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
 const Booking = lazy(() => import("./pages/Booking").then((m) => ({ default: m.Booking })));
-const VisitGuide = lazy(() => import("./pages/VisitGuide"));
 const Contact = lazy(() => import("./pages/Contact").then((m) => ({ default: m.Contact })));
 const Doctors = lazy(() => import("./pages/Doctors").then((m) => ({ default: m.Doctors })));
 const FeedbackGate = lazy(() => import("./pages/FeedbackGate").then((m) => ({ default: m.FeedbackGate })));
@@ -74,7 +73,6 @@ const renderLocalizedRoutes = () =>
       <Route key={`${code}-about-en`} path={`${prefix}/about`} element={<About />} />,
       <Route key={`${code}-gallery`} path={`${prefix}/galereya`} element={<Gallery />} />,
       <Route key={`${code}-gallery-en`} path={`${prefix}/gallery`} element={<Gallery />} />,
-      <Route key={`${code}-visit-guide`} path={`${prefix}/jizzaxga-safar`} element={<VisitGuide />} />,
       <Route key={`${code}-contact`} path={`${prefix}/aloqa`} element={<Contact />} />,
       <Route key={`${code}-contact-en`} path={`${prefix}/contact`} element={<Contact />} />,
       <Route key={`${code}-booking`} path={`${prefix}/qabul`} element={<Booking />} />,

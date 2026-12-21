@@ -101,23 +101,6 @@ export const PAGE_SEO = {
       en: "Aura Smile clinic photos, dental rooms Jizzakh, dentist certificates",
     },
   },
-  "/jizzaxga-safar": {
-    title: {
-      uz: "Jizzaxga tish davolatish uchun safar | Aura Smile",
-      ru: "Лечение зубов в Джизаке для иногородних | Aura Smile",
-      en: "Visiting Jizzakh, Uzbekistan for dental care | Aura Smile",
-    },
-    description: {
-      uz: "Jizzaxdagi Aura Smile klinikasiga G‘allaorol, Zomin va qo‘shni viloyatlardan qanday boriladi? Qabul vaqti, narx va takroriy tashriflarni kelishib oling.",
-      ru: "Как доехать до Aura Smile из Галляарала, Заамина и соседних областей. Что уточнить о цене и повторных приёмах перед поездкой в Джизак.",
-      en: "Plan a dental visit to Aura Smile in Jizzakh from nearby towns or abroad. Get directions, discuss costs and check follow-up dates before you travel.",
-    },
-    keywords: {
-      uz: "Jizzaxga tish davolatishga borish, Jizzax viloyati stomatologiya, Gavhar ko‘chasi 85",
-      ru: "лечение зубов в Узбекистане, стоматология Джизакская область, стоматология для иногородних",
-      en: "dental care in Uzbekistan, directions to Aura Smile Jizzakh, dental clinic in Jizzakh Region",
-    },
-  },
   "/aloqa": {
     title: {
       uz: "Aura Smile Jizzax | Manzil, telefon va xarita",

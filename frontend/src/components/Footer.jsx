@@ -73,11 +73,6 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to={localizePath("/jizzaxga-safar", lang)} className="text-[#CDE2E1]/85 hover:text-white">
-                  {t(UI_COPY.visitGuide)}
-                </Link>
-              </li>
-              <li>
                 <Link
                   to={localizePath("/qabul", lang)}
                   className="text-[#CDE2E1]/85 transition-colors hover:text-white"

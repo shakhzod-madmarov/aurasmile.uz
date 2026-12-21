@@ -55,7 +55,6 @@ export const STATIC_ROUTES = [
   "/biz-haqimizda",
   "/galereya",
   "/aloqa",
-  "/jizzaxga-safar",
   "/qabul",
   "/baho",
 ];

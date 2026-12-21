@@ -53,11 +53,6 @@ export const UI_COPY = {
       { path: "/shifokorlar#malika-abduraximova", label: { uz: "Ayol stomatolog", ru: "Женщина-стоматолог", en: "Female dentist" } },
     ],
   },
-  visitGuide: {
-    uz: "Boshqa shahardan Jizzaxga kelish",
-    ru: "В Джизак из другого города",
-    en: "Travelling to Jizzakh for care",
-  },
   sections: {
     servicesTitle: { uz: "Xizmatlar", ru: "Услуги", en: "Treatments" },
     servicesSubtitle: {

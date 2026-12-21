@@ -1,4 +1,3 @@
-import { VisitGuideLink } from "../components/VisitGuideLink";
 import { ClinicLocationMap } from "../components/ClinicLocationMap";
 import { InlineBookingSection } from "../components/InlineBookingSection";
 import { InstagramIcon, PhoneIcon, TelegramIcon } from "../components/MedicalIcons";
@@ -76,7 +75,6 @@ export const Contact = () => {
       </PageHeader>
 
       <ClinicLocationMap />
-      <VisitGuideLink />
       <InlineBookingSection />
     </>
   );

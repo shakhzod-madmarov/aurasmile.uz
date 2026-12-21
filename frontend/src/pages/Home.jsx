@@ -1,4 +1,3 @@
-import { VisitGuideLink } from "../components/VisitGuideLink";
 import { useId, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ClinicTourShowcase } from "../components/ClinicTourShowcase";
@@ -199,7 +198,6 @@ export const Home = () => {
 
       <SymptomIndex className="aura-cv-section" />
       <DoctorsSection compact className="aura-cv-section" />
-      <VisitGuideLink />
 
       <div className="aura-cv-section">
         <ClinicTourShowcase />
